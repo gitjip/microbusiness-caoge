@@ -4,7 +4,8 @@
             "name": "Win32",
             "includePath": [
                 "${workspaceFolder}/**",
-                "C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/include"
+                "C:/Program Files/MySQL/**",
+                "D:/Tools/vcpkg/**"
             ],
             "defines": [
                 "_DEBUG",

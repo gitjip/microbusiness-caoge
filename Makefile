@@ -120,6 +120,12 @@ check-mysql:
         echo "请检查 MySQL Connector/C++ 安装路径"; \
     fi
 
+INCLUDE_PATH = C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/include
+LIB_PATH = C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/lib
+
+CXXFLAGS += -I$(INCLUDE_PATH)
+LDFLAGS += -L$(LIB_PATH) -lmysqlcppconn
+
 .PHONY: clean
 clean:
 	$(RM) $(OUTPUTMAIN)

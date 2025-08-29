@@ -11,8 +11,8 @@
                 "-lws2_32",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}.exe",
-                "-I","C:\\Program Files\\MySQL\\MySQL Server 8.0\\include", // mysql的头文件路径
-                "-L", "C:\\Program Files\\MySQL\\MySQL Server 8.0\\lib", // lib
+                "-I","C:\\Program Files\\MySQL\\mysql-connector-c++-9.4.0-winx64\\include", // mysql的头文件路径
+                "-L", "C:\\Program Files\\MySQL\\mysql-connector-c++-9.4.0-winx64\\lib", // lib
                 "-llibmysql" //
             ],
             "options": {

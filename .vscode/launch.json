@@ -3,6 +3,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "JDService",
+            "request": "launch",
+            "mainClass": "JDService",
+            "projectName": "business_system_e0c88ff5"
+        },
+        {
+            "type": "java",
+            "name": "MicroBusinessServer",
+            "request": "launch",
+            "mainClass": "MicroBusinessServer",
+            "projectName": "business_system_e0c88ff5"
+        },
+        {
+            "type": "java",
             "name": "MicroBusinessClient",
             "request": "launch",
             "mainClass": "MicroBusinessClient",
