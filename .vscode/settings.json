@@ -1,8 +1,0 @@
-{
-    "files.associations": {
-        "*.dbclient-js": "javascript",
-        "string": "cpp",
-        "format": "cpp"
-    },
-    "java.configuration.updateBuildConfiguration": "interactive"
-}

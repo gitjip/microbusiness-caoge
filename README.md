@@ -13,6 +13,88 @@
 - `build/`：编译输出目录
 - `logs/`：运行日志
 
+BUSINESS_SYSTEM/
+├── java-server/                          # Java服务端
+│   ├── src/
+│   │       │ └── microbusiness/
+│   │       │       ├── MicroBusinessServer.java
+│   │       │       ├── server/
+│   │       │       │   ├── ClientHandler.java
+│   │       │       │   └── SessionManager.java
+│   │       │       ├── dao/
+│   │       │       │   ├── ProductDAO.java
+│   │       │       │   ├── UserDAO.java
+│   │       │       │   └── OrderDAO.java
+│   │       │       ├── model/
+│   │       │       │   ├── Product.java
+│   │       │       │   ├── User.java
+│   │       │       │   ├── CartItem.java
+│   │       │       │   ├── ShoppingCart.java
+│   │       │       │   ├── Order.java
+│   │       │       │   └── OrderItem.java
+│   │       │       ├── service/
+│   │       │       │   ├── ProductService.java
+│   │       │       │   ├── CartService.java
+│   │       │       │   ├── OrderService.java
+│   │       │       │   └── PromotionService.java
+│   │       │       ├── strategy/
+│   │       │       │   ├── PromotionStrategy.java
+│   │       │       │   ├── DiscountStrategy.java
+│   │       │       │   ├── SecondItemDiscountStrategy.java
+│   │       │       │   ├── FullReductionStrategy.java
+│   │       │       │   └── PromotionContext.java
+│   │       │       ├── util/
+│   │       │       │   ├── HibernateUtil.java
+│   │       │       │   ├── DatabaseInitializer.java
+│   │       │       │   └── ProtocolParser.java
+│   │       │       └── exception/
+│   │       │           ├── BusinessException.java
+│   │       │           ├── ProductNotFoundException.java
+│   │       │           └── InsufficientStockException.java
+│   │       └── resources/
+│   │           ├── hibernate.cfg.xml
+│   │           ├── db.properties
+│   │           └── log4j2.xml
+│   ├── pom.xml
+│   └── README.md
+├── cpp-client/                           # C++客户端
+│   ├── include/
+│   │   └── MicroBusinessClient.h
+│   ├── src/
+│   │   └── MicroBusinessClient.cpp
+│   ├── resources/
+│   ├── CMakeLists.txt
+│   └── README.md
+├── database-scripts/                     # 数据库脚本
+│   ├── init_database.sql
+│   └── sample_data.sql
+├── docs/                                 # 项目文档
+│   ├── 架构设计.md
+│   ├── 协议说明.md
+│   ├── API文档.md
+│   └── 部署指南.md
+├── config/                               # 配置文件
+│   ├── server-config.properties
+│   └── client-config.properties
+├── lib/                                  # 依赖库
+│   ├── hibernate/
+│   │   ├── hibernate-core-5.6.0.Final.jar
+│   │   └── ...
+│   ├── mysql/
+│   │   └── mysql-connector-java-8.0.27.jar
+│   └── logging/
+│       ├── log4j-core-2.17.1.jar
+│       └── log4j-api-2.17.1.jar
+├── build/                                # 构建输出
+│   ├── java-server/
+│   │   └── micro-business-server.jar
+│   └── cpp-client/
+│       └── MicroBusinessClient.exe
+├── logs/                                 # 日志文件
+│   ├── server.log
+│   └── client.log
+└── README.md                             # 项目总说明
+
 ## 快速开始
 
 1. 初始化数据库：
