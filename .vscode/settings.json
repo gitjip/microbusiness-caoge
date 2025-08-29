@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "*.dbclient-js": "javascript",
+        "fstream": "cpp",
+        "xlocmes": "cpp",
+        "istream": "cpp"
+    }
+}
