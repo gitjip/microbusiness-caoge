@@ -4,5 +4,6 @@
         "fstream": "cpp",
         "xlocmes": "cpp",
         "istream": "cpp"
-    }
+    },
+    "java.configuration.updateBuildConfiguration": "interactive"
 }

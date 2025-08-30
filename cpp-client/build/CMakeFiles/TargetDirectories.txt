@@ -1,0 +1,3 @@
+D:/business_system0/cpp-client/build/CMakeFiles/MicroBusinessClient.dir
+D:/business_system0/cpp-client/build/CMakeFiles/ALL_BUILD.dir
+D:/business_system0/cpp-client/build/CMakeFiles/ZERO_CHECK.dir

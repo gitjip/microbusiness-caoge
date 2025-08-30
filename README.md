@@ -13,44 +13,47 @@
 - `build/`：编译输出目录
 - `logs/`：运行日志
 
-BUSINESS_SYSTEM/
+business-system/
 ├── java-server/                          # Java服务端
 │   ├── src/
-│   │       │ └── microbusiness/
-│   │       │       ├── MicroBusinessServer.java
-│   │       │       ├── server/
-│   │       │       │   ├── ClientHandler.java
-│   │       │       │   └── SessionManager.java
-│   │       │       ├── dao/
-│   │       │       │   ├── ProductDAO.java
-│   │       │       │   ├── UserDAO.java
-│   │       │       │   └── OrderDAO.java
-│   │       │       ├── model/
-│   │       │       │   ├── Product.java
-│   │       │       │   ├── User.java
-│   │       │       │   ├── CartItem.java
-│   │       │       │   ├── ShoppingCart.java
-│   │       │       │   ├── Order.java
-│   │       │       │   └── OrderItem.java
-│   │       │       ├── service/
-│   │       │       │   ├── ProductService.java
-│   │       │       │   ├── CartService.java
-│   │       │       │   ├── OrderService.java
-│   │       │       │   └── PromotionService.java
-│   │       │       ├── strategy/
-│   │       │       │   ├── PromotionStrategy.java
-│   │       │       │   ├── DiscountStrategy.java
-│   │       │       │   ├── SecondItemDiscountStrategy.java
-│   │       │       │   ├── FullReductionStrategy.java
-│   │       │       │   └── PromotionContext.java
-│   │       │       ├── util/
-│   │       │       │   ├── HibernateUtil.java
-│   │       │       │   ├── DatabaseInitializer.java
-│   │       │       │   └── ProtocolParser.java
-│   │       │       └── exception/
-│   │       │           ├── BusinessException.java
-│   │       │           ├── ProductNotFoundException.java
-│   │       │           └── InsufficientStockException.java
+│   │   └── main/
+│   │       ├── java/
+│   │       │   └── com/
+│   │       │       └── microbusiness/
+│   │       │           ├── MicroBusinessServer.java
+│   │       │           ├── server/
+│   │       │           │   ├── ClientHandler.java
+│   │       │           │   └── SessionManager.java
+│   │       │           ├── dao/
+│   │       │           │   ├── ProductDAO.java
+│   │       │           │   ├── UserDAO.java
+│   │       │           │   └── OrderDAO.java
+│   │       │           ├── model/
+│   │       │           │   ├── Product.java
+│   │       │           │   ├── User.java
+│   │       │           │   ├── CartItem.java
+│   │       │           │   ├── ShoppingCart.java
+│   │       │           │   ├── Order.java
+│   │       │           │   └── OrderItem.java
+│   │       │           ├── service/
+│   │       │           │   ├── ProductService.java
+│   │       │           │   ├── CartService.java
+│   │       │           │   ├── OrderService.java
+│   │       │           │   └── PromotionService.java
+│   │       │           ├── strategy/
+│   │       │           │   ├── PromotionStrategy.java
+│   │       │           │   ├── DiscountStrategy.java
+│   │       │           │   ├── SecondItemDiscountStrategy.java
+│   │       │           │   ├── FullReductionStrategy.java
+│   │       │           │   └── PromotionContext.java
+│   │       │           ├── util/
+│   │       │           │   ├── HibernateUtil.java
+│   │       │           │   ├── DatabaseInitializer.java
+│   │       │           │   └── ProtocolParser.java
+│   │       │           └── exception/
+│   │       │               ├── BusinessException.java
+│   │       │               ├── ProductNotFoundException.java
+│   │       │               └── InsufficientStockException.java
 │   │       └── resources/
 │   │           ├── hibernate.cfg.xml
 │   │           ├── db.properties

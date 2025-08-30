@@ -106,6 +106,7 @@ call :log_info "  │   └── micro-business-server.jar"
 call :log_info "  └── cpp-client/"
 call :log_info "      └── MicroBusinessClient.exe"
 
+pause
 endlocal
 exit /b 0
 
