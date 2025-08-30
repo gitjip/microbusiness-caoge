@@ -76,6 +76,13 @@ public class DatabaseInitializer {
             session = HibernateUtil.getSessionFactory().openSession();
             transaction = session.beginTransaction();
             
+            // 检查是否已存在数据
+            Long userCount = (Long) session.createQuery("select count(*) from User").uniqueResult();
+            if (userCount > 0) {
+                logger.info("Sample data already exists, skipping insertion");
+                return;
+            }
+            
             // 插入示例用户
             User admin = new User("admin", "admin123", "admin@example.com");
             User customer1 = new User("customer1", "password", "customer1@example.com");
@@ -190,7 +197,7 @@ public class DatabaseInitializer {
      */
     public static void resetDatabase() {
         clearDatabase();
-        insertSampleData();
+        // insertSampleData();
         logger.info("Database reset successfully");
     }
 }

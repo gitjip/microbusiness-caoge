@@ -100,15 +100,15 @@ if errorlevel 1 (
 )
 
 REM 复制可执行文件到构建目录
-if exist "Release\MicroBusinessClient.exe" (
-    copy "Release\MicroBusinessClient.exe" "%BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
-    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
-) else if exist "MicroBusinessClient.exe" (
-    copy "MicroBusinessClient.exe" "%BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
-    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
-) else if exist "MicroBusinessClient" (
-    copy "MicroBusinessClient" "%BUILD_DIR%\cpp-client\MicroBusinessClient"
-    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\MicroBusinessClient"
+if exist "Release\main.exe" (
+    copy "Release\main.exe" "%BUILD_DIR%\cpp-client\main.exe"
+    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\main.exe"
+) else if exist "main.exe" (
+    copy "main.exe" "%BUILD_DIR%\cpp-client\main.exe"
+    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\main.exe"
+) else if exist "main" (
+    copy "main" "%BUILD_DIR%\cpp-client\main"
+    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\main"
 ) else (
     call :log_warn "C++客户端构建失败，可执行文件未找到"
 )
@@ -123,7 +123,7 @@ call :log_info "  build/"
 call :log_info "  ├── java-server/"
 call :log_info "  │   └── micro-business-server.jar"
 call :log_info "  └── cpp-client/"
-call :log_info "      └── MicroBusinessClient.exe"
+call :log_info "      └── main.exe"
 
 pause
 endlocal

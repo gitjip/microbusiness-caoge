@@ -16,19 +16,19 @@ find_package(jsoncpp CONFIG REQUIRED)
 include_directories(include)
 
 # 添加可执行文件
-add_executable(MicroBusinessClient 
+add_executable(main
     src/MicroBusinessClient.cpp 
     src/main.cpp
 )
 
 # 链接库
 if(WIN32)
-    target_link_libraries(MicroBusinessClient 
+    target_link_libraries(main
         JsonCpp::JsonCpp
         ws2_32
     )
 else()
-    target_link_libraries(MicroBusinessClient 
+    target_link_libraries(main
         JsonCpp::JsonCpp
         pthread
     )

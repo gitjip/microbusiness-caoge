@@ -6,8 +6,8 @@
     <session-factory>
         <!-- 数据库连接设置 -->
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/micro_business?useSSL=false&amp;serverTimezone=UTC&amp;useUnicode=true&amp;characterEncoding=UTF-8</property>
-        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.url">jdbc:mysql://127.0.0.1:3306/micro_business?useSSL=false&amp;serverTimezone=UTC&amp;useUnicode=true&amp;characterEncoding=UTF-8</property>
+        <property name="hibernate.connection.username">microbusiness</property>
         <property name="hibernate.connection.password">password</property>
         
         <!-- 连接池设置 -->
@@ -28,10 +28,10 @@
         <property name="hibernate.hbm2ddl.auto">update</property>
         
         <!-- 实体类映射 -->
-        <mapping class="com.microbusiness.model.Product"/>
         <mapping class="com.microbusiness.model.User"/>
-        <mapping class="com.microbusiness.model.CartItem"/>
+        <mapping class="com.microbusiness.model.Product"/>
         <mapping class="com.microbusiness.model.Order"/>
         <mapping class="com.microbusiness.model.OrderItem"/>
+        <mapping class="com.microbusiness.model.CartItem"/>
     </session-factory>
 </hibernate-configuration>

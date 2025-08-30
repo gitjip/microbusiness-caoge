@@ -21,19 +21,23 @@ public class HibernateUtil {
     
     static {
         try {
-            // 创建SessionFactory
-            Configuration configuration = new Configuration();
-            
-            // 从hibernate.cfg.xml加载配置
-            configuration.configure("hibernate.cfg.xml");
-            
             // 创建ServiceRegistry
-            ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()
-                .applySettings(configuration.getProperties())
+            StandardServiceRegistry standardRegistry = new StandardServiceRegistryBuilder()
+                .configure("hibernate.cfg.xml")
                 .build();
-            
+
+            // 创建Metadata并手动添加实体类
+            Metadata metadata = new MetadataSources(standardRegistry)
+                .addAnnotatedClass(com.microbusiness.model.User.class)
+                .addAnnotatedClass(com.microbusiness.model.Product.class)
+                .addAnnotatedClass(com.microbusiness.model.CartItem.class)
+                .addAnnotatedClass(com.microbusiness.model.Order.class)
+                .addAnnotatedClass(com.microbusiness.model.OrderItem.class)
+                .getMetadataBuilder()
+                .build();
+
             // 创建SessionFactory
-            sessionFactory = configuration.buildSessionFactory(serviceRegistry);
+            sessionFactory = metadata.getSessionFactoryBuilder().build();
             
             logger.info("Hibernate SessionFactory created successfully");
         } catch (Throwable ex) {

@@ -5,5 +5,6 @@
         "xlocmes": "cpp",
         "istream": "cpp"
     },
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "cmake.sourceDirectory": "D:/business_system0/vcpkg/ports/argon2"
 }

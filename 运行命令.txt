@@ -1,0 +1,6 @@
+cd java-server
+java -jar target\micro-business-server-1.0.0-jar-with-dependencies.jar
+
+java重新编译命令
+mvn clean package -DskipTests=true
+java -jar target\micro-business-server-1.0.0-jar-with-dependencies.jar
