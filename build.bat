@@ -23,9 +23,11 @@ set "JAVA_SERVER_DIR=%ROOT_DIR%java-server"
 set "CPP_CLIENT_DIR=%ROOT_DIR%cpp-client"
 set "BUILD_DIR=%ROOT_DIR%build"
 
-REM 创建构建目录
-if not exist "%BUILD_DIR%\java-server" mkdir "%BUILD_DIR%\java-server"
-if not exist "%BUILD_DIR%\cpp-client" mkdir "%BUILD_DIR%\cpp-client"
+REM 清理并创建构建目录
+if exist "%BUILD_DIR%" rmdir /s /q "%BUILD_DIR%"
+mkdir "%BUILD_DIR%"
+mkdir "%BUILD_DIR%\java-server"
+mkdir "%BUILD_DIR%\cpp-client"
 
 REM 构建Java服务端
 call :log_info "构建Java服务端..."
@@ -42,7 +44,10 @@ REM 清理并打包
 call mvn clean package -DskipTests
 
 REM 复制JAR文件到构建目录
-if exist "target\micro-business-server-1.0.0-jar-with-dependencies.jar" (
+if exist "target\micro-business-server-1.0.0.jar" (
+    copy "target\micro-business-server-1.0.0.jar" "%BUILD_DIR%\java-server\micro-business-server.jar"
+    call :log_info "Java服务端构建成功: %BUILD_DIR%\java-server\micro-business-server.jar"
+) else if exist "target\micro-business-server-1.0.0-jar-with-dependencies.jar" (
     copy "target\micro-business-server-1.0.0-jar-with-dependencies.jar" "%BUILD_DIR%\java-server\micro-business-server.jar"
     call :log_info "Java服务端构建成功: %BUILD_DIR%\java-server\micro-business-server.jar"
 ) else (
@@ -62,29 +67,43 @@ if errorlevel 1 (
 )
 
 REM 创建构建目录
-if not exist "build" mkdir "build"
+if exist "build" rmdir /s /q "build"
+mkdir "build"
 cd build
 
 REM 运行CMake
 call cmake ..
+if errorlevel 1 (
+    call :log_error "CMake配置失败"
+    cd /d "%ROOT_DIR%"
+    goto :build_complete
+)
 
-REM 运行Make
-where mingw32-make >nul 2>nul
-if not errorlevel 1 (
-    call mingw32-make
-) else (
-    where make >nul 2>nul
+REM 使用CMake构建
+call cmake --build . --config Release
+if errorlevel 1 (
+    call :log_warn "CMake构建失败，尝试使用make命令"
+    REM 尝试使用make命令
+    where mingw32-make >nul 2>nul
     if not errorlevel 1 (
-        call make
+        call mingw32-make
     ) else (
-        call :log_warn "未找到make命令，跳过C++客户端构建"
-        cd /d "%ROOT_DIR%"
-        goto :build_complete
+        where make >nul 2>nul
+        if not errorlevel 1 (
+            call make
+        ) else (
+            call :log_warn "未找到make命令，跳过C++客户端构建"
+            cd /d "%ROOT_DIR%"
+            goto :build_complete
+        )
     )
 )
 
 REM 复制可执行文件到构建目录
-if exist "MicroBusinessClient.exe" (
+if exist "Release\MicroBusinessClient.exe" (
+    copy "Release\MicroBusinessClient.exe" "%BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
+    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
+) else if exist "MicroBusinessClient.exe" (
     copy "MicroBusinessClient.exe" "%BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
     call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\MicroBusinessClient.exe"
 ) else if exist "MicroBusinessClient" (

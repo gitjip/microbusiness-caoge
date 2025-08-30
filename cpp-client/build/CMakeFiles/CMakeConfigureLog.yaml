@@ -92,7 +92,7 @@ events:
       The output was:
       0
       适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-      生成启动时间为 2025/8/30 15:56:34。
+      生成启动时间为 2025/8/30 16:37:07。
       
       节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.vcxproj”(默认目标)。
       PrepareForBuild:
@@ -130,7 +130,7 @@ events:
           0 个警告
           0 个错误
       
-      已用时间 00:00:02.09
+      已用时间 00:00:01.47
       
       
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
@@ -1007,7 +1007,7 @@ events:
       The output was:
       0
       适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-      生成启动时间为 2025/8/30 15:56:37。
+      生成启动时间为 2025/8/30 16:37:09。
       
       节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj”(默认目标)。
       PrepareForBuild:
@@ -1045,7 +1045,7 @@ events:
           0 个警告
           0 个错误
       
-      已用时间 00:00:01.47
+      已用时间 00:00:01.31
       
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
@@ -1577,8 +1577,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-8n0y91"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-8n0y91"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ty5drj"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ty5drj"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1587,49 +1587,49 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-8n0y91'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ty5drj'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_d262a.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_fe6f8.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/8/30 15:56:39。
+        生成启动时间为 2025/8/30 16:37:11。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\cmTC_d262a.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\cmTC_fe6f8.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_d262a.dir\\Debug\\”。
+          正在创建目录“cmTC_fe6f8.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\Debug\\”。
-          正在创建目录“cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\Debug\\”。
+          正在创建目录“cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_d262a.dir\\Debug\\\\" /Fd"cmTC_d262a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_fe6f8.dir\\Debug\\\\" /Fd"cmTC_fe6f8.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_d262a.dir\\Debug\\\\" /Fd"cmTC_d262a.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_fe6f8.dir\\Debug\\\\" /Fd"cmTC_fe6f8.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           CMakeCCompilerABI.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\Debug\\cmTC_d262a.exe" /INCREMENTAL /ILK:"cmTC_d262a.dir\\Debug\\cmTC_d262a.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-8n0y91/Debug/cmTC_d262a.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-8n0y91/Debug/cmTC_d262a.lib" /MACHINE:X64  /machine:x64 cmTC_d262a.dir\\Debug\\CMakeCCompilerABI.obj
-          cmTC_d262a.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\Debug\\cmTC_d262a.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\Debug\\cmTC_fe6f8.exe" /INCREMENTAL /ILK:"cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ty5drj/Debug/cmTC_fe6f8.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ty5drj/Debug/cmTC_fe6f8.lib" /MACHINE:X64  /machine:x64 cmTC_fe6f8.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_fe6f8.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\Debug\\cmTC_fe6f8.exe
         AppLocalFromInstalled:
-          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\Debug\\cmTC_d262a.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\cmTC_d262a.write.1u.tlog" "cmTC_d262a.dir\\Debug\\vcpkg.applocal.log"
+          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\Debug\\cmTC_fe6f8.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\cmTC_fe6f8.write.1u.tlog" "cmTC_fe6f8.dir\\Debug\\vcpkg.applocal.log"
           'pwsh.exe' is not recognized as an internal or external command,
           operable program or batch file.
-          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\Debug\\cmTC_d262a.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\cmTC_d262a.write.1u.tlog" "cmTC_d262a.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
-          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\Debug\\cmTC_d262a.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\cmTC_d262a.write.1u.tlog" "cmTC_d262a.dir\\Debug\\vcpkg.applocal.log"
+          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\Debug\\cmTC_fe6f8.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\cmTC_fe6f8.write.1u.tlog" "cmTC_fe6f8.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
+          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\Debug\\cmTC_fe6f8.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\cmTC_fe6f8.write.1u.tlog" "cmTC_fe6f8.dir\\Debug\\vcpkg.applocal.log"
         FinalizeBuildStatus:
-          正在删除文件“cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\unsuccessfulbuild”。
-          正在对“cmTC_d262a.dir\\Debug\\cmTC_d262a.tlog\\cmTC_d262a.lastbuildstate”执行 Touch 任务。
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-8n0y91\\cmTC_d262a.vcxproj”(默认目标)的操作。
+          正在删除文件“cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_fe6f8.dir\\Debug\\cmTC_fe6f8.tlog\\cmTC_fe6f8.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ty5drj\\cmTC_fe6f8.vcxproj”(默认目标)的操作。
         
         已成功生成。
             0 个警告
             0 个错误
         
-        已用时间 00:00:01.25
+        已用时间 00:00:01.32
         
       exitCode: 0
   -
@@ -1669,8 +1669,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ogc6zu"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ogc6zu"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-tzhii4"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-tzhii4"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1680,49 +1680,49 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ogc6zu'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-tzhii4'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_2e328.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_ce5ec.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/8/30 15:56:41。
+        生成启动时间为 2025/8/30 16:37:13。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\cmTC_2e328.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\cmTC_ce5ec.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_2e328.dir\\Debug\\”。
+          正在创建目录“cmTC_ce5ec.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\Debug\\”。
-          正在创建目录“cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\Debug\\”。
+          正在创建目录“cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_2e328.dir\\Debug\\\\" /Fd"cmTC_2e328.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_ce5ec.dir\\Debug\\\\" /Fd"cmTC_ce5ec.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_2e328.dir\\Debug\\\\" /Fd"cmTC_2e328.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_ce5ec.dir\\Debug\\\\" /Fd"cmTC_ce5ec.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           CMakeCXXCompilerABI.cpp
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\Debug\\cmTC_2e328.exe" /INCREMENTAL /ILK:"cmTC_2e328.dir\\Debug\\cmTC_2e328.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ogc6zu/Debug/cmTC_2e328.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-ogc6zu/Debug/cmTC_2e328.lib" /MACHINE:X64  /machine:x64 cmTC_2e328.dir\\Debug\\CMakeCXXCompilerABI.obj
-          cmTC_2e328.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\Debug\\cmTC_2e328.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\Debug\\cmTC_ce5ec.exe" /INCREMENTAL /ILK:"cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-tzhii4/Debug/cmTC_ce5ec.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-tzhii4/Debug/cmTC_ce5ec.lib" /MACHINE:X64  /machine:x64 cmTC_ce5ec.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_ce5ec.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\Debug\\cmTC_ce5ec.exe
         AppLocalFromInstalled:
-          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\Debug\\cmTC_2e328.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\cmTC_2e328.write.1u.tlog" "cmTC_2e328.dir\\Debug\\vcpkg.applocal.log"
+          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\Debug\\cmTC_ce5ec.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\cmTC_ce5ec.write.1u.tlog" "cmTC_ce5ec.dir\\Debug\\vcpkg.applocal.log"
           'pwsh.exe' is not recognized as an internal or external command,
           operable program or batch file.
-          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\Debug\\cmTC_2e328.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\cmTC_2e328.write.1u.tlog" "cmTC_2e328.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
-          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\Debug\\cmTC_2e328.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\cmTC_2e328.write.1u.tlog" "cmTC_2e328.dir\\Debug\\vcpkg.applocal.log"
+          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\Debug\\cmTC_ce5ec.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\cmTC_ce5ec.write.1u.tlog" "cmTC_ce5ec.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
+          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\Debug\\cmTC_ce5ec.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\cmTC_ce5ec.write.1u.tlog" "cmTC_ce5ec.dir\\Debug\\vcpkg.applocal.log"
         FinalizeBuildStatus:
-          正在删除文件“cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\unsuccessfulbuild”。
-          正在对“cmTC_2e328.dir\\Debug\\cmTC_2e328.tlog\\cmTC_2e328.lastbuildstate”执行 Touch 任务。
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-ogc6zu\\cmTC_2e328.vcxproj”(默认目标)的操作。
+          正在删除文件“cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_ce5ec.dir\\Debug\\cmTC_ce5ec.tlog\\cmTC_ce5ec.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-tzhii4\\cmTC_ce5ec.vcxproj”(默认目标)的操作。
         
         已成功生成。
             0 个警告
             0 个错误
         
-        已用时间 00:00:01.23
+        已用时间 00:00:01.28
         
       exitCode: 0
   -
@@ -1756,644 +1756,7 @@ events:
   -
     kind: "find_package-v1"
     backtrace:
-      - "CMakeLists.txt:7 (find_package)"
-    name: "JsonCpp"
-    configs:
-      -
-        filename: "JsonCppConfig.cmake"
-        kind: "cmake"
-      -
-        filename: "jsoncpp-config.cmake"
-        kind: "cmake"
-    version_request:
-      exact: false
-    settings:
-      required: "required_explicit"
-      quiet: false
-      global: false
-      policy_scope: true
-      bypass_provider: false
-      names:
-        - "JsonCpp"
-      path_suffixes:
-        - ""
-      paths:
-        CMAKE_FIND_USE_CMAKE_PATH: true
-        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
-        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
-        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
-        CMAKE_FIND_USE_INSTALL_PREFIX: true
-        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
-        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
-        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
-        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
-    candidates:
-      -
-        path: "D:/business_system0/cpp-client/build/CMakeFiles/pkgRedirects/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/business_system0/cpp-client/build/CMakeFiles/pkgRedirects/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/condabin/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/condabin/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Common Files/Oracle/Java/javapath/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Common Files/Oracle/Java/javapath/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/jdk-24/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/jdk-24/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/wbem/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/wbem/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/WindowsPowerShell/v1.0/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/WindowsPowerShell/v1.0/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/OpenSSH/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/OpenSSH/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/dotnet/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/dotnet/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/cmake/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/cmake/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/include/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/include/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/tools/Graphviz/Graphviz-12.2.1-win64/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/tools/Graphviz/Graphviz-12.2.1-win64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Scripts/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Scripts/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/cmake/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/cmake/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/mingw-w64/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/mingw-w64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/MATLAB/R2023a/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/MATLAB/R2023a/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Git/cmd/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Git/cmd/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/MySQL Server 8.0/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/MySQL Server 8.0/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/apache-maven-3.9.11/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/apache-maven-3.9.11/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/vcpkg/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/vcpkg/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/CMake/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/CMake/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WindowsApps/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WindowsApps/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/texlive/2024/bin/windows/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/texlive/2024/bin/windows/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/node_global/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/node_global/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/JetBrains/Toolbox/scripts/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/JetBrains/Toolbox/scripts/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/JetBrains/PyCharm 2025.1.3/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/JetBrains/PyCharm 2025.1.3/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WinGet/Packages/Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WinGet/Packages/Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/JsonCppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-    found: null
-    search_context:
-      ENV{PATH}:
-        - "D:\\Tools\\Anaconda3\\condabin"
-        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
-        - "D:\\Tools\\Java\\jdk-24\\bin"
-        - "C:\\Tools\\bin"
-        - "C:\\WINDOWS\\system32"
-        - "C:\\WINDOWS"
-        - "C:\\WINDOWS\\System32\\Wbem"
-        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
-        - "C:\\WINDOWS\\System32\\OpenSSH\\"
-        - "C:\\Program Files\\dotnet\\"
-        - "C:\\Program Files\\nodejs\\"
-        - "C:\\Program Files\\nodejs\\node_global\\node_modules"
-        - "C:\\Tools\\msys\\mingw64\\bin"
-        - "C:\\Tools\\msys\\mingw64\\lib"
-        - "C:\\Tools\\msys\\mingw64\\include"
-        - "C:\\Tools\\Microsoft VS Code\\tools\\Graphviz\\Graphviz-12.2.1-win64\\bin"
-        - "D:\\Tools\\python\\.venv\\Scripts\\python.exe"
-        - "D:\\Tools\\python\\.venv\\Scripts\\"
-        - "D:\\Tools\\Anaconda3"
-        - "D:\\Tools\\Anaconda3\\Scripts"
-        - "D:\\Tools\\Anaconda3\\Library\\bin"
-        - "D:\\Tools\\Anaconda3\\Library\\mingw-w64\\bin"
-        - "D:\\Tools\\MATLAB\\R2023a"
-        - "C:\\Program Files\\Git\\cmd"
-        - "D:\\Tools\\Java\\jdk-24"
-        - "D:\\Tools\\Java\\jdk-24\\bin"
-        - "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin"
-        - "C:\\Program Files\\MySQL\\mysql-connector-c++-9.4.0-winx64\\bin"
-        - "D:\\Tools\\Java\\apache-maven-3.9.11\\bin"
-        - "D:\\Tools\\vcpkg"
-        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
-        - "D:\\Tools\\CMake\\bin"
-        - "C:\\Users\\25531\\AppData\\Local\\Microsoft\\WindowsApps"
-        - "C:\\texlive\\2024\\bin\\windows"
-        - "C:\\Program Files\\JetBrains\\PyCharm 2024.3.1.1\\bin"
-        - "C:\\Tools\\Microsoft VS Code\\bin"
-        - "C:\\Program Files\\nodejs\\node_global"
-        - "C:\\Users\\25531\\AppData\\Local\\JetBrains\\Toolbox\\scripts"
-        - "C:\\Program Files\\JetBrains\\PyCharm 2025.1.3\\bin"
-        - "C:\\Users\\25531\\.dotnet\\tools"
-        - "C:\\Users\\25531\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe"
-      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/MicroBusinessClient"
-      CMAKE_SYSTEM_PREFIX_PATH:
-        - "C:/Program Files"
-        - "C:/Program Files (x86)"
-        - "D:/Tools/CMake"
-        - "C:/Program Files (x86)/MicroBusinessClient"
-...
-
----
-events:
-  -
-    kind: "find-v1"
-    backtrace:
-      - "D:/Tools/CMake/share/cmake-4.1/Modules/FindPkgConfig.cmake:69 (find_program)"
-      - "CMakeLists.txt:10 (find_package)"
-    mode: "program"
-    variable: "PKG_CONFIG_EXECUTABLE"
-    description: "pkg-config executable"
-    settings:
-      SearchFramework: "NEVER"
-      SearchAppBundle: "NEVER"
-      CMAKE_FIND_USE_CMAKE_PATH: true
-      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
-      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
-      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
-      CMAKE_FIND_USE_INSTALL_PREFIX: true
-    names:
-      - "pkg-config.bat"
-      - "pkg-config"
-      - "pkgconf"
-    candidate_directories:
-      - "D:/Tools/Anaconda3/condabin/"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/"
-      - "D:/Tools/Java/jdk-24/bin/"
-      - "C:/Tools/bin/"
-      - "C:/Windows/System32/"
-      - "C:/Windows/"
-      - "C:/Windows/System32/wbem/"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
-      - "C:/Windows/System32/OpenSSH/"
-      - "C:/Program Files/dotnet/"
-      - "C:/Program Files/nodejs/"
-      - "C:/Program Files/nodejs/node_global/node_modules/"
-      - "C:/Tools/msys/mingw64/bin/"
-      - "C:/Tools/msys/mingw64/lib/"
-      - "C:/Tools/msys/mingw64/include/"
-      - "C:/Tools/Microsoft VS Code/tools/Graphviz/Graphviz-12.2.1-win64/bin/"
-      - "D:/Tools/python/.venv/Scripts/python.exe/"
-      - "D:/Tools/python/.venv/Scripts/"
-      - "D:/Tools/Anaconda3/"
-      - "D:/Tools/Anaconda3/Scripts/"
-      - "D:/Tools/Anaconda3/Library/bin/"
-      - "D:/Tools/Anaconda3/Library/mingw-w64/bin/"
-      - "D:/Tools/MATLAB/R2023a/"
-      - "C:/Program Files/Git/cmd/"
-      - "D:/Tools/Java/jdk-24/"
-      - "C:/Program Files/MySQL/MySQL Server 8.0/bin/"
-      - "C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/bin/"
-      - "D:/Tools/Java/apache-maven-3.9.11/bin/"
-      - "D:/Tools/vcpkg/"
-      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
-      - "D:/Tools/CMake/bin/"
-      - "C:/Users/25531/AppData/Local/Microsoft/WindowsApps/"
-      - "C:/texlive/2024/bin/windows/"
-      - "C:/Program Files/JetBrains/PyCharm 2024.3.1.1/bin/"
-      - "C:/Tools/Microsoft VS Code/bin/"
-      - "C:/Program Files/nodejs/node_global/"
-      - "C:/Users/25531/AppData/Local/JetBrains/Toolbox/scripts/"
-      - "C:/Program Files/JetBrains/PyCharm 2025.1.3/bin/"
-      - "C:/Users/25531/.dotnet/tools/"
-      - "C:/Users/25531/AppData/Local/Microsoft/WinGet/Packages/Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe/"
-      - "C:/Program Files/bin/"
-      - "C:/Program Files/sbin/"
-      - "C:/Program Files/"
-      - "C:/Program Files (x86)/bin/"
-      - "C:/Program Files (x86)/sbin/"
-      - "C:/Program Files (x86)/"
-      - "D:/Tools/CMake/bin/"
-      - "D:/Tools/CMake/sbin/"
-      - "D:/Tools/CMake/"
-      - "C:/Program Files (x86)/MicroBusinessClient/bin/"
-      - "C:/Program Files (x86)/MicroBusinessClient/sbin/"
-      - "C:/Program Files (x86)/MicroBusinessClient/"
-    searched_directories:
-      - "D:/Tools/Anaconda3/condabin/pkg-config.bat.com"
-      - "D:/Tools/Anaconda3/condabin/pkg-config.bat.exe"
-      - "D:/Tools/Anaconda3/condabin/pkg-config.bat"
-      - "D:/Tools/Anaconda3/condabin/pkg-config.com"
-      - "D:/Tools/Anaconda3/condabin/pkg-config.exe"
-      - "D:/Tools/Anaconda3/condabin/pkg-config"
-      - "D:/Tools/Anaconda3/condabin/pkgconf.com"
-      - "D:/Tools/Anaconda3/condabin/pkgconf.exe"
-      - "D:/Tools/Anaconda3/condabin/pkgconf"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkg-config.bat.com"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkg-config.bat.exe"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkg-config.bat"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkg-config.com"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkg-config.exe"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkg-config"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkgconf.com"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkgconf.exe"
-      - "C:/Program Files/Common Files/Oracle/Java/javapath/pkgconf"
-      - "D:/Tools/Java/jdk-24/bin/pkg-config.bat.com"
-      - "D:/Tools/Java/jdk-24/bin/pkg-config.bat.exe"
-      - "D:/Tools/Java/jdk-24/bin/pkg-config.bat"
-      - "D:/Tools/Java/jdk-24/bin/pkg-config.com"
-      - "D:/Tools/Java/jdk-24/bin/pkg-config.exe"
-      - "D:/Tools/Java/jdk-24/bin/pkg-config"
-      - "D:/Tools/Java/jdk-24/bin/pkgconf.com"
-      - "D:/Tools/Java/jdk-24/bin/pkgconf.exe"
-      - "D:/Tools/Java/jdk-24/bin/pkgconf"
-      - "C:/Tools/bin/pkg-config.bat.com"
-      - "C:/Tools/bin/pkg-config.bat.exe"
-      - "C:/Tools/bin/pkg-config.bat"
-      - "C:/Tools/bin/pkg-config.com"
-      - "C:/Tools/bin/pkg-config.exe"
-      - "C:/Tools/bin/pkg-config"
-      - "C:/Tools/bin/pkgconf.com"
-      - "C:/Tools/bin/pkgconf.exe"
-      - "C:/Tools/bin/pkgconf"
-      - "C:/Windows/System32/pkg-config.bat.com"
-      - "C:/Windows/System32/pkg-config.bat.exe"
-      - "C:/Windows/System32/pkg-config.bat"
-      - "C:/Windows/System32/pkg-config.com"
-      - "C:/Windows/System32/pkg-config.exe"
-      - "C:/Windows/System32/pkg-config"
-      - "C:/Windows/System32/pkgconf.com"
-      - "C:/Windows/System32/pkgconf.exe"
-      - "C:/Windows/System32/pkgconf"
-      - "C:/Windows/pkg-config.bat.com"
-      - "C:/Windows/pkg-config.bat.exe"
-      - "C:/Windows/pkg-config.bat"
-      - "C:/Windows/pkg-config.com"
-      - "C:/Windows/pkg-config.exe"
-      - "C:/Windows/pkg-config"
-      - "C:/Windows/pkgconf.com"
-      - "C:/Windows/pkgconf.exe"
-      - "C:/Windows/pkgconf"
-      - "C:/Windows/System32/wbem/pkg-config.bat.com"
-      - "C:/Windows/System32/wbem/pkg-config.bat.exe"
-      - "C:/Windows/System32/wbem/pkg-config.bat"
-      - "C:/Windows/System32/wbem/pkg-config.com"
-      - "C:/Windows/System32/wbem/pkg-config.exe"
-      - "C:/Windows/System32/wbem/pkg-config"
-      - "C:/Windows/System32/wbem/pkgconf.com"
-      - "C:/Windows/System32/wbem/pkgconf.exe"
-      - "C:/Windows/System32/wbem/pkgconf"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.bat.com"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.bat.exe"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.bat"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.com"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config.exe"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkg-config"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkgconf.com"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkgconf.exe"
-      - "C:/Windows/System32/WindowsPowerShell/v1.0/pkgconf"
-      - "C:/Windows/System32/OpenSSH/pkg-config.bat.com"
-      - "C:/Windows/System32/OpenSSH/pkg-config.bat.exe"
-      - "C:/Windows/System32/OpenSSH/pkg-config.bat"
-      - "C:/Windows/System32/OpenSSH/pkg-config.com"
-      - "C:/Windows/System32/OpenSSH/pkg-config.exe"
-      - "C:/Windows/System32/OpenSSH/pkg-config"
-      - "C:/Windows/System32/OpenSSH/pkgconf.com"
-      - "C:/Windows/System32/OpenSSH/pkgconf.exe"
-      - "C:/Windows/System32/OpenSSH/pkgconf"
-      - "C:/Program Files/dotnet/pkg-config.bat.com"
-      - "C:/Program Files/dotnet/pkg-config.bat.exe"
-      - "C:/Program Files/dotnet/pkg-config.bat"
-      - "C:/Program Files/dotnet/pkg-config.com"
-      - "C:/Program Files/dotnet/pkg-config.exe"
-      - "C:/Program Files/dotnet/pkg-config"
-      - "C:/Program Files/dotnet/pkgconf.com"
-      - "C:/Program Files/dotnet/pkgconf.exe"
-      - "C:/Program Files/dotnet/pkgconf"
-      - "C:/Program Files/nodejs/pkg-config.bat.com"
-      - "C:/Program Files/nodejs/pkg-config.bat.exe"
-      - "C:/Program Files/nodejs/pkg-config.bat"
-      - "C:/Program Files/nodejs/pkg-config.com"
-      - "C:/Program Files/nodejs/pkg-config.exe"
-      - "C:/Program Files/nodejs/pkg-config"
-      - "C:/Program Files/nodejs/pkgconf.com"
-      - "C:/Program Files/nodejs/pkgconf.exe"
-      - "C:/Program Files/nodejs/pkgconf"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkg-config.bat.com"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkg-config.bat.exe"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkg-config.bat"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkg-config.com"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkg-config.exe"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkg-config"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkgconf.com"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkgconf.exe"
-      - "C:/Program Files/nodejs/node_global/node_modules/pkgconf"
-      - "C:/Tools/msys/mingw64/bin/pkg-config.bat.com"
-      - "C:/Tools/msys/mingw64/bin/pkg-config.bat.exe"
-      - "C:/Tools/msys/mingw64/bin/pkg-config.bat"
-      - "C:/Tools/msys/mingw64/bin/pkg-config.com"
-    found: "C:/Tools/msys/mingw64/bin/pkg-config.exe"
-    search_context:
-      ENV{PATH}:
-        - "D:\\Tools\\Anaconda3\\condabin"
-        - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
-        - "D:\\Tools\\Java\\jdk-24\\bin"
-        - "C:\\Tools\\bin"
-        - "C:\\WINDOWS\\system32"
-        - "C:\\WINDOWS"
-        - "C:\\WINDOWS\\System32\\Wbem"
-        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
-        - "C:\\WINDOWS\\System32\\OpenSSH\\"
-        - "C:\\Program Files\\dotnet\\"
-        - "C:\\Program Files\\nodejs\\"
-        - "C:\\Program Files\\nodejs\\node_global\\node_modules"
-        - "C:\\Tools\\msys\\mingw64\\bin"
-        - "C:\\Tools\\msys\\mingw64\\lib"
-        - "C:\\Tools\\msys\\mingw64\\include"
-        - "C:\\Tools\\Microsoft VS Code\\tools\\Graphviz\\Graphviz-12.2.1-win64\\bin"
-        - "D:\\Tools\\python\\.venv\\Scripts\\python.exe"
-        - "D:\\Tools\\python\\.venv\\Scripts\\"
-        - "D:\\Tools\\Anaconda3"
-        - "D:\\Tools\\Anaconda3\\Scripts"
-        - "D:\\Tools\\Anaconda3\\Library\\bin"
-        - "D:\\Tools\\Anaconda3\\Library\\mingw-w64\\bin"
-        - "D:\\Tools\\MATLAB\\R2023a"
-        - "C:\\Program Files\\Git\\cmd"
-        - "D:\\Tools\\Java\\jdk-24"
-        - "D:\\Tools\\Java\\jdk-24\\bin"
-        - "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin"
-        - "C:\\Program Files\\MySQL\\mysql-connector-c++-9.4.0-winx64\\bin"
-        - "D:\\Tools\\Java\\apache-maven-3.9.11\\bin"
-        - "D:\\Tools\\vcpkg"
-        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
-        - "D:\\Tools\\CMake\\bin"
-        - "C:\\Users\\25531\\AppData\\Local\\Microsoft\\WindowsApps"
-        - "C:\\texlive\\2024\\bin\\windows"
-        - "C:\\Program Files\\JetBrains\\PyCharm 2024.3.1.1\\bin"
-        - "C:\\Tools\\Microsoft VS Code\\bin"
-        - "C:\\Program Files\\nodejs\\node_global"
-        - "C:\\Users\\25531\\AppData\\Local\\JetBrains\\Toolbox\\scripts"
-        - "C:\\Program Files\\JetBrains\\PyCharm 2025.1.3\\bin"
-        - "C:\\Users\\25531\\.dotnet\\tools"
-        - "C:\\Users\\25531\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe"
-      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/MicroBusinessClient"
-      CMAKE_SYSTEM_PREFIX_PATH:
-        - "C:/Program Files"
-        - "C:/Program Files (x86)"
-        - "D:/Tools/CMake"
-        - "C:/Program Files (x86)/MicroBusinessClient"
-  -
-    kind: "find_package-v1"
-    backtrace:
-      - "CMakeLists.txt:16 (find_package)"
+      - "CMakeLists.txt:13 (find_package)"
     name: "jsoncpp"
     configs:
       -
@@ -2405,8 +1768,8 @@ events:
     version_request:
       exact: false
     settings:
-      required: "optional"
-      quiet: true
+      required: "required_explicit"
+      quiet: false
       global: false
       policy_scope: true
       bypass_provider: false
@@ -2434,311 +1797,20 @@ events:
         mode: "config"
         reason: "no_exist"
       -
-        path: "D:/Tools/Anaconda3/condabin/jsoncppConfig.cmake"
+        path: "D:/business_system0/vcpkg/installed/x64-windows/jsoncppConfig.cmake"
         mode: "config"
         reason: "no_exist"
       -
-        path: "D:/Tools/Anaconda3/condabin/jsoncpp-config.cmake"
+        path: "D:/business_system0/vcpkg/installed/x64-windows/jsoncpp-config.cmake"
         mode: "config"
         reason: "no_exist"
-      -
-        path: "C:/Program Files/Common Files/Oracle/Java/javapath/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Common Files/Oracle/Java/javapath/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/jdk-24/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/jdk-24/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/wbem/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/wbem/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/WindowsPowerShell/v1.0/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/WindowsPowerShell/v1.0/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/OpenSSH/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Windows/System32/OpenSSH/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/dotnet/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/dotnet/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/cmake/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/lib/cmake/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/include/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/msys/mingw64/include/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/tools/Graphviz/Graphviz-12.2.1-win64/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/tools/Graphviz/Graphviz-12.2.1-win64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Scripts/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Scripts/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/cmake/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/cmake/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/mingw-w64/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Anaconda3/Library/mingw-w64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/MATLAB/R2023a/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/MATLAB/R2023a/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Git/cmd/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/Git/cmd/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/MySQL Server 8.0/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/MySQL Server 8.0/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/MySQL/mysql-connector-c++-9.4.0-winx64/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/apache-maven-3.9.11/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/Java/apache-maven-3.9.11/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/vcpkg/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/vcpkg/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/CMake/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "D:/Tools/CMake/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WindowsApps/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WindowsApps/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/texlive/2024/bin/windows/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/texlive/2024/bin/windows/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Tools/Microsoft VS Code/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/node_global/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/nodejs/node_global/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/JetBrains/Toolbox/scripts/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/JetBrains/Toolbox/scripts/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/JetBrains/PyCharm 2025.1.3/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/JetBrains/PyCharm 2025.1.3/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WinGet/Packages/Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Users/25531/AppData/Local/Microsoft/WinGet/Packages/Game1024.OpenSpeedy_Microsoft.Winget.Source_8wekyb3d8bbwe/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/jsoncppConfig.cmake"
-        mode: "config"
-        reason: "no_exist"
-      -
-        path: "C:/Program Files (x86)/jsoncpp-config.cmake"
-        mode: "config"
-        reason: "no_exist"
-    found: null
+    found:
+      path: "D:/business_system0/vcpkg/installed/x64-windows/share/jsoncpp/jsoncppConfig.cmake"
+      mode: "config"
+      version: "1.9.6"
     search_context:
+      CMAKE_PREFIX_PATH:
+        - "D:/business_system0/vcpkg/installed/x64-windows"
       ENV{PATH}:
         - "D:\\Tools\\Anaconda3\\condabin"
         - "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath"
