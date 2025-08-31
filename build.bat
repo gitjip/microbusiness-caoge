@@ -21,13 +21,6 @@ REM 项目根目录
 set "ROOT_DIR=%~dp0"
 set "JAVA_SERVER_DIR=%ROOT_DIR%java-server"
 set "CPP_CLIENT_DIR=%ROOT_DIR%cpp-client"
-set "BUILD_DIR=%ROOT_DIR%build"
-
-REM 清理并创建构建目录
-if exist "%BUILD_DIR%" rmdir /s /q "%BUILD_DIR%"
-mkdir "%BUILD_DIR%"
-mkdir "%BUILD_DIR%\java-server"
-mkdir "%BUILD_DIR%\cpp-client"
 
 REM 构建Java服务端
 call :log_info "构建Java服务端..."
@@ -43,13 +36,11 @@ if errorlevel 1 (
 REM 清理并打包
 call mvn clean package -DskipTests
 
-REM 复制JAR文件到构建目录
+REM 检查构建结果
 if exist "target\micro-business-server-1.0.0.jar" (
-    copy "target\micro-business-server-1.0.0.jar" "%BUILD_DIR%\java-server\micro-business-server.jar"
-    call :log_info "Java服务端构建成功: %BUILD_DIR%\java-server\micro-business-server.jar"
+    call :log_info "Java服务端构建成功: target\micro-business-server-1.0.0.jar"
 ) else if exist "target\micro-business-server-1.0.0-jar-with-dependencies.jar" (
-    copy "target\micro-business-server-1.0.0-jar-with-dependencies.jar" "%BUILD_DIR%\java-server\micro-business-server.jar"
-    call :log_info "Java服务端构建成功: %BUILD_DIR%\java-server\micro-business-server.jar"
+    call :log_info "Java服务端构建成功: target\micro-business-server-1.0.0-jar-with-dependencies.jar"
 ) else (
     call :log_error "Java服务端构建失败，JAR文件未找到"
     exit /b 1
@@ -99,16 +90,13 @@ if errorlevel 1 (
     )
 )
 
-REM 复制可执行文件到构建目录
+REM 检查构建结果
 if exist "Release\main.exe" (
-    copy "Release\main.exe" "%BUILD_DIR%\cpp-client\main.exe"
-    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\main.exe"
+    call :log_info "C++客户端构建成功: Release\main.exe"
 ) else if exist "main.exe" (
-    copy "main.exe" "%BUILD_DIR%\cpp-client\main.exe"
-    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\main.exe"
+    call :log_info "C++客户端构建成功: main.exe"
 ) else if exist "main" (
-    copy "main" "%BUILD_DIR%\cpp-client\main"
-    call :log_info "C++客户端构建成功: %BUILD_DIR%\cpp-client\main"
+    call :log_info "C++客户端构建成功: main"
 ) else (
     call :log_warn "C++客户端构建失败，可执行文件未找到"
 )
@@ -117,13 +105,6 @@ if exist "Release\main.exe" (
 cd /d "%ROOT_DIR%"
 
 call :log_info "微商系统构建完成!"
-call :log_info "构建输出目录: %BUILD_DIR%"
-call :log_info "目录结构:"
-call :log_info "  build/"
-call :log_info "  ├── java-server/"
-call :log_info "  │   └── micro-business-server.jar"
-call :log_info "  └── cpp-client/"
-call :log_info "      └── main.exe"
 
 pause
 endlocal

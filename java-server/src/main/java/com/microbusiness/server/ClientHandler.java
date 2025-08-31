@@ -23,6 +23,7 @@ import java.util.List;
 
 public class ClientHandler implements Runnable {
     private static final Logger logger = LogManager.getLogger(ClientHandler.class);
+    private static final int READ_TIMEOUT = 30000; // 30秒超时
     private Socket clientSocket;
     private PrintWriter out;
     private BufferedReader in;
@@ -43,6 +44,9 @@ public class ClientHandler implements Runnable {
     @Override
     public void run() {
         try {
+            // 设置Socket超时
+            clientSocket.setSoTimeout(READ_TIMEOUT);
+            
             // 获取输入输出流
             out = new PrintWriter(clientSocket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
@@ -54,26 +58,26 @@ public class ClientHandler implements Runnable {
                 // 处理客户端请求
                 String response = processRequest(inputLine);
                 
-                // 发送响应
-                out.println(response);
-                logger.info("Sent to client: " + response);
-            }
-        } catch (IOException e) {
-            logger.error("Error handling client: " + e.getMessage(), e);
-        } finally {
-            try {
-                // 清理资源
-                if (in != null) in.close();
-                if (out != null) out.close();
-                if (clientSocket != null) clientSocket.close();
-                
-                // 清理用户会话
-                if (sessionId != null) {
-                    SessionManager.getInstance().removeSession(sessionId);
+                // 发送响应前检查连接状态
+                if (!clientSocket.isClosed() && out != null) {
+                    out.println(response);
+                    logger.info("Sent to client: " + response);
                 }
-            } catch (IOException e) {
-                logger.error("Error closing resources: " + e.getMessage(), e);
             }
+        } catch (java.net.SocketTimeoutException e) {
+            logger.info("Client timeout: " + clientSocket.getInetAddress().getHostAddress());
+        } catch (java.net.SocketException e) {
+            // 客户端连接异常断开 - 这是正常情况，只记录INFO级别日志
+            logger.info("Client disconnected: " + clientSocket.getInetAddress().getHostAddress() + 
+                       " - " + e.getMessage());
+        } catch (IOException e) {
+            // 其他IO异常 - 记录ERROR级别
+            logger.error("Error handling client: " + e.getMessage(), e);
+        } catch (Exception e) {
+            // 其他未预期异常
+            logger.error("Unexpected error in ClientHandler: " + e.getMessage(), e);
+        } finally {
+            closeResources();
         }
     }
     
@@ -165,5 +169,30 @@ public class ClientHandler implements Runnable {
     private boolean validateSession() {
         return currentUser != null && sessionId != null && 
                SessionManager.getInstance().validateSession(sessionId, currentUser.getId());
+    }
+    
+    private void closeResources() {
+        try {
+            // 清理资源
+            if (in != null) {
+                in.close();
+            }
+            if (out != null) {
+                out.close();
+            }
+            if (clientSocket != null && !clientSocket.isClosed()) {
+                clientSocket.close();
+            }
+            
+            // 清理用户会话
+            if (sessionId != null) {
+                SessionManager.getInstance().removeSession(sessionId);
+                logger.info("Session cleaned up: " + sessionId);
+            }
+            
+            logger.info("Client resources cleaned up");
+        } catch (IOException e) {
+            logger.error("Error closing resources: " + e.getMessage(), e);
+        }
     }
 }

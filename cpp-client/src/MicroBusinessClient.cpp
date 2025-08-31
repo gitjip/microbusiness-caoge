@@ -11,10 +11,16 @@
 
 MicroBusinessClient::MicroBusinessClient(const std::string& address, int port) 
     : serverAddress(address), serverPort(port), sockfd(-1), isLoggedIn(false) {
+    // 初始化WSA
+    WSADATA wsaData;
+    if (WSAStartup(MAKEWORD(2,2), &wsaData) != 0) {
+        std::cerr << "WSAStartup failed." << std::endl;
+    }
 }
 
 MicroBusinessClient::~MicroBusinessClient() {
     disconnectFromServer();
+    WSACleanup(); // 添加WSA清理
 }
 
 bool MicroBusinessClient::connectToServer() {
@@ -25,7 +31,7 @@ bool MicroBusinessClient::connectToServer() {
     
     // 创建socket
     sockfd = socket(AF_INET, SOCK_STREAM, 0);
-    if (sockfd == -1) {
+    if (sockfd == INVALID_SOCKET) {
         std::cerr << "Failed to create socket." << std::endl;
         return false;
     }
@@ -71,13 +77,18 @@ bool MicroBusinessClient::sendRequest(const std::string& request) {
         return false;
     }
     
+    // 修改：只有在已登录状态下才添加sessionId前缀，且登录请求不需要sessionId
     std::string fullRequest = request;
-    if (!sessionId.empty()) {
+    if (!sessionId.empty() && isLoggedIn && request.substr(0, 4) != "1009" && request.substr(0, 4) != "1010") {
         fullRequest = sessionId + ":" + request;
     }
     
-    if (send(sockfd, fullRequest.c_str(), fullRequest.length(), 0) < 0) {
-        std::cerr << "Send failed." << std::endl;
+    // 添加换行符，因为Java服务器使用readLine()
+    fullRequest += "\n";
+    
+    int result = send(sockfd, fullRequest.c_str(), fullRequest.length(), 0);
+    if (result < 0) {
+        std::cerr << "Send failed. Error: " << WSAGetLastError() << std::endl;
         disconnectFromServer();
         return false;
     }
@@ -87,16 +98,27 @@ bool MicroBusinessClient::sendRequest(const std::string& request) {
 
 std::string MicroBusinessClient::receiveResponse() {
     char buffer[BUFFER_SIZE] = {0};
-    std::string response;
     
     int valread = recv(sockfd, buffer, BUFFER_SIZE, 0);
-    if (valread < 0) {
-        std::cerr << "Read failed." << std::endl;
+    if (valread <= 0) {
+        if (valread == 0) {
+            std::cerr << "Server closed connection." << std::endl;
+        } else {
+            std::cerr << "Read failed. Error: " << WSAGetLastError() << std::endl;
+        }
         disconnectFromServer();
         return "";
     }
     
-    response = std::string(buffer, valread);
+    std::string response(buffer, valread);
+    // 移除换行符
+    if (!response.empty() && response.back() == '\n') {
+        response.pop_back();
+    }
+    if (!response.empty() && response.back() == '\r') {
+        response.pop_back();
+    }
+    
     return response;
 }
 
@@ -119,19 +141,15 @@ std::string MicroBusinessClient::parseResponse(const std::string& response) {
 }
 
 bool MicroBusinessClient::login(const std::string& username, const std::string& password) {
-    std::string request = "1009" + username + "," + password;
+    // 修改请求格式，添加分隔符
+    std::string request = "1009:" + username + "," + password;
     if (!sendRequest(request)) {
         return false;
     }
     
     std::string response = receiveResponse();
-    std::string data = parseResponse(response);
     
-    if (data.empty()) {
-        return false;
-    }
-    
-    // 假设响应格式为 "2009:sessionId"
+    // 直接解析原始响应，不要先调用parseResponse
     size_t colonPos = response.find(':');
     if (colonPos != std::string::npos && response.substr(0, colonPos) == "2009") {
         sessionId = response.substr(colonPos + 1);
@@ -140,21 +158,19 @@ bool MicroBusinessClient::login(const std::string& username, const std::string& 
         return true;
     }
     
+    // 检查错误响应
+    std::string data = parseResponse(response);
     return false;
 }
 
 bool MicroBusinessClient::registerUser(const std::string& username, const std::string& password, const std::string& email) {
-    std::string request = "1010" + username + "," + password + "," + email;
+    // 修复：添加冒号分隔符
+    std::string request = "1010:" + username + "," + password + "," + email;
     if (!sendRequest(request)) {
         return false;
     }
     
     std::string response = receiveResponse();
-    std::string data = parseResponse(response);
-    
-    if (data.empty()) {
-        return false;
-    }
     
     // 假设响应格式为 "2010:success message"
     size_t colonPos = response.find(':');
@@ -163,6 +179,7 @@ bool MicroBusinessClient::registerUser(const std::string& username, const std::s
         return true;
     }
     
+    std::string data = parseResponse(response);
     return false;
 }
 
@@ -175,7 +192,8 @@ void MicroBusinessClient::logout() {
 std::vector<Product> MicroBusinessClient::getProductList() {
     std::vector<Product> products;
     
-    if (!sendRequest("1001")) {
+    // 修复：添加冒号分隔符
+    if (!sendRequest("1001:")) {
         return products;
     }
     
@@ -211,7 +229,8 @@ std::vector<Product> MicroBusinessClient::getProductList() {
 std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::string& category) {
     std::vector<Product> products;
     
-    std::string request = "1008" + category;
+    // 修复：添加冒号分隔符
+    std::string request = "1008:" + category;
     if (!sendRequest(request)) {
         return products;
     }
@@ -248,7 +267,8 @@ std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::strin
 std::vector<std::string> MicroBusinessClient::getCategories() {
     std::vector<std::string> categories;
     
-    if (!sendRequest("1007")) {
+    // 修复：添加冒号分隔符
+    if (!sendRequest("1007:")) {
         return categories;
     }
     
@@ -273,17 +293,13 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
 }
 
 bool MicroBusinessClient::addToCart(int productId) {
-    std::string request = "1002" + std::to_string(productId);
+    // 修复：添加冒号分隔符
+    std::string request = "1002:" + std::to_string(productId);
     if (!sendRequest(request)) {
         return false;
     }
     
     std::string response = receiveResponse();
-    std::string data = parseResponse(response);
-    
-    if (data.empty()) {
-        return false;
-    }
     
     // 假设响应格式为 "20020001:success message"
     size_t colonPos = response.find(':');
@@ -292,55 +308,79 @@ bool MicroBusinessClient::addToCart(int productId) {
         return true;
     }
     
+    std::string data = parseResponse(response);
     return false;
 }
 
 std::vector<CartItem> MicroBusinessClient::getCart() {
     std::vector<CartItem> cartItems;
     
-    if (!sendRequest("1003")) {
-        return cartItems;
-    }
-    
-    std::string response = receiveResponse();
-    std::string data = parseResponse(response);
-    
-    if (data.empty()) {
-        return cartItems;
-    }
-    
-    // 解析JSON格式的购物车数据
-    Json::Value root;
-    Json::Reader reader;
-    
-    if (reader.parse(data, root)) {
-        for (const auto& itemJson : root) {
-            CartItem item;
-            item.productId = itemJson["productId"].asInt();
-            item.productName = itemJson["productName"].asString();
-            item.price = itemJson["price"].asDouble();
-            item.quantity = itemJson["quantity"].asInt();
-            item.subtotal = itemJson["subtotal"].asDouble();
-            
-            cartItems.push_back(item);
+    try {
+        std::cout << "发送获取购物车请求..." << std::endl;
+        
+        if (!sendRequest("1003:")) {
+            std::cout << "发送请求失败" << std::endl;
+            return cartItems;
         }
+        
+        std::string response = receiveResponse();
+        std::cout << "收到原始响应: [" << response << "]" << std::endl;
+        
+        if (response.empty()) {
+            std::cout << "收到空响应" << std::endl;
+            return cartItems;
+        }
+        
+        std::string data = parseResponse(response);
+        std::cout << "解析后数据: [" << data << "]" << std::endl;
+        
+        if (data.empty()) {
+            std::cout << "解析后数据为空" << std::endl;
+            return cartItems;
+        }
+        
+        // 解析JSON格式的购物车数据
+        Json::Value root;
+        Json::Reader reader;
+        
+        if (reader.parse(data, root)) {
+            std::cout << "JSON解析成功，数组大小: " << root.size() << std::endl;
+            
+            if (root.isArray()) {
+                for (const auto& itemJson : root) {
+                    CartItem item;
+                    item.productId = itemJson["productId"].asInt();
+                    item.productName = itemJson["productName"].asString();
+                    item.price = itemJson["price"].asDouble();
+                    item.quantity = itemJson["quantity"].asInt();
+                    item.subtotal = itemJson["subtotal"].asDouble();
+                    
+                    cartItems.push_back(item);
+                    std::cout << "添加商品到购物车: " << item.productName << std::endl;
+                }
+            } else {
+                std::cout << "JSON不是数组格式" << std::endl;
+            }
+        } else {
+            std::cout << "JSON解析失败: " << reader.getFormattedErrorMessages() << std::endl;
+            std::cout << "尝试解析的数据: [" << data << "]" << std::endl;
+        }
+    } catch (const std::exception& e) {
+        std::cout << "获取购物车异常: " << e.what() << std::endl;
     }
     
+    std::cout << "最终购物车商品数量: " << cartItems.size() << std::endl;
     return cartItems;
 }
 
 bool MicroBusinessClient::updateCartItem(int productId, int quantity) {
-    std::string request = "1004" + std::to_string(productId) + "," + std::to_string(quantity);
+    // 修复：添加冒号分隔符
+    std::string request = "1004:" + std::to_string(productId) + "," + std::to_string(quantity);
     if (!sendRequest(request)) {
         return false;
     }
     
     std::string response = receiveResponse();
-    std::string data = parseResponse(response);
-    
-    if (data.empty()) {
-        return false;
-    }
     
     // 假设响应格式为 "2004:success message"
     size_t colonPos = response.find(':');
@@ -349,21 +389,18 @@ bool MicroBusinessClient::updateCartItem(int productId, int quantity) {
         return true;
     }
     
+    std::string data = parseResponse(response);
     return false;
 }
 
 bool MicroBusinessClient::removeFromCart(int productId) {
-    std::string request = "1005" + std::to_string(productId);
+    // 修复：添加冒号分隔符
+    std::string request = "1005:" + std::to_string(productId);
     if (!sendRequest(request)) {
         return false;
     }
     
     std::string response = receiveResponse();
-    std::string data = parseResponse(response);
-    
-    if (data.empty()) {
-        return false;
-    }
     
     // 假设响应格式为 "2005:success message"
     size_t colonPos = response.find(':');
@@ -372,13 +409,15 @@ bool MicroBusinessClient::removeFromCart(int productId) {
         return true;
     }
     
+    std::string data = parseResponse(response);
     return false;
 }
 
 Order MicroBusinessClient::checkout() {
     Order order;
     
-    if (!sendRequest("1006")) {
+    // 修复：添加冒号分隔符
+    if (!sendRequest("1006:")) {
         return order;
     }
     

@@ -2,18 +2,18 @@ package com.microbusiness.server;
 
 import com.microbusiness.model.User;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class SessionManager {
     private static SessionManager instance;
     private Map<String, Session> sessions;
     
     private SessionManager() {
-        sessions = new HashMap<>();
+        sessions = new ConcurrentHashMap<>(); // 使用线程安全的Map
     }
-    
+
     public static synchronized SessionManager getInstance() {
         if (instance == null) {
             instance = new SessionManager();
@@ -53,6 +53,25 @@ public class SessionManager {
     public int getUserId(String sessionId) {
         Session session = sessions.get(sessionId);
         return session != null ? session.getUserId() : -1;
+    }
+    
+    /**
+     * 清理过期会话
+     */
+    public void cleanupExpiredSessions() {
+        long currentTime = System.currentTimeMillis();
+        sessions.entrySet().removeIf(entry -> {
+            Session session = entry.getValue();
+            return currentTime - session.getCreationTime() > 30 * 60 * 1000;
+        });
+    }
+
+    /**
+     * 获取活跃会话数量
+     */
+    public int getActiveSessionCount() {
+        cleanupExpiredSessions();
+        return sessions.size();
     }
     
     private String generateSessionId() {

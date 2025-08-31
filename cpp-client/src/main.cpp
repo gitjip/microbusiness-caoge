@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
+#include <limits>
 
 void displayProducts(const std::vector<Product>& products) {
     std::cout << "\n=== 商品列表 ===" << std::endl;
@@ -78,144 +79,226 @@ void displayOrder(const Order& order) {
     }
 }
 
+void clearInputBuffer() {
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+void pauseForUser() {
+    std::cout << "\n按回车键继续...";
+    std::cin.get();
+}
+
 int main() {
-    std::string serverAddress = "127.0.0.1"; // 默认服务器地址
-    int serverPort = 8080; // 默认服务器端口
+    std::string serverAddress = "127.0.0.1";
+    int serverPort = 8080;
     
     MicroBusinessClient client(serverAddress, serverPort);
     
-    int choice;
-    std::string username, password, email;
-    
-    do {
-        std::cout << "\n=== 微商系统客户端 ===" << std::endl;
-        std::cout << "1. 登录" << std::endl;
-        std::cout << "2. 注册" << std::endl;
-        std::cout << "3. 浏览商品" << std::endl;
-        std::cout << "4. 查看购物车" << std::endl;
-        std::cout << "5. 结算" << std::endl;
-        std::cout << "6. 退出" << std::endl;
-        std::cout << "请选择操作: ";
-        std::cin >> choice;
+    while (true) {
+        // 清屏
+        system("cls");
         
-        switch (choice) {
-            case 1: {
-                std::cout << "用户名: ";
-                std::cin >> username;
-                std::cout << "密码: ";
-                std::cin >> password;
-                
-                if (client.login(username, password)) {
-                    std::cout << "登录成功!" << std::endl;
-                } else {
-                    std::cout << "登录失败!" << std::endl;
-                }
-                break;
-            }
-            case 2: {
-                std::cout << "用户名: ";
-                std::cin >> username;
-                std::cout << "密码: ";
-                std::cin >> password;
-                std::cout << "邮箱: ";
-                std::cin >> email;
-                
-                if (client.registerUser(username, password, email)) {
-                    std::cout << "注册成功!" << std::endl;
-                } else {
-                    std::cout << "注册失败!" << std::endl;
-                }
-                break;
-            }
-            case 3: {
-                if (!client.hasActiveSession()) {
-                    std::cout << "请先登录!" << std::endl;
-                    break;
-                }
-                
-                auto products = client.getProductList();
-                displayProducts(products);
-                
-                int productChoice;
-                std::cout << "\n1. 添加到购物车" << std::endl;
-                std::cout << "2. 返回主菜单" << std::endl;
-                std::cout << "请选择操作: ";
-                std::cin >> productChoice;
-                
-                if (productChoice == 1) {
-                    int productId;
-                    std::cout << "请输入要添加的商品ID: ";
-                    std::cin >> productId;
-                    
-                    if (client.addToCart(productId)) {
-                        std::cout << "添加成功!" << std::endl;
-                    } else {
-                        std::cout << "添加失败!" << std::endl;
-                    }
-                }
-                break;
-            }
-            case 4: {
-                if (!client.hasActiveSession()) {
-                    std::cout << "请先登录!" << std::endl;
-                    break;
-                }
-                
-                auto cartItems = client.getCart();
-                displayCart(cartItems);
-                
-                if (!cartItems.empty()) {
-                    int cartChoice;
-                    std::cout << "\n1. 修改数量" << std::endl;
-                    std::cout << "2. 移除商品" << std::endl;
-                    std::cout << "3. 返回主菜单" << std::endl;
-                    std::cout << "请选择操作: ";
-                    std::cin >> cartChoice;
-                    
-                    if (cartChoice == 1) {
-                        int productId, quantity;
-                        std::cout << "请输入要修改的商品ID: ";
-                        std::cin >> productId;
-                        std::cout << "请输入新的数量: ";
-                        std::cin >> quantity;
-                        
-                        if (client.updateCartItem(productId, quantity)) {
-                            std::cout << "修改成功!" << std::endl;
-                        } else {
-                            std::cout << "修改失败!" << std::endl;
-                        }
-                    } else if (cartChoice == 2) {
-                        int productId;
-                        std::cout << "请输入要移除的商品ID: ";
-                        std::cin >> productId;
-                        
-                        if (client.removeFromCart(productId)) {
-                            std::cout << "移除成功!" << std::endl;
-                        } else {
-                            std::cout << "移除失败!" << std::endl;
-                        }
-                    }
-                }
-                break;
-            }
-            case 5: {
-                if (!client.hasActiveSession()) {
-                    std::cout << "请先登录!" << std::endl;
-                    break;
-                }
-                
-                auto order = client.checkout();
-                displayOrder(order);
-                break;
-            }
-            case 6:
-                std::cout << "谢谢使用!" << std::endl;
-                break;
-            default:
-                std::cout << "无效选择，请重新输入!" << std::endl;
-                break;
+        std::cout << "=== 微商系统客户端 ===" << std::endl;
+        
+        // 根据登录状态显示不同菜单
+        if (client.hasActiveSession()) {
+            std::cout << "1. 注销登录" << std::endl;
+            std::cout << "2. 浏览商品" << std::endl;
+            std::cout << "3. 查看购物车" << std::endl;
+            std::cout << "4. 结算" << std::endl;
+            std::cout << "5. 退出" << std::endl;
+        } else {
+            std::cout << "1. 登录" << std::endl;
+            std::cout << "2. 注册" << std::endl;
+            std::cout << "3. 退出" << std::endl;
         }
-    } while (choice != 6);
+        
+        std::cout << "请选择操作: ";
+        
+        int choice;
+        if (!(std::cin >> choice)) {
+            clearInputBuffer();
+            std::cout << "输入无效，请输入数字!" << std::endl;
+            pauseForUser();
+            continue;
+        }
+        clearInputBuffer(); // 清理输入缓冲区
+        
+        if (!client.hasActiveSession()) {
+            // 未登录状态的菜单处理
+            switch (choice) {
+                case 1: { // 登录
+                    std::string username, password;
+                    std::cout << "用户名: ";
+                    std::getline(std::cin, username);
+                    std::cout << "密码: ";
+                    std::getline(std::cin, password);
+                    
+                    if (client.login(username, password)) {
+                        std::cout << "登录成功!" << std::endl;
+                    } else {
+                        std::cout << "登录失败!" << std::endl;
+                    }
+                    pauseForUser();
+                    break;
+                }
+                case 2: { // 注册
+                    std::string username, password, email;
+                    std::cout << "用户名: ";
+                    std::getline(std::cin, username);
+                    std::cout << "密码: ";
+                    std::getline(std::cin, password);
+                    std::cout << "邮箱: ";
+                    std::getline(std::cin, email);
+                    
+                    if (client.registerUser(username, password, email)) {
+                        std::cout << "注册成功!" << std::endl;
+                    } else {
+                        std::cout << "注册失败!" << std::endl;
+                    }
+                    pauseForUser();
+                    break;
+                }
+                case 3: // 退出
+                    std::cout << "谢谢使用!" << std::endl;
+                    return 0;
+                default:
+                    std::cout << "无效选择!" << std::endl;
+                    pauseForUser();
+                    break;
+            }
+        } else {
+            // 已登录状态的菜单处理
+            switch (choice) {
+                case 1: { // 注销登录
+                    client.logout();
+                    std::cout << "注销成功!" << std::endl;
+                    pauseForUser();
+                    break;
+                }
+                case 2: { // 浏览商品
+                    try {
+                        auto products = client.getProductList();
+                        displayProducts(products);
+                        
+                        if (!products.empty()) {
+                            std::cout << "\n是否要添加商品到购物车? (y/n): ";
+                            char addChoice;
+                            std::cin >> addChoice;
+                            clearInputBuffer();
+                            
+                            if (addChoice == 'y' || addChoice == 'Y') {
+                                int productId;
+                                std::cout << "请输入要添加的商品ID: ";
+                                if (std::cin >> productId) {
+                                    clearInputBuffer();
+                                    if (client.addToCart(productId)) {
+                                        std::cout << "添加成功!" << std::endl;
+                                    } else {
+                                        std::cout << "添加失败!" << std::endl;
+                                    }
+                                } else {
+                                    clearInputBuffer();
+                                    std::cout << "输入无效!" << std::endl;
+                                }
+                            }
+                        }
+                    } catch (const std::exception& e) {
+                        std::cout << "获取商品列表失败: " << e.what() << std::endl;
+                    }
+                    pauseForUser();
+                    break;
+                }
+                case 3: { // 查看购物车
+                    try {
+                        std::cout << "正在获取购物车..." << std::endl;
+                        auto cartItems = client.getCart();
+                        displayCart(cartItems);
+                        
+                        if (!cartItems.empty()) {
+                            std::cout << "\n购物车操作:" << std::endl;
+                            std::cout << "1. 修改数量" << std::endl;
+                            std::cout << "2. 移除商品" << std::endl;
+                            std::cout << "3. 返回主菜单" << std::endl;
+                            std::cout << "请选择: ";
+                            
+                            int cartChoice;
+                            if (std::cin >> cartChoice) {
+                                clearInputBuffer();
+                                
+                                if (cartChoice == 1) {
+                                    int productId, quantity;
+                                    std::cout << "请输入商品ID: ";
+                                    if (std::cin >> productId) {
+                                        std::cout << "请输入新数量: ";
+                                        if (std::cin >> quantity) {
+                                            clearInputBuffer();
+                                            if (client.updateCartItem(productId, quantity)) {
+                                                std::cout << "修改成功!" << std::endl;
+                                            } else {
+                                                std::cout << "修改失败!" << std::endl;
+                                            }
+                                        } else {
+                                            clearInputBuffer();
+                                            std::cout << "输入无效!" << std::endl;
+                                        }
+                                    } else {
+                                        clearInputBuffer();
+                                        std::cout << "输入无效!" << std::endl;
+                                    }
+                                } else if (cartChoice == 2) {
+                                    int productId;
+                                    std::cout << "请输入要移除的商品ID: ";
+                                    if (std::cin >> productId) {
+                                        clearInputBuffer();
+                                        if (client.removeFromCart(productId)) {
+                                            std::cout << "移除成功!" << std::endl;
+                                        } else {
+                                            std::cout << "移除失败!" << std::endl;
+                                        }
+                                    } else {
+                                        clearInputBuffer();
+                                        std::cout << "输入无效!" << std::endl;
+                                    }
+                                }
+                            } else {
+                                clearInputBuffer();
+                                std::cout << "输入无效!" << std::endl;
+                            }
+                        }
+                    } catch (const std::exception& e) {
+                        std::cout << "获取购物车失败: " << e.what() << std::endl;
+                    }
+                    pauseForUser();
+                    break;
+                }
+                case 4: { // 结算
+                    try {
+                        auto order = client.checkout();
+                        if (order.id > 0) {
+                            displayOrder(order);
+                            std::cout << "结算成功!" << std::endl;
+                        } else {
+                            std::cout << "结算失败!" << std::endl;
+                        }
+                    } catch (const std::exception& e) {
+                        std::cout << "结算失败: " << e.what() << std::endl;
+                    }
+                    pauseForUser();
+                    break;
+                }
+                case 5: // 退出
+                    client.logout();
+                    std::cout << "谢谢使用!" << std::endl;
+                    return 0;
+                default:
+                    std::cout << "无效选择!" << std::endl;
+                    pauseForUser();
+                    break;
+            }
+        }
+    }
     
     return 0;
 }

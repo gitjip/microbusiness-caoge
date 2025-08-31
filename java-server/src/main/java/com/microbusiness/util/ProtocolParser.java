@@ -33,10 +33,18 @@ public class ProtocolParser {
             throw new IllegalArgumentException("Invalid request format");
         }
         
-        // 检查是否有会话ID前缀
+        // 检查是否有会话ID前缀 (UUID格式: 36字符)
         if (request.contains(":")) {
-            String[] parts = request.split(":", 2);
-            return parts[1].substring(0, 4);
+            String[] parts = request.split(":", 3);
+            
+            // 判断第一部分是否为sessionId (UUID长度为36)
+            if (parts[0].length() == 36 && parts[0].matches("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")) {
+                // 格式: sessionId:command:data
+                return parts.length > 1 ? parts[1] : "";
+            } else {
+                // 格式: command:data
+                return parts[0];
+            }
         } else {
             return request.substring(0, 4);
         }
@@ -48,24 +56,24 @@ public class ProtocolParser {
      * @return 数据部分
      */
     public static String parseData(String request) {
-        if (request == null || request.length() < 4) {
-            throw new IllegalArgumentException("Invalid request format");
+        if (request == null) {
+            return "";
         }
         
         // 检查是否有会话ID前缀
         if (request.contains(":")) {
-            String[] parts = request.split(":", 2);
-            if (parts[1].length() > 4) {
-                return parts[1].substring(4);
+            String[] parts = request.split(":", 3);
+            
+            // 判断第一部分是否为sessionId (UUID长度为36)
+            if (parts[0].length() == 36 && parts[0].matches("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")) {
+                // 格式: sessionId:command:data
+                return parts.length > 2 ? parts[2] : "";
             } else {
-                return "";
+                // 格式: command:data
+                return parts.length > 1 ? parts[1] : "";
             }
         } else {
-            if (request.length() > 4) {
-                return request.substring(4);
-            } else {
-                return "";
-            }
+            return request.length() > 4 ? request.substring(4) : "";
         }
     }
     
