@@ -95,73 +95,156 @@ public class ClientHandler implements Runnable {
                     
                 case "1002": // 添加商品到购物车
                     if (!validateSession()) return ProtocolParser.formatErrorResponse("请先登录");
-                    int productId = Integer.parseInt(data);
-                    cartService.addToCart(currentUser.getId(), productId, 1);
-                    return ProtocolParser.formatSuccessResponse("20020001", "商品已添加到购物车");
+                    try {
+                        int productId = Integer.parseInt(data);
+                        cartService.addToCart(currentUser.getId(), productId, 1);
+                        return ProtocolParser.formatSuccessResponse("2002", "商品已添加到购物车");
+                    } catch (NumberFormatException e) {
+                        return ProtocolParser.formatErrorResponse("商品ID格式错误");
+                    } catch (Exception e) {
+                        logger.error("Error adding to cart", e);
+                        return ProtocolParser.formatErrorResponse("添加商品失败: " + e.getMessage());
+                    }
                     
                 case "1003": // 获取购物车内容
                     if (!validateSession()) return ProtocolParser.formatErrorResponse("请先登录");
-                    ShoppingCart cart = cartService.getCart(currentUser.getId());
-                    return ProtocolParser.formatCartResponse(cart);
+                    try {
+                        ShoppingCart cart = cartService.getCart(currentUser.getId());
+                        if (cart == null) {
+                            // 创建空购物车
+                            cart = new ShoppingCart();
+                            cart.setUserId(currentUser.getId());
+                            cart.setItems(new java.util.ArrayList<>());
+                            cart.setTotalAmount(0.0);
+                            cart.setDiscountAmount(0.0);
+                            cart.setFinalAmount(0.0);
+                        }
+                        
+                        // 设置用户ID确保购物车有用户信息
+                        cart.setUserId(currentUser.getId());
+                        
+                        logger.info("Cart for user " + currentUser.getId() + " has " + 
+                                   (cart.getItems() != null ? cart.getItems().size() : 0) + " items");
+                        
+                        return ProtocolParser.formatCartResponse(cart);
+                    } catch (Exception e) {
+                        logger.error("Error getting cart for user " + currentUser.getId(), e);
+                        return ProtocolParser.formatErrorResponse("获取购物车失败: " + e.getMessage());
+                    }
                     
                 case "1004": // 修改购物车商品数量
                     if (!validateSession()) return ProtocolParser.formatErrorResponse("请先登录");
-                    String[] parts = data.split(",");
-                    int itemId = Integer.parseInt(parts[0]);
-                    int quantity = Integer.parseInt(parts[1]);
-                    cartService.updateCartItem(currentUser.getId(), itemId, quantity);
-                    return ProtocolParser.formatSuccessResponse("2004", "购物车已更新");
+                    try {
+                        String[] parts = data.split(",");
+                        if (parts.length < 2) {
+                            return ProtocolParser.formatErrorResponse("参数格式错误");
+                        }
+                        int itemId = Integer.parseInt(parts[0]);
+                        int quantity = Integer.parseInt(parts[1]);
+                        cartService.updateCartItem(currentUser.getId(), itemId, quantity);
+                        return ProtocolParser.formatSuccessResponse("2004", "购物车已更新");
+                    } catch (NumberFormatException e) {
+                        return ProtocolParser.formatErrorResponse("参数格式错误");
+                    } catch (Exception e) {
+                        logger.error("Error updating cart item", e);
+                        return ProtocolParser.formatErrorResponse("更新购物车失败: " + e.getMessage());
+                    }
                     
                 case "1005": // 从购物车移除商品
                     if (!validateSession()) return ProtocolParser.formatErrorResponse("请先登录");
-                    int removeId = Integer.parseInt(data);
-                    cartService.removeFromCart(currentUser.getId(), removeId);
-                    return ProtocolParser.formatSuccessResponse("2005", "商品已从购物车移除");
+                    try {
+                        int removeId = Integer.parseInt(data);
+                        cartService.removeFromCart(currentUser.getId(), removeId);
+                        return ProtocolParser.formatSuccessResponse("2005", "商品已从购物车移除");
+                    } catch (NumberFormatException e) {
+                        return ProtocolParser.formatErrorResponse("商品ID格式错误");
+                    } catch (Exception e) {
+                        logger.error("Error removing from cart", e);
+                        return ProtocolParser.formatErrorResponse("移除商品失败: " + e.getMessage());
+                    }
                     
                 case "1006": // 结算
                     if (!validateSession()) return ProtocolParser.formatErrorResponse("请先登录");
-                    Order order = orderService.checkout(currentUser.getId());
-                    return ProtocolParser.formatOrderResponse(order);
+                    try {
+                        Order order = orderService.checkout(currentUser.getId());
+                        if (order == null) {
+                            return ProtocolParser.formatErrorResponse("购物车为空，无法结算");
+                        }
+                        return ProtocolParser.formatOrderResponse(order);
+                    } catch (Exception e) {
+                        logger.error("Error during checkout", e);
+                        return ProtocolParser.formatErrorResponse("结算失败: " + e.getMessage());
+                    }
                     
                 case "1007": // 获取商品分类
-                    List<String> categories = productService.getCategories();
-                    return ProtocolParser.formatCategoryListResponse(categories);
+                    try {
+                        List<String> categories = productService.getCategories();
+                        return ProtocolParser.formatCategoryListResponse(categories);
+                    } catch (Exception e) {
+                        logger.error("Error getting categories", e);
+                        return ProtocolParser.formatErrorResponse("获取分类失败: " + e.getMessage());
+                    }
                     
                 case "1008": // 按分类获取商品
-                    List<Product> categoryProducts = productService.getProductsByCategory(data);
-                    return ProtocolParser.formatProductListResponse(categoryProducts);
+                    try {
+                        List<Product> categoryProducts = productService.getProductsByCategory(data);
+                        return ProtocolParser.formatProductListResponse(categoryProducts);
+                    } catch (Exception e) {
+                        logger.error("Error getting products by category", e);
+                        return ProtocolParser.formatErrorResponse("获取商品失败: " + e.getMessage());
+                    }
                     
                 case "1009": // 用户登录
-                    String[] loginData = data.split(",");
-                    if (loginData.length < 2) {
-                        return ProtocolParser.formatErrorResponse("登录参数错误");
-                    }
-                    User user = UserDAO.findByUsername(loginData[0]);
-                    if (user != null && user.getPassword().equals(loginData[1])) {
-                        currentUser = user;
-                        sessionId = SessionManager.getInstance().createSession(user);
-                        return ProtocolParser.formatSuccessResponse("2009", sessionId);
-                    } else {
-                        return ProtocolParser.formatErrorResponse("用户名或密码错误");
+                    try {
+                        String[] loginData = data.split(",");
+                        if (loginData.length < 2) {
+                            return ProtocolParser.formatErrorResponse("登录参数错误，格式：用户名,密码");
+                        }
+                        
+                        String username = loginData[0].trim();
+                        String password = loginData[1].trim();
+                        
+                        if (username.isEmpty() || password.isEmpty()) {
+                            return ProtocolParser.formatErrorResponse("用户名和密码不能为空");
+                        }
+                        
+                        User user = UserDAO.findByUsername(username);
+                        if (user != null && user.getPassword().equals(password)) {
+                            currentUser = user;
+                            sessionId = SessionManager.getInstance().createSession(user);
+                            logger.info("User logged in successfully: " + user.getUsername() + ", Session: " + sessionId);
+                            return ProtocolParser.formatSuccessResponse("2009", sessionId);
+                        } else {
+                            logger.warn("Login failed for username: " + username);
+                            return ProtocolParser.formatErrorResponse("用户名或密码错误");
+                        }
+                    } catch (Exception e) {
+                        logger.error("Error during login", e);
+                        return ProtocolParser.formatErrorResponse("登录失败: " + e.getMessage());
                     }
                     
                 case "1010": // 用户注册
-                    String[] registerData = data.split(",");
-                    if (registerData.length < 3) {
-                        return ProtocolParser.formatErrorResponse("注册参数错误");
+                    try {
+                        String[] registerData = data.split(",");
+                        if (registerData.length < 3) {
+                            return ProtocolParser.formatErrorResponse("注册参数错误");
+                        }
+                        if (UserDAO.findByUsername(registerData[0]) != null) {
+                            return ProtocolParser.formatErrorResponse("用户名已存在");
+                        }
+                        User newUser = new User(registerData[0], registerData[1], registerData[2]);
+                        UserDAO.save(newUser);
+                        return ProtocolParser.formatSuccessResponse("2010", "注册成功");
+                    } catch (Exception e) {
+                        logger.error("Error during registration", e);
+                        return ProtocolParser.formatErrorResponse("注册失败: " + e.getMessage());
                     }
-                    if (UserDAO.findByUsername(registerData[0]) != null) {
-                        return ProtocolParser.formatErrorResponse("用户名已存在");
-                    }
-                    User newUser = new User(registerData[0], registerData[1], registerData[2]);
-                    UserDAO.save(newUser);
-                    return ProtocolParser.formatSuccessResponse("2010", "注册成功");
                     
                 default:
-                    return ProtocolParser.formatErrorResponse("未知命令");
+                    return ProtocolParser.formatErrorResponse("未知命令: " + command);
             }
         } catch (Exception e) {
-            logger.error("Error processing request: " + e.getMessage(), e);
+            logger.error("Error processing request: " + request, e);
             return ProtocolParser.formatErrorResponse("服务器错误: " + e.getMessage());
         }
     }

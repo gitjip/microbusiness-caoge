@@ -113,7 +113,24 @@ public class ProtocolParser {
      */
     public static String formatCartResponse(ShoppingCart cart) {
         try {
+            if (cart == null) {
+                // 返回空购物车
+                ShoppingCart emptyCart = new ShoppingCart();
+                emptyCart.setItems(new java.util.ArrayList<>());
+                emptyCart.setTotalAmount(0.0);
+                emptyCart.setDiscountAmount(0.0);
+                emptyCart.setFinalAmount(0.0);
+                String jsonData = objectMapper.writeValueAsString(emptyCart);
+                return "2003:" + jsonData;
+            }
+            
+            // 确保购物车有必要的字段
+            if (cart.getItems() == null) {
+                cart.setItems(new java.util.ArrayList<>());
+            }
+            
             String jsonData = objectMapper.writeValueAsString(cart);
+            logger.info("Cart response JSON: " + jsonData);
             return "2003:" + jsonData;
         } catch (JsonProcessingException e) {
             logger.log(Level.SEVERE, "Failed to format cart response", e);
@@ -153,8 +170,8 @@ public class ProtocolParser {
     
     /**
      * 格式化成功响应
-     * @param code 响应代码
-     * @param message 响应消息
+     * @param code 响应码
+     * @param message 消息
      * @return 响应字符串
      */
     public static String formatSuccessResponse(String code, String message) {

@@ -293,22 +293,30 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
 }
 
 bool MicroBusinessClient::addToCart(int productId) {
-    // 修复：添加冒号分隔符
     std::string request = "1002:" + std::to_string(productId);
     if (!sendRequest(request)) {
         return false;
     }
     
     std::string response = receiveResponse();
+    std::cout << "添加商品响应: [" << response << "]" << std::endl;
     
-    // 假设响应格式为 "20020001:success message"
+    // 检查响应格式
     size_t colonPos = response.find(':');
-    if (colonPos != std::string::npos && response.substr(0, colonPos) == "20020001") {
-        std::cout << "Product added to cart: " << response.substr(colonPos + 1) << std::endl;
-        return true;
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string message = response.substr(colonPos + 1);
+        
+        if (responseCode == "2002") {
+            std::cout << "商品已添加到购物车: " << message << std::endl;
+            return true;
+        } else {
+            std::cout << "添加失败，错误码: " << responseCode << ", 消息: " << message << std::endl;
+            return false;
+        }
     }
     
-    std::string data = parseResponse(response);
+    std::cout << "响应格式错误: " << response << std::endl;
     return false;
 }
 
@@ -331,11 +339,27 @@ std::vector<CartItem> MicroBusinessClient::getCart() {
             return cartItems;
         }
         
-        std::string data = parseResponse(response);
-        std::cout << "解析后数据: [" << data << "]" << std::endl;
+        // 检查响应代码
+        size_t colonPos = response.find(':');
+        if (colonPos == std::string::npos) {
+            std::cout << "响应格式错误，没有找到分隔符" << std::endl;
+            return cartItems;
+        }
+        
+        std::string responseCode = response.substr(0, colonPos);
+        std::string data = response.substr(colonPos + 1);
+        
+        std::cout << "响应代码: [" << responseCode << "]" << std::endl;
+        std::cout << "响应数据: [" << data << "]" << std::endl;
+        
+        // 检查是否是成功响应
+        if (responseCode != "2003") {
+            std::cout << "服务器返回错误: " << data << std::endl;
+            return cartItems;
+        }
         
         if (data.empty()) {
-            std::cout << "解析后数据为空" << std::endl;
+            std::cout << "购物车数据为空" << std::endl;
             return cartItems;
         }
         
@@ -344,22 +368,41 @@ std::vector<CartItem> MicroBusinessClient::getCart() {
         Json::Reader reader;
         
         if (reader.parse(data, root)) {
-            std::cout << "JSON解析成功，数组大小: " << root.size() << std::endl;
+            std::cout << "JSON解析成功" << std::endl;
             
-            if (root.isArray()) {
-                for (const auto& itemJson : root) {
-                    CartItem item;
-                    item.productId = itemJson["productId"].asInt();
-                    item.productName = itemJson["productName"].asString();
-                    item.price = itemJson["price"].asDouble();
-                    item.quantity = itemJson["quantity"].asInt();
-                    item.subtotal = itemJson["subtotal"].asDouble();
+            // 修复：购物车返回的是对象，不是数组
+            if (root.isObject()) {
+                // 检查是否有items字段
+                if (root.isMember("items") && root["items"].isArray()) {
+                    const Json::Value& items = root["items"];
+                    std::cout << "购物车商品数组大小: " << items.size() << std::endl;
                     
-                    cartItems.push_back(item);
-                    std::cout << "添加商品到购物车: " << item.productName << std::endl;
+                    for (const auto& itemJson : items) {
+                        CartItem item;
+                        
+                        // 根据实际的CartItem结构解析
+                        if (itemJson.isMember("product") && itemJson["product"].isObject()) {
+                            const Json::Value& product = itemJson["product"];
+                            item.productId = product["id"].asInt();
+                            item.productName = product["name"].asString();
+                            item.price = product["price"].asDouble();
+                        }
+                        
+                        item.quantity = itemJson["quantity"].asInt();
+                        item.subtotal = item.price * item.quantity;
+                        
+                        cartItems.push_back(item);
+                        std::cout << "添加商品到购物车: " << item.productName 
+                                 << ", 数量: " << item.quantity 
+                                 << ", 小计: " << item.subtotal << std::endl;
+                    }
+                } else {
+                    std::cout << "购物车对象中没有items数组或items不是数组" << std::endl;
+                    // 打印购物车对象的结构
+                    std::cout << "购物车对象结构: " << root << std::endl;
                 }
             } else {
-                std::cout << "JSON不是数组格式" << std::endl;
+                std::cout << "返回的数据不是JSON对象格式" << std::endl;
             }
         } else {
             std::cout << "JSON解析失败: " << reader.getFormattedErrorMessages() << std::endl;

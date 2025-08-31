@@ -1,7 +1,6 @@
 com\microbusiness\service\PromotionService.class
 com\microbusiness\model\ShoppingCart.class
 com\microbusiness\model\User.class
-com\microbusiness\server\SessionManager$Session.class
 com\microbusiness\util\HibernateUtil.class
 com\microbusiness\model\CartItem.class
 com\microbusiness\service\ProductService.class
@@ -11,6 +10,7 @@ com\microbusiness\util\DatabaseInitializer.class
 com\microbusiness\dao\UserDAO.class
 com\microbusiness\exception\InsufficientStockException.class
 com\microbusiness\strategy\FullReductionStrategy.class
+com\microbusiness\server\SessionManager$SessionInfo.class
 com\microbusiness\model\Order.class
 com\microbusiness\service\CartService.class
 com\microbusiness\exception\ProductNotFoundException.class

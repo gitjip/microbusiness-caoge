@@ -1,107 +1,81 @@
 package com.microbusiness.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 import java.util.List;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ShoppingCart {
-    private List<CartItem> items;
-    private double totalAmount;
-    private double discountAmount;
-    private double finalAmount;
     
-    public ShoppingCart() {
-        this.items = new ArrayList<>();
-        this.totalAmount = 0;
-        this.discountAmount = 0;
-        this.finalAmount = 0;
+    @JsonProperty("userId")
+    private Integer userId;
+    
+    @JsonProperty("items")
+    private List<CartItem> items = new ArrayList<>();
+    
+    @JsonProperty("totalAmount")
+    private Double totalAmount = 0.0;
+    
+    @JsonProperty("discountAmount")
+    private Double discountAmount = 0.0;
+    
+    @JsonProperty("finalAmount")
+    private Double finalAmount = 0.0;
+    
+    // 默认构造函数
+    public ShoppingCart() {}
+    
+    // Getter 和 Setter 方法
+    public Integer getUserId() {
+        return userId;
     }
     
-    public void addItem(CartItem item) {
-        // 检查是否已存在相同商品
-        for (CartItem cartItem : items) {
-            if (cartItem.getProduct().getId() == item.getProduct().getId()) {
-                cartItem.setQuantity(cartItem.getQuantity() + item.getQuantity());
-                calculateTotals();
-                return;
-            }
-        }
-        
-        // 添加新商品
-        items.add(item);
-        calculateTotals();
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
     
-    public void removeItem(int productId) {
-        items.removeIf(item -> item.getProduct().getId() == productId);
-        calculateTotals();
-    }
-    
-    public void updateQuantity(int productId, int quantity) {
-        for (CartItem item : items) {
-            if (item.getProduct().getId() == productId) {
-                if (quantity <= 0) {
-                    removeItem(productId);
-                } else {
-                    item.setQuantity(quantity);
-                }
-                calculateTotals();
-                return;
-            }
-        }
-    }
-    
-    public void clear() {
-        items.clear();
-        totalAmount = 0;
-        discountAmount = 0;
-        finalAmount = 0;
-    }
-    
-    private void calculateTotals() {
-        totalAmount = 0;
-        for (CartItem item : items) {
-            totalAmount += item.getSubtotal();
-        }
-        finalAmount = totalAmount - discountAmount;
-    }
-    
-    public void applyDiscount(double discount) {
-        discountAmount = discount;
-        finalAmount = totalAmount - discountAmount;
-    }
-    
-    // Getters and Setters
     public List<CartItem> getItems() {
         return items;
     }
     
     public void setItems(List<CartItem> items) {
-        this.items = items;
-        calculateTotals();
+        this.items = items != null ? items : new ArrayList<>();
     }
     
-    public double getTotalAmount() {
+    public Double getTotalAmount() {
         return totalAmount;
     }
     
-    public void setTotalAmount(double totalAmount) {
-        this.totalAmount = totalAmount;
+    public void setTotalAmount(Double totalAmount) {
+        this.totalAmount = totalAmount != null ? totalAmount : 0.0;
     }
     
-    public double getDiscountAmount() {
+    public Double getDiscountAmount() {
         return discountAmount;
     }
     
-    public void setDiscountAmount(double discountAmount) {
-        this.discountAmount = discountAmount;
-        finalAmount = totalAmount - discountAmount;
+    public void setDiscountAmount(Double discountAmount) {
+        this.discountAmount = discountAmount != null ? discountAmount : 0.0;
     }
     
-    public double getFinalAmount() {
+    public Double getFinalAmount() {
         return finalAmount;
     }
     
-    public void setFinalAmount(double finalAmount) {
-        this.finalAmount = finalAmount;
+    public void setFinalAmount(Double finalAmount) {
+        this.finalAmount = finalAmount != null ? finalAmount : 0.0;
+    }
+    
+    @Override
+    public String toString() {
+        return "ShoppingCart{" +
+                "userId=" + userId +
+                ", items=" + (items != null ? items.size() : 0) + " items" +
+                ", totalAmount=" + totalAmount +
+                ", discountAmount=" + discountAmount +
+                ", finalAmount=" + finalAmount +
+                '}';
     }
 }
