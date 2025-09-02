@@ -123,7 +123,3 @@ business-system/
 - C++17 支持的编译器
 - MySQL 8.0+
 - Hibernate, MySQL Connector/J, Log4j
-
-## 贡献
-
-欢迎提交 issue 和 pull request。
