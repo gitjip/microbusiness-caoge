@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.List;
 import java.util.logging.Level;
@@ -21,6 +22,10 @@ public class ProtocolParser {
         // 配置ObjectMapper
         objectMapper.registerModule(new JavaTimeModule());
         objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        objectMapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS);
+        objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        // 忽略未知属性，避免序列化时出错
+        objectMapper.configure(SerializationFeature.FAIL_ON_UNWRAPPED_TYPE_IDENTIFIERS, false);
     }
     
     /**
@@ -145,11 +150,107 @@ public class ProtocolParser {
      */
     public static String formatOrderResponse(Order order) {
         try {
+            // 添加详细的调试日志
+            logger.info("开始格式化订单响应，订单ID: " + (order != null ? order.getId() : "null"));
+            
+            if (order == null) {
+                logger.warning("订单对象为null");
+                return formatErrorResponse("订单数据为空");
+            }
+            
+            // 检查订单的关键字段
+            logger.info("订单状态: " + order.getStatus());
+            logger.info("订单总金额: " + order.getTotalAmount());
+            logger.info("订单项数量: " + (order.getItems() != null ? order.getItems().size() : "null"));
+            
+            // 确保订单项不为null且已初始化
+            if (order.getItems() == null) {
+                order.setItems(new java.util.ArrayList<>());
+                logger.info("订单项为null，已设置为空列表");
+            }
+            
+            // 检查每个订单项
+            for (int i = 0; i < order.getItems().size(); i++) {
+                OrderItem item = order.getItems().get(i);
+                if (item != null) {
+                    logger.info("订单项 " + i + ": 商品ID=" + item.getId() + 
+                              ", 商品名=" + item.getProduct().getName() + 
+                              ", 数量=" + item.getQuantity() + 
+                              ", 价格=" + item.getPrice());
+                }
+            }
+            
             String jsonData = objectMapper.writeValueAsString(order);
+            logger.info("订单JSON序列化成功: " + jsonData);
             return "2006:" + jsonData;
+            
         } catch (JsonProcessingException e) {
-            logger.log(Level.SEVERE, "Failed to format order response", e);
-            return formatErrorResponse("服务器错误: 无法格式化订单数据");
+            logger.log(Level.SEVERE, "订单序列化失败，详细错误信息: " + e.getMessage(), e);
+            
+            // 输出更详细的错误信息
+            if (order != null) {
+                logger.severe("问题订单详情:");
+                logger.severe("- 订单ID: " + order.getId());
+                logger.severe("- 用户ID: " + order.getUser().getId());
+                logger.severe("- 总金额: " + order.getTotalAmount());
+                logger.severe("- 折扣金额: " + order.getDiscountAmount());
+                logger.severe("- 最终金额: " + order.getFinalAmount());
+                logger.severe("- 状态: " + order.getStatus());
+                logger.severe("- 订单项数量: " + (order.getItems() != null ? order.getItems().size() : "null"));
+            }
+            
+            return formatErrorResponse("服务器错误: 无法格式化订单数据 - " + e.getMessage());
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "订单格式化时发生未知错误: " + e.getMessage(), e);
+            return formatErrorResponse("服务器错误: 订单处理异常 - " + e.getMessage());
+        }
+    }
+    
+    /**
+     * 安全的订单响应格式化（备用方法）
+     * @param order 订单
+     * @return 响应字符串
+     */
+    public static String formatOrderResponseSafe(Order order) {
+        try {
+            if (order == null) {
+                return formatErrorResponse("订单数据为空");
+            }
+            
+            // 手动构建简化的订单JSON
+            StringBuilder jsonBuilder = new StringBuilder();
+            jsonBuilder.append("{");
+            jsonBuilder.append("\"id\":").append(order.getId()).append(",");
+            jsonBuilder.append("\"userId\":").append(order.getUser().getId()).append(",");
+            jsonBuilder.append("\"totalAmount\":").append(order.getTotalAmount()).append(",");
+            jsonBuilder.append("\"discountAmount\":").append(order.getDiscountAmount() > 0 ? order.getDiscountAmount() : 0.0).append(",");
+            jsonBuilder.append("\"finalAmount\":").append(order.getFinalAmount()).append(",");
+            jsonBuilder.append("\"status\":\"").append(order.getStatus() != null ? order.getStatus() : "PENDING").append("\",");
+            
+            // 处理订单项
+            jsonBuilder.append("\"items\":[");
+            if (order.getItems() != null && !order.getItems().isEmpty()) {
+                for (int i = 0; i < order.getItems().size(); i++) {
+                    OrderItem item = order.getItems().get(i);
+                    if (i > 0) jsonBuilder.append(",");
+                    jsonBuilder.append("{");
+                    jsonBuilder.append("\"productId\":").append(item.getProduct().getId()).append(",");
+                    jsonBuilder.append("\"productName\":\"").append(item.getProduct().getName() != null ? item.getProduct().getName().replace("\"", "\\\"") : "").append("\",");
+                    jsonBuilder.append("\"price\":").append(item.getPrice()).append(",");
+                    jsonBuilder.append("\"quantity\":").append(item.getQuantity());
+                    jsonBuilder.append("}");
+                }
+            }
+            jsonBuilder.append("]");
+            jsonBuilder.append("}");
+            
+            String jsonData = jsonBuilder.toString();
+            logger.info("使用安全方法格式化订单成功: " + jsonData);
+            return "2006:" + jsonData;
+            
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "安全订单格式化也失败了: " + e.getMessage(), e);
+            return formatErrorResponse("服务器错误: 订单数据处理失败");
         }
     }
     

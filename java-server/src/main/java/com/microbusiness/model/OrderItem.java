@@ -1,5 +1,6 @@
 package com.microbusiness.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.*;
 
 @Entity
@@ -11,10 +12,12 @@ public class OrderItem {
     
     @ManyToOne
     @JoinColumn(name = "order_id", nullable = false)
+    @JsonIgnore  // 忽略序列化order字段，打破循环引用
     private Order order;
     
     @ManyToOne
     @JoinColumn(name = "product_id", nullable = false)
+    @JsonIgnore  // 忽略序列化product对象，避免额外的数据加载
     private Product product;
     
     @Column(nullable = false)
@@ -56,6 +59,15 @@ public class OrderItem {
     
     public void setProduct(Product product) {
         this.product = product;
+    }
+    
+    // 添加这些方法用于JSON序列化，提供必要的商品信息
+    public Long getProductId() {
+        return product != null ? (long) product.getId() : null;
+    }
+    
+    public String getProductName() {
+        return product != null ? product.getName() : null;
     }
     
     public int getQuantity() {
