@@ -15,19 +15,17 @@
 MicroBusinessClient::MicroBusinessClient(const std::string& address, int port) 
     : serverAddress(address), serverPort(port), sockfd(-1), isLoggedIn(false) {
     
-    // 初始化客户端日志记录器
+    // 初始化客户端日志记录器 - 修复：只输出到文件，不输出到控制台
     try {
-        // 创建控制台和文件日志记录器
-        auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
-        auto file_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>("D:/business_system0/logs/client.log", 1024*1024*5, 3);
+        // 只创建文件日志记录器，不创建控制台日志记录器
+        auto file_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
+            "logs/client.log", 1024*1024*5, 3);
         
         // 设置日志格式
-        console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [client] %v");
         file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [client] %v");
         
-        // 创建多输出日志记录器
-        std::vector<spdlog::sink_ptr> sinks {console_sink, file_sink};
-        auto logger = std::make_shared<spdlog::logger>("client", sinks.begin(), sinks.end());
+        // 创建只输出到文件的日志记录器
+        auto logger = std::make_shared<spdlog::logger>("client", file_sink);
         
         // 设置日志级别
         logger->set_level(spdlog::level::debug);
@@ -271,10 +269,12 @@ std::vector<Product> MicroBusinessClient::getProductList() {
 }
 
 std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::string& category) {
+    spdlog::debug("获取分类商品列表请求: {}", category);
     std::vector<Product> products;
     
     std::string request = "1008:" + category;
     if (!sendRequest(request)) {
+        spdlog::error("获取分类商品请求发送失败: {}", category);
         return products;
     }
     
@@ -282,6 +282,7 @@ std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::strin
     std::string data = parseResponse(response);
     
     if (data.empty()) {
+        spdlog::warn("获取分类商品响应为空: {}", category);
         return products;
     }
     
@@ -301,15 +302,20 @@ std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::strin
             
             products.push_back(product);
         }
+        spdlog::info("成功获取分类商品列表: {}, 商品数量: {}", category, products.size());
+    } else {
+        spdlog::error("解析分类商品JSON数据失败: {}", category);
     }
     
     return products;
 }
 
 std::vector<std::string> MicroBusinessClient::getCategories() {
+    spdlog::debug("获取商品分类列表请求");
     std::vector<std::string> categories;
     
     if (!sendRequest("1007:")) {
+        spdlog::error("获取分类列表请求发送失败");
         return categories;
     }
     
@@ -317,6 +323,7 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
     std::string data = parseResponse(response);
     
     if (data.empty()) {
+        spdlog::warn("获取分类列表响应为空");
         return categories;
     }
     
@@ -327,6 +334,9 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
         for (const auto& category : root) {
             categories.push_back(category.asString());
         }
+        spdlog::info("成功获取分类列表，分类数量: {}", categories.size());
+    } else {
+        spdlog::error("解析分类列表JSON数据失败");
     }
     
     return categories;

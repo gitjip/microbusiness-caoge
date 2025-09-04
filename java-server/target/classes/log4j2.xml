@@ -7,12 +7,12 @@
         </Console>
         
         <!-- 文件输出 - 先只用 File，不用 RollingFile -->
-        <File name="FileAppender" fileName="D:/business_system0/logs/server.log">
+        <File name="FileAppender" fileName="logs/server.log">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </File>
         
         <!-- 客户端日志文件输出 -->
-        <File name="ClientFileAppender" fileName="D:/business_system0/logs/client.log">
+        <File name="ClientFileAppender" fileName="logs/client.log">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </File>
     </Appenders>
@@ -44,7 +44,6 @@
         
         <!-- 客户端日志记录器 -->
         <Logger name="client" level="debug" additivity="false">
-            <AppenderRef ref="Console"/>
             <AppenderRef ref="ClientFileAppender"/>
         </Logger>
     </Loggers>
