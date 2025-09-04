@@ -15,11 +15,21 @@
 MicroBusinessClient::MicroBusinessClient(const std::string& address, int port) 
     : serverAddress(address), serverPort(port), sockfd(-1), isLoggedIn(false) {
     
-    // 初始化客户端日志记录器 - 修复：只输出到文件，不输出到控制台
+    // 初始化客户端日志记录器
     try {
-        // 只创建文件日志记录器，不创建控制台日志记录器
+        // 确保logs目录存在 - 使用绝对路径
+        std::string logDir = "D:/business_system0/logs";
+        std::string logFile = logDir + "/client.log";
+        
+        #ifdef _WIN32
+        CreateDirectoryA(logDir.c_str(), NULL);
+        #else
+        mkdir(logDir.c_str(), 0755);
+        #endif
+        
+        // 创建文件日志记录器 - 使用绝对路径
         auto file_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
-            "logs/client.log", 1024*1024*5, 3);
+            logFile, 1024*1024*5, 3);
         
         // 设置日志格式
         file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [client] %v");
@@ -35,8 +45,24 @@ MicroBusinessClient::MicroBusinessClient(const std::string& address, int port)
         spdlog::set_default_logger(logger);
         
         spdlog::info("客户端日志系统初始化成功");
+        spdlog::debug("日志文件路径: {}", logFile);
+        
+        // 强制刷新确保日志写入
+        logger->flush();
+        
+        std::cout << "日志系统初始化完成，日志文件：" << logFile << std::endl;
+        
     } catch (const spdlog::spdlog_ex& ex) {
         std::cerr << "日志初始化失败: " << ex.what() << std::endl;
+        
+        // 备选方案：使用控制台输出
+        auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+        console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [client] %v");
+        auto console_logger = std::make_shared<spdlog::logger>("client", console_sink);
+        console_logger->set_level(spdlog::level::debug);
+        spdlog::set_default_logger(console_logger);
+        
+        spdlog::warn("使用控制台日志作为备选方案");
     }
     
     // 初始化WSA
@@ -137,8 +163,6 @@ bool MicroBusinessClient::sendRequest(const std::string& request) {
 
 std::string MicroBusinessClient::receiveResponse() {
     char buffer[BUFFER_SIZE] = {0};
-    
-    spdlog::debug("等待服务器响应...");
     int valread = recv(sockfd, buffer, BUFFER_SIZE, 0);
     if (valread <= 0) {
         spdlog::error("接收响应失败，断开连接");

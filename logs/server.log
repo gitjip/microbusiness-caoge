@@ -1,0 +1,263 @@
+2025-09-04 16:14:15.564 [MLog-Init-Reporter] INFO  com.mchange.v2.log.MLog - MLog clients using log4j2 logging.
+2025-09-04 16:14:15.627 [main] INFO  com.mchange.v2.c3p0.C3P0Registry - Initializing c3p0-0.9.5.5 [built 11-December-2019 22:18:33 -0800; debug? true; trace: 10]
+2025-09-04 16:14:15.671 [main] INFO  com.mchange.v2.c3p0.impl.AbstractPoolBackedDataSource - Initializing c3p0 pool... com.mchange.v2.c3p0.PoolBackedDataSource@5ab40bb6 [ connectionPoolDataSource -> com.mchange.v2.c3p0.WrapperConnectionPoolDataSource@dc874b96 [ acquireIncrement -> 3, acquireRetryAttempts -> 30, acquireRetryDelay -> 1000, autoCommitOnClose -> false, automaticTestTable -> null, breakAfterAcquireFailure -> false, checkoutTimeout -> 0, connectionCustomizerClassName -> null, connectionTesterClassName -> com.mchange.v2.c3p0.impl.DefaultConnectionTester, contextClassLoaderSource -> caller, debugUnreturnedConnectionStackTraces -> false, factoryClassLocation -> null, forceIgnoreUnresolvedTransactions -> false, forceSynchronousCheckins -> false, identityToken -> 2uifoobd5hol5p13bjqvg|1136b469, idleConnectionTestPeriod -> 0, initialPoolSize -> 3, maxAdministrativeTaskTime -> 0, maxConnectionAge -> 0, maxIdleTime -> 0, maxIdleTimeExcessConnections -> 0, maxPoolSize -> 15, maxStatements -> 0, maxStatementsPerConnection -> 0, minPoolSize -> 3, nestedDataSource -> com.mchange.v2.c3p0.DriverManagerDataSource@ccfe0c5d [ description -> null, driverClass -> null, factoryClassLocation -> null, forceUseNamedDriverClass -> false, identityToken -> 2uifoobd5hol5p13bjqvg|5bb3131b, jdbcUrl -> jdbc:mysql://127.0.0.1:3306/micro_business?useSSL=false&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8, properties -> {user=******, password=******} ], preferredTestQuery -> null, privilegeSpawnedThreads -> false, propertyCycle -> 0, statementCacheNumDeferredCloseThreads -> 0, testConnectionOnCheckin -> false, testConnectionOnCheckout -> false, unreturnedConnectionTimeout -> 0, usesTraditionalReflectiveProxies -> false; userOverrides: {} ], dataSourceName -> null, extensions -> {}, factoryClassLocation -> null, identityToken -> 2uifoobd5hol5p13bjqvg|68809cc7, numHelperThreads -> 3 ]
+2025-09-04 16:14:15.969 [main] DEBUG org.hibernate.SQL - 
+    
+    create table cart_items (
+       id integer not null auto_increment,
+        quantity integer not null,
+        product_id integer not null,
+        user_id integer not null,
+        primary key (id)
+    ) engine=InnoDB
+2025-09-04 16:14:16.004 [main] DEBUG org.hibernate.SQL - 
+    
+    create table order_items (
+       id integer not null auto_increment,
+        price double precision not null,
+        quantity integer not null,
+        order_id integer not null,
+        product_id integer not null,
+        primary key (id)
+    ) engine=InnoDB
+2025-09-04 16:14:16.006 [main] DEBUG org.hibernate.SQL - 
+    
+    create table orders (
+       id integer not null auto_increment,
+        created_at datetime(6),
+        discount_amount double precision,
+        final_amount double precision not null,
+        status varchar(255) not null,
+        total_amount double precision not null,
+        updated_at datetime(6),
+        user_id integer not null,
+        primary key (id)
+    ) engine=InnoDB
+2025-09-04 16:14:16.008 [main] DEBUG org.hibernate.SQL - 
+    
+    create table products (
+       id integer not null auto_increment,
+        category varchar(255),
+        created_at datetime(6),
+        description varchar(1000),
+        image_url varchar(255),
+        name varchar(255) not null,
+        price double precision not null,
+        stock integer not null,
+        updated_at datetime(6),
+        primary key (id)
+    ) engine=InnoDB
+2025-09-04 16:14:16.010 [main] DEBUG org.hibernate.SQL - 
+    
+    create table users (
+       id integer not null auto_increment,
+        created_at datetime(6),
+        email varchar(255) not null,
+        password varchar(255) not null,
+        updated_at datetime(6),
+        username varchar(255) not null,
+        primary key (id)
+    ) engine=InnoDB
+2025-09-04 16:14:16.015 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table users 
+       add constraint UK_6dotkott2kjsp8vw4d0m25fb7 unique (email)
+2025-09-04 16:14:16.017 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table users 
+       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+2025-09-04 16:14:16.019 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table cart_items 
+       add constraint FK1re40cjegsfvw58xrkdp6bac6 
+       foreign key (product_id) 
+       references products (id)
+2025-09-04 16:14:16.021 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table cart_items 
+       add constraint FK709eickf3kc0dujx3ub9i7btf 
+       foreign key (user_id) 
+       references users (id)
+2025-09-04 16:14:16.024 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table order_items 
+       add constraint FKbioxgbv59vetrxe0ejfubep1w 
+       foreign key (order_id) 
+       references orders (id)
+2025-09-04 16:14:16.026 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table order_items 
+       add constraint FKocimc7dtr037rh4ls4l95nlfi 
+       foreign key (product_id) 
+       references products (id)
+2025-09-04 16:14:16.028 [main] DEBUG org.hibernate.SQL - 
+    
+    alter table orders 
+       add constraint FK32ql8ubntj5uh44ph9659tiih 
+       foreign key (user_id) 
+       references users (id)
+2025-09-04 16:14:16.074 [main] INFO  com.mchange.v2.c3p0.impl.AbstractPoolBackedDataSource - Initializing c3p0 pool... com.mchange.v2.c3p0.PoolBackedDataSource@e646a060 [ connectionPoolDataSource -> com.mchange.v2.c3p0.WrapperConnectionPoolDataSource@305b0ba1 [ acquireIncrement -> 3, acquireRetryAttempts -> 30, acquireRetryDelay -> 1000, autoCommitOnClose -> false, automaticTestTable -> null, breakAfterAcquireFailure -> false, checkoutTimeout -> 0, connectionCustomizerClassName -> null, connectionTesterClassName -> com.mchange.v2.c3p0.impl.DefaultConnectionTester, contextClassLoaderSource -> caller, debugUnreturnedConnectionStackTraces -> false, factoryClassLocation -> null, forceIgnoreUnresolvedTransactions -> false, forceSynchronousCheckins -> false, identityToken -> 2uifoobd5hol5p13bjqvg|19650aa6, idleConnectionTestPeriod -> 0, initialPoolSize -> 3, maxAdministrativeTaskTime -> 0, maxConnectionAge -> 0, maxIdleTime -> 0, maxIdleTimeExcessConnections -> 0, maxPoolSize -> 15, maxStatements -> 0, maxStatementsPerConnection -> 0, minPoolSize -> 3, nestedDataSource -> com.mchange.v2.c3p0.DriverManagerDataSource@820b8b26 [ description -> null, driverClass -> null, factoryClassLocation -> null, forceUseNamedDriverClass -> false, identityToken -> 2uifoobd5hol5p13bjqvg|7a389761, jdbcUrl -> jdbc:mysql://127.0.0.1:3306/micro_business?useSSL=false&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8, properties -> {user=******, password=******} ], preferredTestQuery -> null, privilegeSpawnedThreads -> false, propertyCycle -> 0, statementCacheNumDeferredCloseThreads -> 0, testConnectionOnCheckin -> false, testConnectionOnCheckout -> false, unreturnedConnectionTimeout -> 0, usesTraditionalReflectiveProxies -> false; userOverrides: {} ], dataSourceName -> null, extensions -> {}, factoryClassLocation -> null, identityToken -> 2uifoobd5hol5p13bjqvg|2d82408, numHelperThreads -> 3 ]
+2025-09-04 16:14:16.659 [main] DEBUG org.hibernate.SQL - 
+    select
+        count(*) as col_0_0_ 
+    from
+        users user0_
+2025-09-04 16:14:16.669 [main] INFO  com.microbusiness.MicroBusinessServer - MicroBusinessServer started on port 8080
+2025-09-04 16:14:16.669 [main] INFO  com.microbusiness.MicroBusinessServer - 日志系统测试: 服务启动
+2025-09-04 16:14:49.040 [main] INFO  com.microbusiness.MicroBusinessServer - New client connected: 127.0.0.1
+2025-09-04 16:14:49.127 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        user0_.id as id1_4_,
+        user0_.created_at as created_2_4_,
+        user0_.email as email3_4_,
+        user0_.password as password4_4_,
+        user0_.updated_at as updated_5_4_,
+        user0_.username as username6_4_ 
+    from
+        users user0_ 
+    where
+        user0_.username=?
+2025-09-04 16:14:49.143 [pool-2-thread-1] INFO  com.microbusiness.server.SessionManager - Created session for user: admin, sessionId: 948f56ad-7d66-4070-8790-30bc291387d9
+2025-09-04 16:14:49.144 [pool-2-thread-1] INFO  com.microbusiness.server.ClientHandler - 用户登录成功: admin
+2025-09-04 16:14:56.474 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        product0_.id as id1_3_,
+        product0_.category as category2_3_,
+        product0_.created_at as created_3_3_,
+        product0_.description as descript4_3_,
+        product0_.image_url as image_ur5_3_,
+        product0_.name as name6_3_,
+        product0_.price as price7_3_,
+        product0_.stock as stock8_3_,
+        product0_.updated_at as updated_9_3_ 
+    from
+        products product0_
+2025-09-04 16:15:00.155 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        product0_.id as id1_3_0_,
+        product0_.category as category2_3_0_,
+        product0_.created_at as created_3_3_0_,
+        product0_.description as descript4_3_0_,
+        product0_.image_url as image_ur5_3_0_,
+        product0_.name as name6_3_0_,
+        product0_.price as price7_3_0_,
+        product0_.stock as stock8_3_0_,
+        product0_.updated_at as updated_9_3_0_ 
+    from
+        products product0_ 
+    where
+        product0_.id=?
+2025-09-04 16:15:00.163 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        user0_.id as id1_4_0_,
+        user0_.created_at as created_2_4_0_,
+        user0_.email as email3_4_0_,
+        user0_.password as password4_4_0_,
+        user0_.updated_at as updated_5_4_0_,
+        user0_.username as username6_4_0_ 
+    from
+        users user0_ 
+    where
+        user0_.id=?
+2025-09-04 16:15:00.166 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        product0_.id as id1_3_0_,
+        product0_.category as category2_3_0_,
+        product0_.created_at as created_3_3_0_,
+        product0_.description as descript4_3_0_,
+        product0_.image_url as image_ur5_3_0_,
+        product0_.name as name6_3_0_,
+        product0_.price as price7_3_0_,
+        product0_.stock as stock8_3_0_,
+        product0_.updated_at as updated_9_3_0_ 
+    from
+        products product0_ 
+    where
+        product0_.id=?
+2025-09-04 16:15:00.176 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        cartitem0_.id as id1_0_,
+        cartitem0_.product_id as product_3_0_,
+        cartitem0_.quantity as quantity2_0_,
+        cartitem0_.user_id as user_id4_0_ 
+    from
+        cart_items cartitem0_ 
+    where
+        cartitem0_.user_id=? 
+        and cartitem0_.product_id=?
+2025-09-04 16:15:00.181 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        cart_items
+        (product_id, quantity, user_id) 
+    values
+        (?, ?, ?)
+2025-09-04 16:15:02.156 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        cartitem0_.id as id1_0_,
+        cartitem0_.product_id as product_3_0_,
+        cartitem0_.quantity as quantity2_0_,
+        cartitem0_.user_id as user_id4_0_ 
+    from
+        cart_items cartitem0_ 
+    where
+        cartitem0_.user_id=?
+2025-09-04 16:15:02.159 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        product0_.id as id1_3_0_,
+        product0_.category as category2_3_0_,
+        product0_.created_at as created_3_3_0_,
+        product0_.description as descript4_3_0_,
+        product0_.image_url as image_ur5_3_0_,
+        product0_.name as name6_3_0_,
+        product0_.price as price7_3_0_,
+        product0_.stock as stock8_3_0_,
+        product0_.updated_at as updated_9_3_0_ 
+    from
+        products product0_ 
+    where
+        product0_.id=?
+2025-09-04 16:15:02.160 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        user0_.id as id1_4_0_,
+        user0_.created_at as created_2_4_0_,
+        user0_.email as email3_4_0_,
+        user0_.password as password4_4_0_,
+        user0_.updated_at as updated_5_4_0_,
+        user0_.username as username6_4_0_ 
+    from
+        users user0_ 
+    where
+        user0_.id=?
+2025-09-04 16:15:02.161 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        product0_.id as id1_3_0_,
+        product0_.category as category2_3_0_,
+        product0_.created_at as created_3_3_0_,
+        product0_.description as descript4_3_0_,
+        product0_.image_url as image_ur5_3_0_,
+        product0_.name as name6_3_0_,
+        product0_.price as price7_3_0_,
+        product0_.stock as stock8_3_0_,
+        product0_.updated_at as updated_9_3_0_ 
+    from
+        products product0_ 
+    where
+        product0_.id=?
+2025-09-04 16:15:02.162 [pool-2-thread-1] DEBUG org.hibernate.SQL - 
+    select
+        product0_.id as id1_3_0_,
+        product0_.category as category2_3_0_,
+        product0_.created_at as created_3_3_0_,
+        product0_.description as descript4_3_0_,
+        product0_.image_url as image_ur5_3_0_,
+        product0_.name as name6_3_0_,
+        product0_.price as price7_3_0_,
+        product0_.stock as stock8_3_0_,
+        product0_.updated_at as updated_9_3_0_ 
+    from
+        products product0_ 
+    where
+        product0_.id=?
+2025-09-04 16:15:25.309 [pool-2-thread-1] INFO  com.microbusiness.server.SessionManager - Removed session: 948f56ad-7d66-4070-8790-30bc291387d9 for user: admin
+2025-09-04 16:15:25.309 [pool-2-thread-1] DEBUG com.microbusiness.server.ClientHandler - 会话清理完成: 948f56ad-7d66-4070-8790-30bc291387d9
