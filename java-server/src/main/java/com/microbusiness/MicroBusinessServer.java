@@ -52,6 +52,7 @@ public class MicroBusinessServer {
             isRunning = true;
             
             logger.info("MicroBusinessServer started on port " + PORT);
+            logger.info("日志系统测试: 服务启动");
             
             // 接受客户端连接
             while (isRunning) {

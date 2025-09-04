@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <cstdlib>
 #include <limits>
+#include <spdlog/spdlog.h>
 
 void displayProducts(const std::vector<Product>& products) {
     std::cout << "\n=== 商品列表 ===" << std::endl;
@@ -90,6 +91,8 @@ void pauseForUser() {
 }
 
 int main() {
+    spdlog::info("微商系统客户端启动");
+    
     std::string serverAddress = "127.0.0.1";
     int serverPort = 8080;
     
@@ -120,10 +123,11 @@ int main() {
         if (!(std::cin >> choice)) {
             clearInputBuffer();
             std::cout << "输入无效，请输入数字!" << std::endl;
+            spdlog::warn("用户输入无效选择");
             pauseForUser();
             continue;
         }
-        clearInputBuffer(); // 清理输入缓冲区
+        clearInputBuffer();
         
         if (!client.hasActiveSession()) {
             // 未登录状态的菜单处理
@@ -135,10 +139,13 @@ int main() {
                     std::cout << "密码: ";
                     std::getline(std::cin, password);
                     
+                    spdlog::info("用户尝试登录: {}", username);
                     if (client.login(username, password)) {
                         std::cout << "登录成功!" << std::endl;
+                        spdlog::info("用户登录成功: {}", username);
                     } else {
                         std::cout << "登录失败!" << std::endl;
+                        spdlog::warn("用户登录失败: {}", username);
                     }
                     pauseForUser();
                     break;
@@ -152,19 +159,24 @@ int main() {
                     std::cout << "邮箱: ";
                     std::getline(std::cin, email);
                     
+                    spdlog::info("用户尝试注册: {}", username);
                     if (client.registerUser(username, password, email)) {
                         std::cout << "注册成功!" << std::endl;
+                        spdlog::info("用户注册成功: {}", username);
                     } else {
                         std::cout << "注册失败!" << std::endl;
+                        spdlog::warn("用户注册失败: {}", username);
                     }
                     pauseForUser();
                     break;
                 }
                 case 3: // 退出
                     std::cout << "谢谢使用!" << std::endl;
+                    spdlog::info("客户端正常退出");
                     return 0;
                 default:
                     std::cout << "无效选择!" << std::endl;
+                    spdlog::warn("用户选择无效菜单项: {}", choice);
                     pauseForUser();
                     break;
             }
@@ -174,11 +186,13 @@ int main() {
                 case 1: { // 注销登录
                     client.logout();
                     std::cout << "注销成功!" << std::endl;
+                    spdlog::info("用户注销登录");
                     pauseForUser();
                     break;
                 }
                 case 2: { // 浏览商品
                     try {
+                        spdlog::debug("用户浏览商品列表");
                         auto products = client.getProductList();
                         displayProducts(products);
                         
@@ -193,6 +207,7 @@ int main() {
                                 std::cout << "请输入要添加的商品ID: ";
                                 if (std::cin >> productId) {
                                     clearInputBuffer();
+                                    spdlog::debug("用户选择添加商品到购物车: ID {}", productId);
                                     if (client.addToCart(productId)) {
                                         std::cout << "添加成功!" << std::endl;
                                     } else {
@@ -201,18 +216,19 @@ int main() {
                                 } else {
                                     clearInputBuffer();
                                     std::cout << "输入无效!" << std::endl;
+                                    spdlog::warn("用户输入无效商品ID");
                                 }
                             }
                         }
                     } catch (const std::exception& e) {
                         std::cout << "获取商品列表失败: " << e.what() << std::endl;
+                        spdlog::error("获取商品列表异常: {}", e.what());
                     }
                     pauseForUser();
                     break;
                 }
                 case 3: { // 查看购物车
                     try {
-                        std::cout << "正在获取购物车..." << std::endl;
                         auto cartItems = client.getCart();
                         displayCart(cartItems);
                         
@@ -291,9 +307,11 @@ int main() {
                 case 5: // 退出
                     client.logout();
                     std::cout << "谢谢使用!" << std::endl;
+                    spdlog::info("客户端退出");
                     return 0;
                 default:
                     std::cout << "无效选择!" << std::endl;
+                    spdlog::warn("用户选择无效菜单项: {}", choice);
                     pauseForUser();
                     break;
             }

@@ -212,8 +212,14 @@ MicroBusinessClient_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 MicroBusinessClient_SOURCE_DIR:STATIC=D:/business_system0/cpp-client
 
+//The directory containing a CMake configuration file for fmt.
+fmt_DIR:PATH=D:/business_system0/vcpkg/installed/x64-windows/share/fmt
+
 //The directory containing a CMake configuration file for jsoncpp.
 jsoncpp_DIR:PATH=D:/business_system0/vcpkg/installed/x64-windows/share/jsoncpp
+
+//The directory containing a CMake configuration file for spdlog.
+spdlog_DIR:PATH=D:/business_system0/vcpkg/installed/x64-windows/share/spdlog
 
 
 ########################
@@ -282,6 +288,12 @@ CMAKE_GENERATOR_INSTANCE:INTERNAL=C:/Program Files/Microsoft Visual Studio/2022/
 CMAKE_GENERATOR_PLATFORM:INTERNAL=
 //Name of generator toolset.
 CMAKE_GENERATOR_TOOLSET:INTERNAL=
+//Test CMAKE_HAVE_LIBC_PTHREAD
+CMAKE_HAVE_LIBC_PTHREAD:INTERNAL=
+//Have library pthreads
+CMAKE_HAVE_PTHREADS_CREATE:INTERNAL=
+//Have library pthread
+CMAKE_HAVE_PTHREAD_CREATE:INTERNAL=
 //Source directory with the top level CMakeLists.txt file for this
 // project
 CMAKE_HOME_DIRECTORY:INTERNAL=D:/business_system0/cpp-client
@@ -348,4 +360,6 @@ CMAKE_STATIC_LINKER_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
+//Details about finding Threads
+FIND_PACKAGE_MESSAGE_DETAILS_Threads:INTERNAL=[TRUE][v()]
 

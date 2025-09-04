@@ -2,71 +2,109 @@
 #include <iostream>
 #include <sstream>
 #include <cstring>
-#include <json/json.h> // 假设使用jsoncpp库处理JSON数据
+#include <json/json.h>
 #include <winsock2.h>
 #include <ws2tcpip.h>
+#include <spdlog/spdlog.h>
+#include <spdlog/sinks/rotating_file_sink.h>
+#include <spdlog/sinks/stdout_color_sinks.h>
 #pragma comment(lib, "ws2_32.lib")
 
 #define BUFFER_SIZE 4096
 
 MicroBusinessClient::MicroBusinessClient(const std::string& address, int port) 
     : serverAddress(address), serverPort(port), sockfd(-1), isLoggedIn(false) {
+    
+    // 初始化客户端日志记录器
+    try {
+        // 创建控制台和文件日志记录器
+        auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+        auto file_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>("D:/business_system0/logs/client.log", 1024*1024*5, 3);
+        
+        // 设置日志格式
+        console_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [client] %v");
+        file_sink->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] [client] %v");
+        
+        // 创建多输出日志记录器
+        std::vector<spdlog::sink_ptr> sinks {console_sink, file_sink};
+        auto logger = std::make_shared<spdlog::logger>("client", sinks.begin(), sinks.end());
+        
+        // 设置日志级别
+        logger->set_level(spdlog::level::debug);
+        logger->flush_on(spdlog::level::info);
+        
+        // 注册为默认日志记录器
+        spdlog::set_default_logger(logger);
+        
+        spdlog::info("客户端日志系统初始化成功");
+    } catch (const spdlog::spdlog_ex& ex) {
+        std::cerr << "日志初始化失败: " << ex.what() << std::endl;
+    }
+    
     // 初始化WSA
     WSADATA wsaData;
     if (WSAStartup(MAKEWORD(2,2), &wsaData) != 0) {
+        spdlog::error("WSAStartup 初始化失败");
         std::cerr << "WSAStartup failed." << std::endl;
+    } else {
+        spdlog::info("WSA网络库初始化成功");
     }
 }
 
 MicroBusinessClient::~MicroBusinessClient() {
+    spdlog::info("客户端正在关闭...");
     disconnectFromServer();
-    WSACleanup(); // 添加WSA清理
+    WSACleanup();
+    spdlog::info("客户端关闭完成");
 }
 
 bool MicroBusinessClient::connectToServer() {
     if (sockfd != -1) {
-        std::cout << "Already connected to server." << std::endl;
+        spdlog::debug("已经连接到服务器，复用现有连接");
         return true;
     }
     
-    // 创建socket
+    spdlog::info("正在连接到服务器 {}:{}", serverAddress, serverPort);
+    
     sockfd = socket(AF_INET, SOCK_STREAM, 0);
     if (sockfd == INVALID_SOCKET) {
-        std::cerr << "Failed to create socket." << std::endl;
+        spdlog::error("创建套接字失败");
+        std::cerr << "连接服务器失败" << std::endl;
         return false;
     }
     
-    // 设置服务器地址
     struct sockaddr_in server;
     server.sin_family = AF_INET;
     server.sin_port = htons(serverPort);
     
     if (inet_pton(AF_INET, serverAddress.c_str(), &server.sin_addr) <= 0) {
-        std::cerr << "Invalid address/Address not supported." << std::endl;
+        spdlog::error("服务器地址无效: {}", serverAddress);
+        std::cerr << "服务器地址无效" << std::endl;
         closesocket(sockfd);
         sockfd = -1;
         return false;
     }
     
-    // 连接服务器
     if (connect(sockfd, (struct sockaddr*)&server, sizeof(server)) < 0) {
-        std::cerr << "Connection failed." << std::endl;
+        spdlog::error("连接服务器失败: {}:{}", serverAddress, serverPort);
+        std::cerr << "连接服务器失败" << std::endl;
         closesocket(sockfd);
         sockfd = -1;
         return false;
     }
     
-    std::cout << "Connected to server successfully." << std::endl;
+    spdlog::info("成功连接到服务器 {}:{}", serverAddress, serverPort);
     return true;
 }
 
 bool MicroBusinessClient::disconnectFromServer() {
     if (sockfd != -1) {
+        spdlog::info("断开与服务器的连接");
         closesocket(sockfd);
         sockfd = -1;
         isLoggedIn = false;
         sessionId.clear();
-        std::cout << "Disconnected from server." << std::endl;
+        spdlog::debug("连接状态已重置");
         return true;
     }
     return false;
@@ -74,44 +112,43 @@ bool MicroBusinessClient::disconnectFromServer() {
 
 bool MicroBusinessClient::sendRequest(const std::string& request) {
     if (sockfd == -1 && !connectToServer()) {
+        spdlog::error("发送请求失败：无法连接到服务器");
         return false;
     }
     
-    // 修改：只有在已登录状态下才添加sessionId前缀，且登录请求不需要sessionId
     std::string fullRequest = request;
     if (!sessionId.empty() && isLoggedIn && request.substr(0, 4) != "1009" && request.substr(0, 4) != "1010") {
         fullRequest = sessionId + ":" + request;
+        spdlog::debug("发送带会话ID的请求: {}", request.substr(0, 4));
+    } else {
+        spdlog::debug("发送请求: {}", request.substr(0, 4));
     }
     
-    // 添加换行符，因为Java服务器使用readLine()
     fullRequest += "\n";
     
     int result = send(sockfd, fullRequest.c_str(), fullRequest.length(), 0);
     if (result < 0) {
-        std::cerr << "Send failed. Error: " << WSAGetLastError() << std::endl;
+        spdlog::error("发送请求失败，断开连接");
         disconnectFromServer();
         return false;
     }
     
+    spdlog::debug("请求发送成功，发送字节数: {}", result);
     return true;
 }
 
 std::string MicroBusinessClient::receiveResponse() {
     char buffer[BUFFER_SIZE] = {0};
     
+    spdlog::debug("等待服务器响应...");
     int valread = recv(sockfd, buffer, BUFFER_SIZE, 0);
     if (valread <= 0) {
-        if (valread == 0) {
-            std::cerr << "Server closed connection." << std::endl;
-        } else {
-            std::cerr << "Read failed. Error: " << WSAGetLastError() << std::endl;
-        }
+        spdlog::error("接收响应失败，断开连接");
         disconnectFromServer();
         return "";
     }
     
     std::string response(buffer, valread);
-    // 移除换行符
     if (!response.empty() && response.back() == '\n') {
         response.pop_back();
     }
@@ -119,11 +156,11 @@ std::string MicroBusinessClient::receiveResponse() {
         response.pop_back();
     }
     
+    spdlog::debug("收到服务器响应，字节数: {}", valread);
     return response;
 }
 
 std::string MicroBusinessClient::parseResponse(const std::string& response) {
-    // 简单的响应解析，根据协议格式提取数据部分
     size_t colonPos = response.find(':');
     if (colonPos == std::string::npos) {
         return response;
@@ -133,7 +170,6 @@ std::string MicroBusinessClient::parseResponse(const std::string& response) {
     std::string data = response.substr(colonPos + 1);
     
     if (code == "400" || code == "500") {
-        std::cerr << "Error: " << data << std::endl;
         return "";
     }
     
@@ -141,59 +177,64 @@ std::string MicroBusinessClient::parseResponse(const std::string& response) {
 }
 
 bool MicroBusinessClient::login(const std::string& username, const std::string& password) {
-    // 修改请求格式，添加分隔符
+    spdlog::info("用户登录请求: {}", username);
+    
     std::string request = "1009:" + username + "," + password;
     if (!sendRequest(request)) {
+        spdlog::error("登录请求发送失败: {}", username);
         return false;
     }
     
     std::string response = receiveResponse();
     
-    // 直接解析原始响应，不要先调用parseResponse
     size_t colonPos = response.find(':');
     if (colonPos != std::string::npos && response.substr(0, colonPos) == "2009") {
         sessionId = response.substr(colonPos + 1);
         isLoggedIn = true;
-        std::cout << "Login successful. Session ID: " << sessionId << std::endl;
+        spdlog::info("用户登录成功: {}", username);
+        spdlog::debug("获得会话ID: {}", sessionId.substr(0, 8) + "...");
         return true;
     }
     
-    // 检查错误响应
-    std::string data = parseResponse(response);
+    spdlog::warn("用户登录失败: {}", username);
     return false;
 }
 
 bool MicroBusinessClient::registerUser(const std::string& username, const std::string& password, const std::string& email) {
-    // 修复：添加冒号分隔符
+    spdlog::info("用户注册请求: {}, 邮箱: {}", username, email);
+    
     std::string request = "1010:" + username + "," + password + "," + email;
     if (!sendRequest(request)) {
+        spdlog::error("注册请求发送失败: {}", username);
         return false;
     }
     
     std::string response = receiveResponse();
     
-    // 假设响应格式为 "2010:success message"
     size_t colonPos = response.find(':');
     if (colonPos != std::string::npos && response.substr(0, colonPos) == "2010") {
-        std::cout << "Registration successful: " << response.substr(colonPos + 1) << std::endl;
+        spdlog::info("用户注册成功: {}", username);
         return true;
     }
     
-    std::string data = parseResponse(response);
+    spdlog::warn("用户注册失败: {}", username);
     return false;
 }
 
 void MicroBusinessClient::logout() {
-    isLoggedIn = false;
-    sessionId.clear();
-    std::cout << "Logged out." << std::endl;
+    if (isLoggedIn) {
+        spdlog::info("用户注销登录");
+        isLoggedIn = false;
+        sessionId.clear();
+    }
 }
 
 std::vector<Product> MicroBusinessClient::getProductList() {
+    spdlog::debug("获取商品列表请求");
     std::vector<Product> products;
     
-    // 修复：添加冒号分隔符
     if (!sendRequest("1001:")) {
+        spdlog::error("获取商品列表请求发送失败");
         return products;
     }
     
@@ -201,10 +242,10 @@ std::vector<Product> MicroBusinessClient::getProductList() {
     std::string data = parseResponse(response);
     
     if (data.empty()) {
+        spdlog::warn("获取商品列表响应为空");
         return products;
     }
     
-    // 解析JSON格式的商品数据
     Json::Value root;
     Json::Reader reader;
     
@@ -221,6 +262,9 @@ std::vector<Product> MicroBusinessClient::getProductList() {
             
             products.push_back(product);
         }
+        spdlog::info("成功获取商品列表，商品数量: {}", products.size());
+    } else {
+        spdlog::error("解析商品列表JSON数据失败");
     }
     
     return products;
@@ -229,7 +273,6 @@ std::vector<Product> MicroBusinessClient::getProductList() {
 std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::string& category) {
     std::vector<Product> products;
     
-    // 修复：添加冒号分隔符
     std::string request = "1008:" + category;
     if (!sendRequest(request)) {
         return products;
@@ -242,7 +285,6 @@ std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::strin
         return products;
     }
     
-    // 解析JSON格式的商品数据
     Json::Value root;
     Json::Reader reader;
     
@@ -267,7 +309,6 @@ std::vector<Product> MicroBusinessClient::getProductsByCategory(const std::strin
 std::vector<std::string> MicroBusinessClient::getCategories() {
     std::vector<std::string> categories;
     
-    // 修复：添加冒号分隔符
     if (!sendRequest("1007:")) {
         return categories;
     }
@@ -279,7 +320,6 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
         return categories;
     }
     
-    // 解析JSON格式的分类数据
     Json::Value root;
     Json::Reader reader;
     
@@ -293,174 +333,139 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
 }
 
 bool MicroBusinessClient::addToCart(int productId) {
+    spdlog::info("添加商品到购物车: 商品ID {}", productId);
+    
     std::string request = "1002:" + std::to_string(productId);
     if (!sendRequest(request)) {
+        spdlog::error("添加购物车请求发送失败: 商品ID {}", productId);
         return false;
     }
     
     std::string response = receiveResponse();
-    std::cout << "添加商品响应: [" << response << "]" << std::endl;
     
-    // 检查响应格式
     size_t colonPos = response.find(':');
     if (colonPos != std::string::npos) {
         std::string responseCode = response.substr(0, colonPos);
-        std::string message = response.substr(colonPos + 1);
-        
         if (responseCode == "2002") {
-            std::cout << "商品已添加到购物车: " << message << std::endl;
+            spdlog::info("商品添加到购物车成功: 商品ID {}", productId);
             return true;
         } else {
-            std::cout << "添加失败，错误码: " << responseCode << ", 消息: " << message << std::endl;
-            return false;
+            spdlog::warn("商品添加到购物车失败: 商品ID {}, 响应码: {}", productId, responseCode);
         }
     }
     
-    std::cout << "响应格式错误: " << response << std::endl;
     return false;
 }
 
 std::vector<CartItem> MicroBusinessClient::getCart() {
+    spdlog::debug("获取购物车内容请求");
     std::vector<CartItem> cartItems;
     
-    try {
-        std::cout << "发送获取购物车请求..." << std::endl;
-        
-        if (!sendRequest("1003:")) {
-            std::cout << "发送请求失败" << std::endl;
-            return cartItems;
-        }
-        
-        std::string response = receiveResponse();
-        std::cout << "收到原始响应: [" << response << "]" << std::endl;
-        
-        if (response.empty()) {
-            std::cout << "收到空响应" << std::endl;
-            return cartItems;
-        }
-        
-        // 检查响应代码
-        size_t colonPos = response.find(':');
-        if (colonPos == std::string::npos) {
-            std::cout << "响应格式错误，没有找到分隔符" << std::endl;
-            return cartItems;
-        }
-        
-        std::string responseCode = response.substr(0, colonPos);
-        std::string data = response.substr(colonPos + 1);
-        
-        std::cout << "响应代码: [" << responseCode << "]" << std::endl;
-        std::cout << "响应数据: [" << data << "]" << std::endl;
-        
-        // 检查是否是成功响应
-        if (responseCode != "2003") {
-            std::cout << "服务器返回错误: " << data << std::endl;
-            return cartItems;
-        }
-        
-        if (data.empty()) {
-            std::cout << "购物车数据为空" << std::endl;
-            return cartItems;
-        }
-        
-        // 解析JSON格式的购物车数据
-        Json::Value root;
-        Json::Reader reader;
-        
-        if (reader.parse(data, root)) {
-            std::cout << "JSON解析成功" << std::endl;
-            
-            // 修复：购物车返回的是对象，不是数组
-            if (root.isObject()) {
-                // 检查是否有items字段
-                if (root.isMember("items") && root["items"].isArray()) {
-                    const Json::Value& items = root["items"];
-                    std::cout << "购物车商品数组大小: " << items.size() << std::endl;
-                    
-                    for (const auto& itemJson : items) {
-                        CartItem item;
-                        
-                        // 根据实际的CartItem结构解析
-                        if (itemJson.isMember("product") && itemJson["product"].isObject()) {
-                            const Json::Value& product = itemJson["product"];
-                            item.productId = product["id"].asInt();
-                            item.productName = product["name"].asString();
-                            item.price = product["price"].asDouble();
-                        }
-                        
-                        item.quantity = itemJson["quantity"].asInt();
-                        item.subtotal = item.price * item.quantity;
-                        
-                        cartItems.push_back(item);
-                        std::cout << "添加商品到购物车: " << item.productName 
-                                 << ", 数量: " << item.quantity 
-                                 << ", 小计: " << item.subtotal << std::endl;
-                    }
-                } else {
-                    std::cout << "购物车对象中没有items数组或items不是数组" << std::endl;
-                    // 打印购物车对象的结构
-                    std::cout << "购物车对象结构: " << root << std::endl;
-                }
-            } else {
-                std::cout << "返回的数据不是JSON对象格式" << std::endl;
-            }
-        } else {
-            std::cout << "JSON解析失败: " << reader.getFormattedErrorMessages() << std::endl;
-            std::cout << "尝试解析的数据: [" << data << "]" << std::endl;
-        }
-    } catch (const std::exception& e) {
-        std::cout << "获取购物车异常: " << e.what() << std::endl;
+    if (!sendRequest("1003:")) {
+        spdlog::error("获取购物车请求发送失败");
+        return cartItems;
     }
     
-    std::cout << "最终购物车商品数量: " << cartItems.size() << std::endl;
+    std::string response = receiveResponse();
+    
+    if (response.empty()) {
+        spdlog::warn("获取购物车响应为空");
+        return cartItems;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos == std::string::npos) {
+        spdlog::error("购物车响应格式错误");
+        return cartItems;
+    }
+    
+    std::string responseCode = response.substr(0, colonPos);
+    std::string data = response.substr(colonPos + 1);
+    
+    if (responseCode != "2003" || data.empty()) {
+        spdlog::warn("获取购物车失败，响应码: {}", responseCode);
+        return cartItems;
+    }
+    
+    Json::Value root;
+    Json::Reader reader;
+    
+    if (reader.parse(data, root) && root.isObject()) {
+        if (root.isMember("items") && root["items"].isArray()) {
+            const Json::Value& items = root["items"];
+            
+            for (const auto& itemJson : items) {
+                CartItem item;
+                
+                if (itemJson.isMember("product") && itemJson["product"].isObject()) {
+                    const Json::Value& product = itemJson["product"];
+                    item.productId = product["id"].asInt();
+                    item.productName = product["name"].asString();
+                    item.price = product["price"].asDouble();
+                }
+                
+                item.quantity = itemJson["quantity"].asInt();
+                item.subtotal = item.price * item.quantity;
+                
+                cartItems.push_back(item);
+            }
+            spdlog::info("成功获取购物车内容，商品数量: {}", cartItems.size());
+        }
+    } else {
+        spdlog::error("解析购物车JSON数据失败");
+    }
+    
     return cartItems;
 }
 
 bool MicroBusinessClient::updateCartItem(int productId, int quantity) {
-    // 修复：添加冒号分隔符
+    spdlog::info("更新购物车商品: 商品ID {}, 数量 {}", productId, quantity);
+    
     std::string request = "1004:" + std::to_string(productId) + "," + std::to_string(quantity);
     if (!sendRequest(request)) {
+        spdlog::error("更新购物车请求发送失败: 商品ID {}", productId);
         return false;
     }
     
     std::string response = receiveResponse();
     
-    // 假设响应格式为 "2004:success message"
     size_t colonPos = response.find(':');
     if (colonPos != std::string::npos && response.substr(0, colonPos) == "2004") {
-        std::cout << "Cart updated: " << response.substr(colonPos + 1) << std::endl;
+        spdlog::info("购物车商品更新成功: 商品ID {}", productId);
         return true;
     }
     
-    std::string data = parseResponse(response);
+    spdlog::warn("购物车商品更新失败: 商品ID {}", productId);
     return false;
 }
 
 bool MicroBusinessClient::removeFromCart(int productId) {
-    // 修复：添加冒号分隔符
+    spdlog::info("从购物车移除商品: 商品ID {}", productId);
+    
     std::string request = "1005:" + std::to_string(productId);
     if (!sendRequest(request)) {
+        spdlog::error("移除购物车商品请求发送失败: 商品ID {}", productId);
         return false;
     }
     
     std::string response = receiveResponse();
     
-    // 假设响应格式为 "2005:success message"
     size_t colonPos = response.find(':');
     if (colonPos != std::string::npos && response.substr(0, colonPos) == "2005") {
-        std::cout << "Product removed from cart: " << response.substr(colonPos + 1) << std::endl;
+        spdlog::info("商品从购物车移除成功: 商品ID {}", productId);
         return true;
     }
     
-    std::string data = parseResponse(response);
+    spdlog::warn("商品从购物车移除失败: 商品ID {}", productId);
     return false;
 }
 
 Order MicroBusinessClient::checkout() {
+    spdlog::info("开始结算购物车");
     Order order;
     
-    // 修复：添加冒号分隔符
     if (!sendRequest("1006:")) {
+        spdlog::error("结算请求发送失败");
         return order;
     }
     
@@ -468,10 +473,10 @@ Order MicroBusinessClient::checkout() {
     std::string data = parseResponse(response);
     
     if (data.empty()) {
+        spdlog::warn("结算响应为空");
         return order;
     }
     
-    // 解析JSON格式的订单数据
     Json::Value root;
     Json::Reader reader;
     
@@ -491,6 +496,10 @@ Order MicroBusinessClient::checkout() {
             
             order.items.push_back(item);
         }
+        
+        spdlog::info("结算成功，订单ID: {}, 最终金额: {}", order.id, order.finalAmount);
+    } else {
+        spdlog::error("解析结算响应JSON数据失败");
     }
     
     return order;

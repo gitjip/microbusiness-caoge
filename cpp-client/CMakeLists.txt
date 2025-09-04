@@ -11,6 +11,7 @@ list(APPEND CMAKE_PREFIX_PATH "D:/business_system0/vcpkg/installed/x64-windows")
 
 # 查找 JsonCpp 库
 find_package(jsoncpp CONFIG REQUIRED)
+find_package(spdlog REQUIRED)
 
 # 包含目录
 include_directories(include)
@@ -26,10 +27,12 @@ if(WIN32)
     target_link_libraries(main
         JsonCpp::JsonCpp
         ws2_32
+        spdlog::spdlog
     )
 else()
     target_link_libraries(main
         JsonCpp::JsonCpp
         pthread
+        spdlog::spdlog
     )
 endif()

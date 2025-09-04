@@ -53,29 +53,25 @@ public class ClientHandler implements Runnable {
             
             String inputLine;
             while ((inputLine = in.readLine()) != null) {
-                logger.info("Received from client: " + inputLine);
-                
                 // 处理客户端请求
                 String response = processRequest(inputLine);
                 
                 // 发送响应前检查连接状态
                 if (!clientSocket.isClosed() && out != null) {
                     out.println(response);
-                    logger.info("Sent to client: " + response);
                 }
             }
         } catch (java.net.SocketTimeoutException e) {
-            logger.info("Client timeout: " + clientSocket.getInetAddress().getHostAddress());
+            logger.debug("客户端连接超时: " + clientSocket.getInetAddress().getHostAddress());
         } catch (java.net.SocketException e) {
-            // 客户端连接异常断开 - 这是正常情况，只记录INFO级别日志
-            logger.info("Client disconnected: " + clientSocket.getInetAddress().getHostAddress() + 
-                       " - " + e.getMessage());
+            // 客户端连接异常断开 - 这是正常情况，只记录DEBUG级别日志
+            logger.debug("客户端断开连接: " + clientSocket.getInetAddress().getHostAddress());
         } catch (IOException e) {
             // 其他IO异常 - 记录ERROR级别
-            logger.error("Error handling client: " + e.getMessage(), e);
+            logger.error("处理客户端时出错: " + e.getMessage());
         } catch (Exception e) {
             // 其他未预期异常
-            logger.error("Unexpected error in ClientHandler: " + e.getMessage(), e);
+            logger.error("ClientHandler发生未预期错误: " + e.getMessage(), e);
         } finally {
             closeResources();
         }
@@ -102,7 +98,7 @@ public class ClientHandler implements Runnable {
                     } catch (NumberFormatException e) {
                         return ProtocolParser.formatErrorResponse("商品ID格式错误");
                     } catch (Exception e) {
-                        logger.error("Error adding to cart", e);
+                        logger.error("添加商品到购物车失败", e);
                         return ProtocolParser.formatErrorResponse("添加商品失败: " + e.getMessage());
                     }
                     
@@ -123,12 +119,9 @@ public class ClientHandler implements Runnable {
                         // 设置用户ID确保购物车有用户信息
                         cart.setUserId(currentUser.getId());
                         
-                        logger.info("Cart for user " + currentUser.getId() + " has " + 
-                                   (cart.getItems() != null ? cart.getItems().size() : 0) + " items");
-                        
                         return ProtocolParser.formatCartResponse(cart);
                     } catch (Exception e) {
-                        logger.error("Error getting cart for user " + currentUser.getId(), e);
+                        logger.error("获取用户购物车失败 - 用户ID: " + currentUser.getId(), e);
                         return ProtocolParser.formatErrorResponse("获取购物车失败: " + e.getMessage());
                     }
                     
@@ -146,7 +139,7 @@ public class ClientHandler implements Runnable {
                     } catch (NumberFormatException e) {
                         return ProtocolParser.formatErrorResponse("参数格式错误");
                     } catch (Exception e) {
-                        logger.error("Error updating cart item", e);
+                        logger.error("更新购物车商品失败", e);
                         return ProtocolParser.formatErrorResponse("更新购物车失败: " + e.getMessage());
                     }
                     
@@ -159,7 +152,7 @@ public class ClientHandler implements Runnable {
                     } catch (NumberFormatException e) {
                         return ProtocolParser.formatErrorResponse("商品ID格式错误");
                     } catch (Exception e) {
-                        logger.error("Error removing from cart", e);
+                        logger.error("从购物车移除商品失败", e);
                         return ProtocolParser.formatErrorResponse("移除商品失败: " + e.getMessage());
                     }
                     
@@ -172,7 +165,7 @@ public class ClientHandler implements Runnable {
                         }
                         return ProtocolParser.formatOrderResponse(order);
                     } catch (Exception e) {
-                        logger.error("Error during checkout", e);
+                        logger.error("订单结算失败", e);
                         return ProtocolParser.formatErrorResponse("结算失败: " + e.getMessage());
                     }
                     
@@ -181,7 +174,7 @@ public class ClientHandler implements Runnable {
                         List<String> categories = productService.getCategories();
                         return ProtocolParser.formatCategoryListResponse(categories);
                     } catch (Exception e) {
-                        logger.error("Error getting categories", e);
+                        logger.error("获取商品分类失败", e);
                         return ProtocolParser.formatErrorResponse("获取分类失败: " + e.getMessage());
                     }
                     
@@ -190,7 +183,7 @@ public class ClientHandler implements Runnable {
                         List<Product> categoryProducts = productService.getProductsByCategory(data);
                         return ProtocolParser.formatProductListResponse(categoryProducts);
                     } catch (Exception e) {
-                        logger.error("Error getting products by category", e);
+                        logger.error("按分类获取商品失败", e);
                         return ProtocolParser.formatErrorResponse("获取商品失败: " + e.getMessage());
                     }
                     
@@ -212,14 +205,14 @@ public class ClientHandler implements Runnable {
                         if (user != null && user.getPassword().equals(password)) {
                             currentUser = user;
                             sessionId = SessionManager.getInstance().createSession(user);
-                            logger.info("User logged in successfully: " + user.getUsername() + ", Session: " + sessionId);
+                            logger.info("用户登录成功: " + user.getUsername());
                             return ProtocolParser.formatSuccessResponse("2009", sessionId);
                         } else {
-                            logger.warn("Login failed for username: " + username);
+                            logger.warn("用户登录失败: " + username);
                             return ProtocolParser.formatErrorResponse("用户名或密码错误");
                         }
                     } catch (Exception e) {
-                        logger.error("Error during login", e);
+                        logger.error("用户登录时发生错误", e);
                         return ProtocolParser.formatErrorResponse("登录失败: " + e.getMessage());
                     }
                     
@@ -234,9 +227,10 @@ public class ClientHandler implements Runnable {
                         }
                         User newUser = new User(registerData[0], registerData[1], registerData[2]);
                         UserDAO.save(newUser);
+                        logger.info("新用户注册成功: " + registerData[0]);
                         return ProtocolParser.formatSuccessResponse("2010", "注册成功");
                     } catch (Exception e) {
-                        logger.error("Error during registration", e);
+                        logger.error("用户注册时发生错误", e);
                         return ProtocolParser.formatErrorResponse("注册失败: " + e.getMessage());
                     }
                     
@@ -244,7 +238,7 @@ public class ClientHandler implements Runnable {
                     return ProtocolParser.formatErrorResponse("未知命令: " + command);
             }
         } catch (Exception e) {
-            logger.error("Error processing request: " + request, e);
+            logger.error("处理请求时发生错误: " + request, e);
             return ProtocolParser.formatErrorResponse("服务器错误: " + e.getMessage());
         }
     }
@@ -270,12 +264,11 @@ public class ClientHandler implements Runnable {
             // 清理用户会话
             if (sessionId != null) {
                 SessionManager.getInstance().removeSession(sessionId);
-                logger.info("Session cleaned up: " + sessionId);
+                logger.debug("会话清理完成: " + sessionId);
             }
             
-            logger.info("Client resources cleaned up");
         } catch (IOException e) {
-            logger.error("Error closing resources: " + e.getMessage(), e);
+            logger.error("关闭资源时出错: " + e.getMessage());
         }
     }
 }

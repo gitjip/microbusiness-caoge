@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="WARN">
+<Configuration status="INFO">
     <Appenders>
         <!-- 控制台输出 -->
         <Console name="Console" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </Console>
         
-        <!-- 文件输出 -->
-        <File name="File" fileName="logs/server.log">
+        <!-- 文件输出 - 先只用 File，不用 RollingFile -->
+        <File name="FileAppender" fileName="D:/business_system0/logs/server.log">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </File>
         
-        <!-- 按日期和大小滚动 -->
-        <RollingFile name="RollingFile" fileName="logs/server.log"
-                     filePattern="logs/$${date:yyyy-MM}/server-%d{yyyy-MM-dd}-%i.log.gz">
+        <!-- 客户端日志文件输出 -->
+        <File name="ClientFileAppender" fileName="D:/business_system0/logs/client.log">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
-            <Policies>
-                <TimeBasedTriggeringPolicy/>
-                <SizeBasedTriggeringPolicy size="10 MB"/>
-            </Policies>
-            <DefaultRolloverStrategy max="20"/>
-        </RollingFile>
+        </File>
     </Appenders>
     
     <Loggers>
         <!-- 根日志记录器 -->
         <Root level="info">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="FileAppender"/>
         </Root>
         
         <!-- Hibernate日志记录器 -->
         <Logger name="org.hibernate" level="warn" additivity="false">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="FileAppender"/>
         </Logger>
         
         <!-- SQL日志记录器 -->
         <Logger name="org.hibernate.SQL" level="debug" additivity="false">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="FileAppender"/>
         </Logger>
         
         <!-- 应用特定日志记录器 -->
         <Logger name="com.microbusiness" level="debug" additivity="false">
             <AppenderRef ref="Console"/>
-            <AppenderRef ref="RollingFile"/>
+            <AppenderRef ref="FileAppender"/>
+        </Logger>
+        
+        <!-- 客户端日志记录器 -->
+        <Logger name="client" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="ClientFileAppender"/>
         </Logger>
     </Loggers>
 </Configuration>
