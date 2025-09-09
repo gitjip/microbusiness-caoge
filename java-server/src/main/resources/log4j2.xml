@@ -6,15 +6,25 @@
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
         </Console>
         
-        <!-- 服务器日志文件输出 - 使用绝对路径 -->
-        <File name="FileAppender" fileName="D:/business_system0/logs/server.log">
+        <!-- 服务器日志文件输出 - 使用滚动文件，限制大小 -->
+        <RollingFile name="FileAppender" fileName="D:/business_system0/logs/server.log"
+                     filePattern="D:/business_system0/logs/server-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
-        </File>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5"/>
+        </RollingFile>
         
-        <!-- 客户端日志文件输出 - 使用绝对路径 -->
-        <File name="ClientFileAppender" fileName="D:/business_system0/logs/client.log">
+        <!-- 客户端日志文件输出 - 使用滚动文件，限制大小 -->
+        <RollingFile name="ClientFileAppender" fileName="D:/business_system0/logs/client.log"
+                     filePattern="D:/business_system0/logs/client-%i.log.gz">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
-        </File>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="5MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="3"/>
+        </RollingFile>
     </Appenders>
     
     <Loggers>
