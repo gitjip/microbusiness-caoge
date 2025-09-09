@@ -35,7 +35,7 @@
             <artifactId>hibernate-core</artifactId>
             <version>${hibernate.version}</version>
         </dependency>
-        
+
         <!-- Hibernate C3P0 Connection Pool -->
         <dependency>
             <groupId>org.hibernate</groupId>

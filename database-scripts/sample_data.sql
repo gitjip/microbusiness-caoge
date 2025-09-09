@@ -19,7 +19,7 @@ INSERT INTO users (
 -- 管理员账户
 (
     'admin', 
-    '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iYqiSfFBdUr7kKN5R1YLQRW5XqVe', -- BCrypt加密的'admin123'
+    'admin123',
     'admin@microbusiness.com', 
     '系统管理员', 
     '13800138000', 
@@ -34,7 +34,7 @@ INSERT INTO users (
 -- 经理账户
 (
     'manager1', 
-    '$2a$10$rQ7r6mOUmEq8kQNZHqJ/LOxXqS4HvyWgJ6FqHvJ5/2QJfV8B3JZ8e', -- BCrypt加密的'manager123'
+    'manager123',
     'manager1@microbusiness.com', 
     '李经理', 
     '13800138001', 
@@ -49,7 +49,7 @@ INSERT INTO users (
 -- 普通用户
 (
     'zhangsan', 
-    '$2a$10$rQ7r6mOUmEq8kQNZHqJ/LOxXqS4HvyWgJ6FqHvJ5/2QJfV8B3JZ8e', -- BCrypt加密的'password123'
+    'password123',
     'zhangsan@example.com', 
     '张三', 
     '13811111111', 
@@ -63,7 +63,7 @@ INSERT INTO users (
 ),
 (
     'lisi', 
-    '$2a$10$rQ7r6mOUmEq8kQNZHqJ/LOxXqS4HvyWgJ6FqHvJ5/2QJfV8B3JZ8e', -- BCrypt加密的'password123'
+    'password123',
     'lisi@example.com', 
     '李四', 
     '13822222222', 
@@ -77,7 +77,7 @@ INSERT INTO users (
 ),
 (
     'wangwu', 
-    '$2a$10$rQ7r6mOUmEq8kQNZHqJ/LOxXqS4HvyWgJ6FqHvJ5/2QJfV8B3JZ8e', -- BCrypt加密的'password123'
+    'password123',
     'wangwu@example.com', 
     '王五', 
     '13833333333', 
@@ -91,7 +91,7 @@ INSERT INTO users (
 ),
 (
     'zhaoliu', 
-    '$2a$10$rQ7r6mOUmEq8kQNZHqJ/LOxXqS4HvyWgJ6FqHvJ5/2QJfV8B3JZ8e', -- BCrypt加密的'password123'
+    'password123',
     'zhaoliu@example.com', 
     '赵六', 
     '13844444444', 
@@ -105,7 +105,7 @@ INSERT INTO users (
 ),
 (
     'customer_vip', 
-    '$2a$10$rQ7r6mOUmEq8kQNZHqJ/LOxXqS4HvyWgJ6FqHvJ5/2QJfV8B3JZ8e', -- BCrypt加密的'vip123'
+    'vip123',
     'vip@example.com', 
     'VIP客户', 
     '13877777777', 

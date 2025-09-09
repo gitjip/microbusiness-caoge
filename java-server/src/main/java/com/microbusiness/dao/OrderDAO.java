@@ -1,7 +1,6 @@
 package com.microbusiness.dao;
 
 import com.microbusiness.model.Order;
-import com.microbusiness.model.User;
 import com.microbusiness.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;

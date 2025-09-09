@@ -1,7 +1,4 @@
 package com.microbusiness.server;
-
-import com.microbusiness.dao.OrderDAO;
-import com.microbusiness.dao.ProductDAO;
 import com.microbusiness.dao.UserDAO;
 import com.microbusiness.model.Order;
 import com.microbusiness.model.Product;
@@ -20,6 +17,7 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.List;
+import java.util.Map;
 
 public class ClientHandler implements Runnable {
     private static final Logger logger = LogManager.getLogger(ClientHandler.class);
@@ -232,6 +230,96 @@ public class ClientHandler implements Runnable {
                     } catch (Exception e) {
                         logger.error("用户注册时发生错误", e);
                         return ProtocolParser.formatErrorResponse("注册失败: " + e.getMessage());
+                    }
+                    
+                case "1011": // 选择性结算
+                    logger.info("=== 收到选择性结算请求 ===");
+                    logger.info("用户: {}, 请求数据: {}", 
+                              currentUser != null ? currentUser.getUsername() : "未知", data);
+                    
+                    if (!validateSession()) {
+                        logger.warn("选择性结算失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    // 参数验证
+                    if (data == null || data.trim().isEmpty()) {
+                        logger.warn("选择性结算失败：请求数据为空，用户: {}", currentUser.getUsername());
+                        return ProtocolParser.formatErrorResponse("请选择要结算的商品");
+                    }
+                    
+                    try {
+                        logger.debug("开始解析选择商品数据");
+                        // 解析选择的商品数据，增强错误处理
+                        Map<Integer, Integer> selectedItems;
+                        try {
+                            selectedItems = ProtocolParser.parseSelectedItems(data);
+                        } catch (IllegalArgumentException e) {
+                            logger.warn("选择性结算数据解析失败，用户: {}, 原因: {}", 
+                                      currentUser.getUsername(), e.getMessage());
+                            return ProtocolParser.formatErrorResponse("商品数据格式错误: " + e.getMessage());
+                        }
+                        
+                        logger.info("商品数据解析成功，用户: {}, 选择商品数量: {}", 
+                                  currentUser.getUsername(), selectedItems.size());
+                        
+                        // 记录详细的选择商品信息
+                        StringBuilder selectedItemsLog = new StringBuilder();
+                        selectedItems.forEach((productId, quantity) -> 
+                            selectedItemsLog.append("商品ID:").append(productId)
+                                          .append("(数量:").append(quantity).append(") "));
+                        logger.info("选择的商品详情: {}", selectedItemsLog.toString());
+                        
+                        logger.debug("开始执行选择性结算");
+                        // 执行选择性结算
+                        Order order;
+                        try {
+                            order = orderService.checkoutSelected(currentUser.getId(), selectedItems);
+                        } catch (IllegalArgumentException e) {
+                            logger.warn("选择性结算业务逻辑失败，用户: {}, 原因: {}", 
+                                      currentUser.getUsername(), e.getMessage());
+                            return ProtocolParser.formatErrorResponse("结算失败: " + e.getMessage());
+                        } catch (Exception e) {
+                            // 检查是否是库存不足异常
+                            if (e.getClass().getSimpleName().equals("InsufficientStockException")) {
+                                logger.warn("选择性结算库存不足，用户: {}, 错误: {}", 
+                                          currentUser.getUsername(), e.getMessage());
+                                return ProtocolParser.formatErrorResponse("商品库存不足: " + e.getMessage());
+                            }
+                            logger.error("选择性结算服务异常，用户: {}, 错误: {}", 
+                                       currentUser.getUsername(), e.getMessage(), e);
+                            return ProtocolParser.formatErrorResponse("结算服务异常，请稍后重试");
+                        }
+                        
+                        if (order == null) {
+                            logger.error("选择性结算返回空订单，用户: {}", currentUser.getUsername());
+                            return ProtocolParser.formatErrorResponse("结算失败，无法创建订单");
+                        }
+                        
+                        logger.info("选择性结算成功完成，用户: {}, 订单ID: {}, 订单金额: {}, 订单项数量: {}", 
+                                  currentUser.getUsername(), order.getId(), order.getFinalAmount(), 
+                                  order.getItems() != null ? order.getItems().size() : 0);
+                        
+                        // 格式化响应
+                        try {
+                            return ProtocolParser.formatOrderResponse(order);
+                        } catch (Exception e) {
+                            logger.error("格式化订单响应失败，用户: {}, 订单ID: {}, 错误: {}", 
+                                       currentUser.getUsername(), order.getId(), e.getMessage(), e);
+                            // 尝试使用安全的格式化方法
+                            try {
+                                return ProtocolParser.formatOrderResponseSafe(order);
+                            } catch (Exception e2) {
+                                logger.error("安全格式化订单响应也失败，用户: {}, 订单ID: {}", 
+                                           currentUser.getUsername(), order.getId(), e2);
+                                return ProtocolParser.formatErrorResponse("订单创建成功，但响应格式化失败，订单ID: " + order.getId());
+                            }
+                        }
+                        
+                    } catch (Exception e) {
+                        logger.error("选择性结算发生未预期错误，用户: {}, 错误信息: {}", 
+                                   currentUser.getUsername(), e.getMessage(), e);
+                        return ProtocolParser.formatErrorResponse("系统异常，请稍后重试");
                     }
                     
                 default:

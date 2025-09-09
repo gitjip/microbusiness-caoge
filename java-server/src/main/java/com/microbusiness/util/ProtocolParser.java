@@ -8,6 +8,8 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -324,6 +326,134 @@ public class ProtocolParser {
         } catch (JsonProcessingException e) {
             logger.log(Level.SEVERE, "Failed to convert object to JSON", e);
             throw new RuntimeException("Failed to convert object to JSON", e);
+        }
+    }
+    
+    /**
+     * 解析选择商品数据
+     * 格式：productId1:quantity1,productId2:quantity2,...
+     * @param data 数据字符串
+     * @return 商品ID到数量的映射
+     */
+    public static Map<Integer, Integer> parseSelectedItems(String data) {
+        logger.info("=== 开始解析选择商品数据 ===");
+        logger.info("原始数据: " + data);
+        
+        Map<Integer, Integer> selectedItems = new HashMap<>();
+        
+        if (data == null || data.trim().isEmpty()) {
+            logger.warning("选择商品数据为空");
+            throw new IllegalArgumentException("选择商品数据不能为空");
+        }
+        
+        // 预处理数据：去除多余空格和特殊字符
+        String cleanData = data.trim().replaceAll("\\s+", "");
+        logger.info("清理后数据: " + cleanData);
+        
+        try {
+            String[] pairs = cleanData.split(",");
+            logger.info("解析到商品对数量: " + pairs.length);
+            
+            for (int i = 0; i < pairs.length; i++) {
+                String pair = pairs[i].trim();
+                if (pair.isEmpty()) {
+                    logger.warning("跳过空的商品对，索引: " + i);
+                    continue;
+                }
+                
+                logger.fine("解析商品对 [" + i + "]: " + pair);
+                String[] parts = pair.split(":");
+                if (parts.length != 2) {
+                    logger.severe("商品数据格式错误: " + pair);
+                    throw new IllegalArgumentException("商品数据格式错误: " + pair + "，应为 productId:quantity");
+                }
+                
+                // 解析并验证商品ID
+                int productId;
+                try {
+                    productId = Integer.parseInt(parts[0].trim());
+                } catch (NumberFormatException e) {
+                    logger.severe("商品ID格式错误: " + parts[0]);
+                    throw new IllegalArgumentException("商品ID必须为有效整数: " + parts[0]);
+                }
+                
+                // 解析并验证数量
+                int quantity;
+                try {
+                    quantity = Integer.parseInt(parts[1].trim());
+                } catch (NumberFormatException e) {
+                    logger.severe("商品数量格式错误: " + parts[1]);
+                    throw new IllegalArgumentException("商品数量必须为有效整数: " + parts[1]);
+                }
+                
+                logger.fine("解析商品: ID=" + productId + ", 数量=" + quantity);
+                
+                // 验证商品ID范围
+                if (productId <= 0) {
+                    logger.severe("商品ID验证失败: " + productId);
+                    throw new IllegalArgumentException("商品ID必须大于0: " + productId);
+                }
+                
+                // 验证数量范围
+                if (quantity <= 0) {
+                    logger.severe("商品数量验证失败: " + quantity);
+                    throw new IllegalArgumentException("商品数量必须大于0: " + quantity);
+                }
+                
+                // 验证数量上限（防止异常大的数量）
+                if (quantity > 10000) {
+                    logger.severe("商品数量超过最大限制: " + quantity);
+                    throw new IllegalArgumentException("单个商品数量不能超过10000: " + quantity);
+                }
+                
+                // 检查重复的商品ID
+                if (selectedItems.containsKey(productId)) {
+                    logger.warning("发现重复商品ID: " + productId + "，将累加数量");
+                    int existingQuantity = selectedItems.get(productId);
+                    int totalQuantity = existingQuantity + quantity;
+                    if (totalQuantity > 10000) {
+                        logger.severe("累加后数量超过最大限制: " + totalQuantity);
+                        throw new IllegalArgumentException("商品ID " + productId + " 的总数量不能超过10000");
+                    }
+                    selectedItems.put(productId, totalQuantity);
+                    logger.info("累加商品数量: ID=" + productId + ", 原数量=" + existingQuantity + ", 新增=" + quantity + ", 总计=" + totalQuantity);
+                } else {
+                    selectedItems.put(productId, quantity);
+                    logger.fine("添加商品到选择列表: ID=" + productId + ", 数量=" + quantity);
+                }
+            }
+            
+            if (selectedItems.isEmpty()) {
+                logger.warning("解析完成但没有有效的商品选择");
+                throw new IllegalArgumentException("没有有效的商品选择");
+            }
+            
+            // 验证选择商品数量不超过限制
+            if (selectedItems.size() > 100) {
+                logger.severe("选择商品种类过多: " + selectedItems.size());
+                throw new IllegalArgumentException("单次最多只能选择100种不同商品");
+            }
+            
+            logger.info("=== 商品数据解析完成 ===");
+            logger.info("解析成功的商品数量: " + selectedItems.size());
+            StringBuilder resultStr = new StringBuilder();
+            for (Map.Entry<Integer, Integer> entry : selectedItems.entrySet()) {
+                resultStr.append("ID:").append(entry.getKey())
+                        .append("->数量:").append(entry.getValue()).append("; ");
+            }
+            logger.info("解析结果: " + resultStr.toString());
+            
+            return selectedItems;
+            
+        } catch (NumberFormatException e) {
+            logger.severe("数字格式解析错误: " + e.getMessage());
+            throw new IllegalArgumentException("商品ID或数量格式错误: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            // 重新抛出已知的业务异常
+            throw e;
+        } catch (Exception e) {
+            logger.severe("解析选择商品数据时发生未知错误: " + e.getMessage());
+            throw new IllegalArgumentException("解析商品数据失败: " + e.getMessage());
         }
     }
 }

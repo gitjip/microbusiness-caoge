@@ -70,7 +70,7 @@ public class ProductDAO {
         Session session = HibernateUtil.getSessionFactory().openSession();
         Transaction transaction = session.beginTransaction();
         
-        Query query = session.createQuery("update Product set stock = stock - :quantity where id = :id");
+        Query<?> query = session.createQuery("update Product set stock = stock - :quantity where id = :id");
         query.setParameter("quantity", quantity);
         query.setParameter("id", productId);
         query.executeUpdate();

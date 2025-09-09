@@ -10,7 +10,7 @@
 #include <spdlog/sinks/stdout_color_sinks.h>
 #pragma comment(lib, "ws2_32.lib")
 
-#define BUFFER_SIZE 4096
+#define BUFFER_SIZE 65536  // 增加到64KB以处理大的JSON响应
 
 MicroBusinessClient::MicroBusinessClient(const std::string& address, int port) 
     : serverAddress(address), serverPort(port), sockfd(-1), isLoggedIn(false) {
@@ -162,24 +162,49 @@ bool MicroBusinessClient::sendRequest(const std::string& request) {
 }
 
 std::string MicroBusinessClient::receiveResponse() {
+    std::string fullResponse;
     char buffer[BUFFER_SIZE] = {0};
-    int valread = recv(sockfd, buffer, BUFFER_SIZE, 0);
-    if (valread <= 0) {
-        spdlog::error("接收响应失败，断开连接");
-        disconnectFromServer();
-        return "";
+    
+    while (true) {
+        int valread = recv(sockfd, buffer, BUFFER_SIZE - 1, 0);
+        if (valread <= 0) {
+            spdlog::error("接收响应失败，断开连接");
+            disconnectFromServer();
+            return "";
+        }
+        
+        buffer[valread] = '\0';  // 确保字符串终止
+        fullResponse.append(buffer, valread);
+        
+        // 检查是否包含完整的消息（以换行符结尾）
+        size_t newlinePos = fullResponse.find('\n');
+        if (newlinePos != std::string::npos) {
+            // 找到完整消息，截取到换行符前
+            std::string response = fullResponse.substr(0, newlinePos);
+            
+            // 移除可能的回车符
+            if (!response.empty() && response.back() == '\r') {
+                response.pop_back();
+            }
+            
+            spdlog::debug("收到服务器响应，总字节数: {}", response.length());
+            return response;
+        }
+        
+        // 防止无限循环，如果响应过大，记录警告
+        if (fullResponse.length() > 1024 * 1024) {  // 1MB限制
+            spdlog::warn("响应数据过大，可能存在协议错误");
+            break;
+        }
     }
     
-    std::string response(buffer, valread);
-    if (!response.empty() && response.back() == '\n') {
-        response.pop_back();
-    }
-    if (!response.empty() && response.back() == '\r') {
-        response.pop_back();
+    // 如果没有找到换行符，返回收到的数据
+    if (!fullResponse.empty() && fullResponse.back() == '\r') {
+        fullResponse.pop_back();
     }
     
-    spdlog::debug("收到服务器响应，字节数: {}", valread);
-    return response;
+    spdlog::debug("收到服务器响应，总字节数: {}", fullResponse.length());
+    return fullResponse;
 }
 
 std::string MicroBusinessClient::parseResponse(const std::string& response) {
@@ -261,32 +286,52 @@ std::vector<Product> MicroBusinessClient::getProductList() {
     }
     
     std::string response = receiveResponse();
-    std::string data = parseResponse(response);
-    
-    if (data.empty()) {
+    if (response.empty()) {
         spdlog::warn("获取商品列表响应为空");
         return products;
     }
+    
+    spdlog::debug("收到原始响应: {}", response.substr(0, 200) + (response.length() > 200 ? "..." : ""));
+    
+    std::string data = parseResponse(response);
+    
+    if (data.empty()) {
+        spdlog::warn("解析后的商品列表响应为空");
+        return products;
+    }
+    
+    spdlog::debug("解析后的JSON数据长度: {}", data.length());
+    spdlog::debug("JSON数据前200字符: {}", data.substr(0, 200) + (data.length() > 200 ? "..." : ""));
     
     Json::Value root;
     Json::Reader reader;
     
     if (reader.parse(data, root)) {
+        spdlog::debug("JSON解析成功，商品数量: {}", root.size());
+        
         for (const auto& productJson : root) {
             Product product;
-            product.id = productJson["id"].asInt();
-            product.name = productJson["name"].asString();
-            product.price = productJson["price"].asDouble();
-            product.stock = productJson["stock"].asInt();
-            product.description = productJson["description"].asString();
-            product.category = productJson["category"].asString();
-            product.imageUrl = productJson["imageUrl"].asString();
-            
-            products.push_back(product);
+            try {
+                product.id = productJson["id"].asInt();
+                product.name = productJson["name"].asString();
+                product.price = productJson["price"].asDouble();
+                product.stock = productJson["stock"].asInt();
+                product.description = productJson["description"].asString();
+                product.category = productJson["category"].asString();
+                product.imageUrl = productJson["image_url"].asString();
+                
+                products.push_back(product);
+                spdlog::debug("成功解析商品: {} (ID: {})", product.name, product.id);
+            } catch (const std::exception& e) {
+                spdlog::error("解析商品JSON时出错: {}", e.what());
+                continue;
+            }
         }
         spdlog::info("成功获取商品列表，商品数量: {}", products.size());
     } else {
         spdlog::error("解析商品列表JSON数据失败");
+        spdlog::error("JSON解析错误: {}", reader.getFormattedErrorMessages());
+        spdlog::debug("失败的JSON数据: {}", data);
     }
     
     return products;
@@ -534,6 +579,92 @@ Order MicroBusinessClient::checkout() {
         spdlog::info("结算成功，订单ID: {}, 最终金额: {}", order.id, order.finalAmount);
     } else {
         spdlog::error("解析结算响应JSON数据失败");
+    }
+    
+    return order;
+}
+
+Order MicroBusinessClient::checkoutSelected(const std::map<int, int>& selectedItems) {
+    spdlog::info("开始选择性结算，选择商品数量: {}", selectedItems.size());
+    Order order;
+    
+    if (selectedItems.empty()) {
+        spdlog::warn("选择性结算失败：未选择任何商品");
+        return order;
+    }
+    
+    // 构建请求数据：productId1:quantity1,productId2:quantity2,...
+    std::string requestData;
+    bool first = true;
+    for (const auto& item : selectedItems) {
+        if (!first) {
+            requestData += ",";
+        }
+        requestData += std::to_string(item.first) + ":" + std::to_string(item.second);
+        first = false;
+        spdlog::debug("选择商品: ID={}, 数量={}", item.first, item.second);
+    }
+    
+    std::string request = "1011:" + requestData;
+    spdlog::debug("发送选择性结算请求，数据: {}", requestData);
+    
+    if (!sendRequest(request)) {
+        spdlog::error("选择性结算请求发送失败");
+        return order;
+    }
+    
+    std::string response = receiveResponse();
+    
+    if (response.empty()) {
+        spdlog::warn("选择性结算响应为空");
+        return order;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos == std::string::npos) {
+        spdlog::error("选择性结算响应格式错误");
+        return order;
+    }
+    
+    std::string responseCode = response.substr(0, colonPos);
+    std::string data = response.substr(colonPos + 1);
+    
+    if (responseCode != "2006") {
+        spdlog::warn("选择性结算失败，响应码: {}, 错误信息: {}", responseCode, data);
+        return order;
+    }
+    
+    if (data.empty()) {
+        spdlog::warn("选择性结算响应数据为空");
+        return order;
+    }
+    
+    Json::Value root;
+    Json::Reader reader;
+    
+    if (reader.parse(data, root)) {
+        order.id = root["id"].asInt();
+        order.totalAmount = root["totalAmount"].asDouble();
+        order.discountAmount = root["discountAmount"].asDouble();
+        order.finalAmount = root["finalAmount"].asDouble();
+        order.status = root["status"].asString();
+        
+        if (root.isMember("items") && root["items"].isArray()) {
+            for (const auto& itemJson : root["items"]) {
+                OrderItem item;
+                item.productId = itemJson["productId"].asInt();
+                item.productName = itemJson["productName"].asString();
+                item.price = itemJson["price"].asDouble();
+                item.quantity = itemJson["quantity"].asInt();
+                
+                order.items.push_back(item);
+            }
+        }
+        
+        spdlog::info("选择性结算成功，订单ID: {}, 最终金额: {}, 订单项数量: {}", 
+                    order.id, order.finalAmount, order.items.size());
+    } else {
+        spdlog::error("解析选择性结算响应JSON数据失败");
     }
     
     return order;

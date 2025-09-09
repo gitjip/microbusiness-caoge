@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <cstdlib>
 #include <limits>
+#include <sstream>
 #include <spdlog/spdlog.h>
 
 void displayProducts(const std::vector<Product>& products) {
@@ -109,8 +110,9 @@ int main() {
             std::cout << "1. 注销登录" << std::endl;
             std::cout << "2. 浏览商品" << std::endl;
             std::cout << "3. 查看购物车" << std::endl;
-            std::cout << "4. 结算" << std::endl;
-            std::cout << "5. 退出" << std::endl;
+            std::cout << "4. 全部结算" << std::endl;
+            std::cout << "5. 选择性结算" << std::endl;
+            std::cout << "6. 退出" << std::endl;
         } else {
             std::cout << "1. 登录" << std::endl;
             std::cout << "2. 注册" << std::endl;
@@ -229,6 +231,7 @@ int main() {
                 }
                 case 3: { // 查看购物车
                     try {
+                        spdlog::debug("用户查看购物车");
                         auto cartItems = client.getCart();
                         displayCart(cartItems);
                         
@@ -250,6 +253,7 @@ int main() {
                                         std::cout << "请输入新数量: ";
                                         if (std::cin >> quantity) {
                                             clearInputBuffer();
+                                            spdlog::info("用户修改购物车商品: ID {}, 新数量 {}", productId, quantity);
                                             if (client.updateCartItem(productId, quantity)) {
                                                 std::cout << "修改成功!" << std::endl;
                                             } else {
@@ -258,16 +262,19 @@ int main() {
                                         } else {
                                             clearInputBuffer();
                                             std::cout << "输入无效!" << std::endl;
+                                            spdlog::warn("用户输入无效数量");
                                         }
                                     } else {
                                         clearInputBuffer();
                                         std::cout << "输入无效!" << std::endl;
+                                        spdlog::warn("用户输入无效商品ID");
                                     }
                                 } else if (cartChoice == 2) {
                                     int productId;
                                     std::cout << "请输入要移除的商品ID: ";
                                     if (std::cin >> productId) {
                                         clearInputBuffer();
+                                        spdlog::info("用户移除购物车商品: ID {}", productId);
                                         if (client.removeFromCart(productId)) {
                                             std::cout << "移除成功!" << std::endl;
                                         } else {
@@ -276,35 +283,143 @@ int main() {
                                     } else {
                                         clearInputBuffer();
                                         std::cout << "输入无效!" << std::endl;
+                                        spdlog::warn("用户输入无效商品ID");
                                     }
                                 }
                             } else {
                                 clearInputBuffer();
                                 std::cout << "输入无效!" << std::endl;
+                                spdlog::warn("用户在购物车操作中输入无效选择");
                             }
                         }
                     } catch (const std::exception& e) {
                         std::cout << "获取购物车失败: " << e.what() << std::endl;
+                        spdlog::error("购物车操作异常: {}", e.what());
                     }
                     pauseForUser();
                     break;
                 }
-                case 4: { // 结算
+                case 4: { // 全部结算
                     try {
+                        spdlog::info("用户开始全部结算");
                         auto order = client.checkout();
                         if (order.id > 0) {
                             displayOrder(order);
-                            std::cout << "结算成功!" << std::endl;
+                            std::cout << "全部结算成功!" << std::endl;
+                            spdlog::info("全部结算成功，订单ID: {}", order.id);
                         } else {
-                            std::cout << "结算失败!" << std::endl;
+                            std::cout << "全部结算失败!" << std::endl;
+                            spdlog::warn("全部结算失败");
                         }
                     } catch (const std::exception& e) {
-                        std::cout << "结算失败: " << e.what() << std::endl;
+                        std::cout << "全部结算失败: " << e.what() << std::endl;
+                        spdlog::error("全部结算异常: {}", e.what());
                     }
                     pauseForUser();
                     break;
                 }
-                case 5: // 退出
+                case 5: { // 选择性结算
+                    try {
+                        spdlog::info("用户开始选择性结算");
+                        auto cartItems = client.getCart();
+                        if (cartItems.empty()) {
+                            std::cout << "购物车为空，无法进行选择性结算!" << std::endl;
+                            spdlog::warn("选择性结算失败：购物车为空");
+                            pauseForUser();
+                            break;
+                        }
+                        
+                        // 显示购物车
+                        displayCart(cartItems);
+                        
+                        std::cout << "\n=== 选择性结算 ===" << std::endl;
+                        std::cout << "请选择要结算的商品（格式：商品ID:数量,商品ID:数量...）" << std::endl;
+                        std::cout << "例如：1:2,3:1 表示商品1结算2个，商品3结算1个" << std::endl;
+                        std::cout << "输入选择: ";
+                        
+                        std::string input;
+                        std::getline(std::cin, input);
+                        
+                        if (input.empty()) {
+                            std::cout << "未输入任何选择!" << std::endl;
+                            spdlog::warn("选择性结算：用户未输入任何选择");
+                            pauseForUser();
+                            break;
+                        }
+                        
+                        // 解析用户输入
+                        std::map<int, int> selectedItems;
+                        std::stringstream ss(input);
+                        std::string pair;
+                        bool parseError = false;
+                        
+                        while (std::getline(ss, pair, ',')) {
+                            size_t colonPos = pair.find(':');
+                            if (colonPos == std::string::npos) {
+                                std::cout << "输入格式错误: " << pair << std::endl;
+                                parseError = true;
+                                break;
+                            }
+                            
+                            try {
+                                int productId = std::stoi(pair.substr(0, colonPos));
+                                int quantity = std::stoi(pair.substr(colonPos + 1));
+                                
+                                if (productId <= 0 || quantity <= 0) {
+                                    std::cout << "商品ID和数量必须大于0: " << pair << std::endl;
+                                    parseError = true;
+                                    break;
+                                }
+                                
+                                selectedItems[productId] = quantity;
+                            } catch (const std::exception& e) {
+                                std::cout << "数字格式错误: " << pair << std::endl;
+                                parseError = true;
+                                break;
+                            }
+                        }
+                        
+                        if (parseError || selectedItems.empty()) {
+                            std::cout << "输入解析失败，请检查格式!" << std::endl;
+                            spdlog::warn("选择性结算：输入解析失败");
+                            pauseForUser();
+                            break;
+                        }
+                        
+                        // 显示选择的商品
+                        std::cout << "\n选择的商品:" << std::endl;
+                        for (const auto& item : selectedItems) {
+                            std::cout << "商品ID: " << item.first << ", 数量: " << item.second << std::endl;
+                        }
+                        
+                        std::cout << "\n确认选择性结算? (y/n): ";
+                        char confirm;
+                        std::cin >> confirm;
+                        clearInputBuffer();
+                        
+                        if (confirm == 'y' || confirm == 'Y') {
+                            spdlog::info("用户确认选择性结算，选择商品数量: {}", selectedItems.size());
+                            auto order = client.checkoutSelected(selectedItems);
+                            if (order.id > 0) {
+                                displayOrder(order);
+                                std::cout << "选择性结算成功!" << std::endl;
+                                spdlog::info("选择性结算成功，订单ID: {}", order.id);
+                            } else {
+                                std::cout << "选择性结算失败!" << std::endl;
+                                spdlog::warn("选择性结算失败");
+                            }
+                        } else {
+                            std::cout << "已取消选择性结算!" << std::endl;
+                        }
+                        
+                    } catch (const std::exception& e) {
+                        std::cout << "选择性结算失败: " << e.what() << std::endl;
+                        spdlog::error("选择性结算异常: {}", e.what());
+                    }
+                    pauseForUser();
+                    break;
+                }
+                case 6: // 退出
                     client.logout();
                     std::cout << "谢谢使用!" << std::endl;
                     spdlog::info("客户端退出");

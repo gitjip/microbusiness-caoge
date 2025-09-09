@@ -20,11 +20,17 @@ public class OrderItem {
     @JsonIgnore  // 忽略序列化product对象，避免额外的数据加载
     private Product product;
     
-    @Column(nullable = false)
+    @Column(name = "product_name", nullable = false, length = 100)
+    private String productName;  // 商品名称快照
+    
+    @Column(name = "quantity", nullable = false)
     private int quantity;
     
-    @Column(nullable = false)
+    @Column(name = "price", nullable = false)
     private double price;
+    
+    @Column(name = "total_price", nullable = false)
+    private double totalPrice;  // 该项总价
     
     public OrderItem() {
     }
@@ -32,8 +38,10 @@ public class OrderItem {
     public OrderItem(Order order, Product product, int quantity, double price) {
         this.order = order;
         this.product = product;
+        this.productName = product != null ? product.getName() : "未知商品";  // 设置商品名称快照，确保不为null
         this.quantity = quantity;
         this.price = price;
+        this.totalPrice = price * quantity;  // 计算总价
     }
     
     // Getters and Setters
@@ -67,7 +75,11 @@ public class OrderItem {
     }
     
     public String getProductName() {
-        return product != null ? product.getName() : null;
+        return productName;  // 直接返回存储的商品名称快照
+    }
+    
+    public void setProductName(String productName) {
+        this.productName = productName;
     }
     
     public int getQuantity() {
@@ -76,6 +88,8 @@ public class OrderItem {
     
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+        // 更新数量时重新计算总价
+        this.totalPrice = this.price * quantity;
     }
     
     public double getPrice() {
@@ -84,9 +98,19 @@ public class OrderItem {
     
     public void setPrice(double price) {
         this.price = price;
+        // 更新价格时重新计算总价
+        this.totalPrice = price * this.quantity;
+    }
+    
+    public double getTotalPrice() {
+        return totalPrice;
+    }
+    
+    public void setTotalPrice(double totalPrice) {
+        this.totalPrice = totalPrice;
     }
     
     public double getSubtotal() {
-        return price * quantity;
+        return totalPrice;  // 返回存储的总价
     }
 }

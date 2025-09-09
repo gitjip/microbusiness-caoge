@@ -82,6 +82,7 @@ public:
     
     // 订单相关方法
     Order checkout();
+    Order checkoutSelected(const std::map<int, int>& selectedItems);
     
     // 状态检查
     bool isConnected() const;

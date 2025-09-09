@@ -36,7 +36,6 @@ public class ProductService {
     }
     
     public void updateProduct(Product product) {
-        Product existingProduct = getProductById(product.getId());
         ProductDAO.update(product);
     }
     

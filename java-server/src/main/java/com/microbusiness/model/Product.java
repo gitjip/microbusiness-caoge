@@ -25,7 +25,7 @@ public class Product {
     private String category;
     
     @Column(name = "image_url")
-    private String imageUrl;
+    private String image_url;
     
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at")
@@ -38,13 +38,13 @@ public class Product {
     public Product() {
     }
     
-    public Product(String name, double price, int stock, String description, String category, String imageUrl) {
+    public Product(String name, double price, int stock, String description, String category, String image_url) {
         this.name = name;
         this.price = price;
         this.stock = stock;
         this.description = description;
         this.category = category;
-        this.imageUrl = imageUrl;
+        this.image_url = image_url;
         this.createdAt = new Date();
         this.updatedAt = new Date();
     }
@@ -109,12 +109,12 @@ public class Product {
         this.category = category;
     }
     
-    public String getImageUrl() {
-        return imageUrl;
+    public String getimage_url() {
+        return image_url;
     }
     
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+    public void setimage_url(String image_url) {
+        this.image_url = image_url;
     }
     
     public Date getCreatedAt() {
