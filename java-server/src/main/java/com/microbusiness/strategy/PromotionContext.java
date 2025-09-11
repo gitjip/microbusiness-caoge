@@ -34,6 +34,13 @@ public class PromotionContext {
     }
     
     /**
+     * 重置为无促销策略
+     */
+    public void clearPromotion() {
+        this.strategy = new NoPromotionStrategy();
+    }
+    
+    /**
      * 无促销策略
      */
     private static class NoPromotionStrategy implements PromotionStrategy {

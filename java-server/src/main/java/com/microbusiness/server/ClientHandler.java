@@ -7,6 +7,7 @@ import com.microbusiness.model.User;
 import com.microbusiness.service.CartService;
 import com.microbusiness.service.OrderService;
 import com.microbusiness.service.ProductService;
+import com.microbusiness.service.AdminService;
 import com.microbusiness.util.ProtocolParser;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -31,12 +32,14 @@ public class ClientHandler implements Runnable {
     private ProductService productService;
     private CartService cartService;
     private OrderService orderService;
+    private AdminService adminService;
     
     public ClientHandler(Socket socket) {
         this.clientSocket = socket;
         this.productService = new ProductService();
         this.cartService = new CartService();
         this.orderService = new OrderService();
+        this.adminService = new AdminService();
     }
     
     @Override
@@ -320,6 +323,320 @@ public class ClientHandler implements Runnable {
                         logger.error("选择性结算发生未预期错误，用户: {}, 错误信息: {}", 
                                    currentUser.getUsername(), e.getMessage(), e);
                         return ProtocolParser.formatErrorResponse("系统异常，请稍后重试");
+                    }
+                    
+                case "1012": // 管理员 - 设置全场折扣策略
+                    logger.info("=== 收到设置全场折扣策略请求 ===");
+                    logger.info("用户: {}, 请求数据: {}", 
+                              currentUser != null ? currentUser.getUsername() : "未知", data);
+                    
+                    if (!validateSession()) {
+                        logger.warn("设置促销策略失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        double discountRate = Double.parseDouble(data.trim());
+                        AdminService.AdminOperationResult result = adminService.setDiscountStrategy(currentUser.getId(), discountRate);
+                        
+                        if (result.isSuccess()) {
+                            logger.info("设置全场折扣策略成功，用户: {}, 折扣率: {}", currentUser.getUsername(), discountRate);
+                            return ProtocolParser.formatSuccessResponse("2012", result.getMessage());
+                        } else {
+                            logger.warn("设置全场折扣策略失败，用户: {}, 原因: {}", currentUser.getUsername(), result.getMessage());
+                            return ProtocolParser.formatErrorResponse(result.getMessage());
+                        }
+                    } catch (NumberFormatException e) {
+                        logger.warn("设置全场折扣策略失败：折扣率格式错误，用户: {}, 数据: {}", currentUser.getUsername(), data);
+                        return ProtocolParser.formatErrorResponse("折扣率格式错误");
+                    } catch (Exception e) {
+                        logger.error("设置全场折扣策略时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("设置失败: " + e.getMessage());
+                    }
+                    
+                case "1013": // 管理员 - 设置满减策略
+                    logger.info("=== 收到设置满减策略请求 ===");
+                    logger.info("用户: {}, 请求数据: {}", 
+                              currentUser != null ? currentUser.getUsername() : "未知", data);
+                    
+                    if (!validateSession()) {
+                        logger.warn("设置满减策略失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        String[] params = data.split(",");
+                        if (params.length != 2) {
+                            return ProtocolParser.formatErrorResponse("参数格式错误，请使用：门槛金额,减免金额");
+                        }
+                        
+                        double threshold = Double.parseDouble(params[0].trim());
+                        double reduction = Double.parseDouble(params[1].trim());
+                        
+                        AdminService.AdminOperationResult result = adminService.setFullReductionStrategy(currentUser.getId(), threshold, reduction);
+                        
+                        if (result.isSuccess()) {
+                            logger.info("设置满减策略成功，用户: {}, 门槛: {}, 减免: {}", currentUser.getUsername(), threshold, reduction);
+                            return ProtocolParser.formatSuccessResponse("2013", result.getMessage());
+                        } else {
+                            logger.warn("设置满减策略失败，用户: {}, 原因: {}", currentUser.getUsername(), result.getMessage());
+                            return ProtocolParser.formatErrorResponse(result.getMessage());
+                        }
+                    } catch (NumberFormatException e) {
+                        logger.warn("设置满减策略失败：参数格式错误，用户: {}, 数据: {}", currentUser.getUsername(), data);
+                        return ProtocolParser.formatErrorResponse("参数格式错误，请输入数字");
+                    } catch (Exception e) {
+                        logger.error("设置满减策略时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("设置失败: " + e.getMessage());
+                    }
+                    
+                case "1014": // 管理员 - 设置第二件半价策略
+                    logger.info("=== 收到设置第二件半价策略请求 ===");
+                    logger.info("用户: {}, 请求数据: {}", 
+                              currentUser != null ? currentUser.getUsername() : "未知", data);
+                    
+                    if (!validateSession()) {
+                        logger.warn("设置第二件半价策略失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        double discountRate = Double.parseDouble(data.trim());
+                        AdminService.AdminOperationResult result = adminService.setSecondItemDiscountStrategy(currentUser.getId(), discountRate);
+                        
+                        if (result.isSuccess()) {
+                            logger.info("设置第二件半价策略成功，用户: {}, 折扣率: {}", currentUser.getUsername(), discountRate);
+                            return ProtocolParser.formatSuccessResponse("2014", result.getMessage());
+                        } else {
+                            logger.warn("设置第二件半价策略失败，用户: {}, 原因: {}", currentUser.getUsername(), result.getMessage());
+                            return ProtocolParser.formatErrorResponse(result.getMessage());
+                        }
+                    } catch (NumberFormatException e) {
+                        logger.warn("设置第二件半价策略失败：折扣率格式错误，用户: {}, 数据: {}", currentUser.getUsername(), data);
+                        return ProtocolParser.formatErrorResponse("折扣率格式错误");
+                    } catch (Exception e) {
+                        logger.error("设置第二件半价策略时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("设置失败: " + e.getMessage());
+                    }
+                    
+                case "1015": // 管理员 - 清除促销策略
+                    logger.info("=== 收到清除促销策略请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("清除促销策略失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        AdminService.AdminOperationResult result = adminService.clearPromotion(currentUser.getId());
+                        
+                        if (result.isSuccess()) {
+                            logger.info("清除促销策略成功，用户: {}", currentUser.getUsername());
+                            return ProtocolParser.formatSuccessResponse("2015", result.getMessage());
+                        } else {
+                            logger.warn("清除促销策略失败，用户: {}, 原因: {}", currentUser.getUsername(), result.getMessage());
+                            return ProtocolParser.formatErrorResponse(result.getMessage());
+                        }
+                    } catch (Exception e) {
+                        logger.error("清除促销策略时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("清除失败: " + e.getMessage());
+                    }
+                    
+                case "1016": // 获取当前促销信息
+                    logger.info("=== 收到获取促销信息请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("获取促销信息失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        AdminService.PromotionInfo promotionInfo = adminService.getCurrentPromotionInfo(currentUser.getId());
+                        
+                        // 构建JSON响应
+                        StringBuilder jsonBuilder = new StringBuilder();
+                        jsonBuilder.append("{");
+                        jsonBuilder.append("\"strategyName\":\"").append(promotionInfo.getStrategyName()).append("\",");
+                        jsonBuilder.append("\"strategyDescription\":\"").append(promotionInfo.getStrategyDescription()).append("\",");
+                        jsonBuilder.append("\"canManage\":").append(promotionInfo.isCanManage());
+                        jsonBuilder.append("}");
+                        
+                        logger.info("获取促销信息成功，用户: {}, 策略: {}", currentUser.getUsername(), promotionInfo.getStrategyName());
+                        return ProtocolParser.formatSuccessResponse("2016", jsonBuilder.toString());
+                    } catch (Exception e) {
+                        logger.error("获取促销信息时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
+                    }
+                    
+                case "1017": // 管理员 - 获取数据库统计信息
+                    logger.info("=== 收到获取数据库统计信息请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("获取数据库统计信息失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        AdminService.DatabaseStats stats = adminService.getDatabaseStats(currentUser.getId());
+                        
+                        // 构建JSON响应
+                        StringBuilder statsJson = new StringBuilder();
+                        statsJson.append("{");
+                        statsJson.append("\"totalUsers\":").append(stats.getTotalUsers()).append(",");
+                        statsJson.append("\"adminUsers\":").append(stats.getAdminUsers()).append(",");
+                        statsJson.append("\"totalProducts\":").append(stats.getTotalProducts()).append(",");
+                        statsJson.append("\"totalStock\":").append(stats.getTotalStock()).append(",");
+                        statsJson.append("\"totalOrders\":").append(stats.getTotalOrders()).append(",");
+                        statsJson.append("\"totalRevenue\":").append(stats.getTotalRevenue()).append(",");
+                        
+                        // 分类统计
+                        statsJson.append("\"categoryStats\":{");
+                        boolean first = true;
+                        for (Map.Entry<String, Integer> entry : stats.getCategoryStats().entrySet()) {
+                            if (!first) statsJson.append(",");
+                            statsJson.append("\"").append(entry.getKey()).append("\":").append(entry.getValue());
+                            first = false;
+                        }
+                        statsJson.append("},");
+                        
+                        // 订单状态统计
+                        statsJson.append("\"orderStatusStats\":{");
+                        first = true;
+                        for (Map.Entry<String, Integer> entry : stats.getOrderStatusStats().entrySet()) {
+                            if (!first) statsJson.append(",");
+                            statsJson.append("\"").append(entry.getKey()).append("\":").append(entry.getValue());
+                            first = false;
+                        }
+                        statsJson.append("}");
+                        statsJson.append("}");
+                        
+                        logger.info("获取数据库统计信息成功，用户: {}", currentUser.getUsername());
+                        return ProtocolParser.formatSuccessResponse("2017", statsJson.toString());
+                    } catch (Exception e) {
+                        logger.error("获取数据库统计信息时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
+                    }
+                    
+                case "1018": // 管理员 - 获取最近用户列表
+                    logger.info("=== 收到获取最近用户列表请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("获取用户列表失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        int limit = 20; // 默认显示20个用户
+                        if (data != null && !data.trim().isEmpty()) {
+                            try {
+                                limit = Integer.parseInt(data.trim());
+                            } catch (NumberFormatException e) {
+                                // 使用默认值
+                            }
+                        }
+                        
+                        List<Map<String, Object>> users = adminService.getRecentUsers(currentUser.getId(), limit);
+                        
+                        // 构建JSON响应
+                        StringBuilder usersJson = new StringBuilder();
+                        usersJson.append("[");
+                        for (int i = 0; i < users.size(); i++) {
+                            if (i > 0) usersJson.append(",");
+                            Map<String, Object> user = users.get(i);
+                            usersJson.append("{");
+                            usersJson.append("\"id\":").append(user.get("id")).append(",");
+                            usersJson.append("\"username\":\"").append(user.get("username")).append("\",");
+                            usersJson.append("\"email\":\"").append(user.get("email")).append("\",");
+                            usersJson.append("\"role\":\"").append(user.get("role")).append("\",");
+                            usersJson.append("\"status\":\"").append(user.get("status")).append("\",");
+                            usersJson.append("\"createdAt\":\"").append(user.get("createdAt")).append("\"");
+                            usersJson.append("}");
+                        }
+                        usersJson.append("]");
+                        
+                        logger.info("获取用户列表成功，用户: {}, 返回数量: {}", currentUser.getUsername(), users.size());
+                        return ProtocolParser.formatSuccessResponse("2018", usersJson.toString());
+                    } catch (Exception e) {
+                        logger.error("获取用户列表时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
+                    }
+                    
+                case "1019": // 管理员 - 获取热门商品列表
+                    logger.info("=== 收到获取热门商品列表请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("获取商品列表失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        int limit = 10; // 默认显示10个商品
+                        if (data != null && !data.trim().isEmpty()) {
+                            try {
+                                limit = Integer.parseInt(data.trim());
+                            } catch (NumberFormatException e) {
+                                // 使用默认值
+                            }
+                        }
+                        
+                        List<Map<String, Object>> popularProducts = adminService.getPopularProducts(currentUser.getId(), limit);
+                        
+                        // 构建JSON响应
+                        StringBuilder productsJson = new StringBuilder();
+                        productsJson.append("[");
+                        for (int i = 0; i < popularProducts.size(); i++) {
+                            if (i > 0) productsJson.append(",");
+                            Map<String, Object> product = popularProducts.get(i);
+                            productsJson.append("{");
+                            productsJson.append("\"id\":").append(product.get("id")).append(",");
+                            productsJson.append("\"name\":\"").append(product.get("name")).append("\",");
+                            productsJson.append("\"price\":").append(product.get("price")).append(",");
+                            productsJson.append("\"stock\":").append(product.get("stock")).append(",");
+                            productsJson.append("\"category\":\"").append(product.get("category")).append("\",");
+                            productsJson.append("\"totalSold\":").append(product.get("totalSold"));
+                            productsJson.append("}");
+                        }
+                        productsJson.append("]");
+                        
+                        logger.info("获取商品列表成功，用户: {}, 返回数量: {}", currentUser.getUsername(), popularProducts.size());
+                        return ProtocolParser.formatSuccessResponse("2019", productsJson.toString());
+                    } catch (Exception e) {
+                        logger.error("获取商品列表时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
+                    }
+                    
+                case "1020": // 获取当前用户信息
+                    logger.info("=== 收到获取当前用户信息请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("获取用户信息失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        // 构建当前用户信息JSON
+                        StringBuilder userJson = new StringBuilder();
+                        userJson.append("{");
+                        userJson.append("\"id\":").append(currentUser.getId()).append(",");
+                        userJson.append("\"username\":\"").append(currentUser.getUsername()).append("\",");
+                        userJson.append("\"email\":\"").append(currentUser.getEmail()).append("\",");
+                        userJson.append("\"phoneNumber\":\"").append("").append("\","); // 暂时为空，User实体中没有此字段
+                        userJson.append("\"role\":\"").append(currentUser.getRole().toString()).append("\",");
+                        userJson.append("\"status\":\"active\","); // 默认状态
+                        userJson.append("\"createdAt\":\"").append(currentUser.getCreatedAt()).append("\"");
+                        userJson.append("}");
+                        
+                        logger.info("获取当前用户信息成功，用户: {}", currentUser.getUsername());
+                        return ProtocolParser.formatSuccessResponse("2020", userJson.toString());
+                    } catch (Exception e) {
+                        logger.error("获取当前用户信息时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
                     }
                     
                 default:

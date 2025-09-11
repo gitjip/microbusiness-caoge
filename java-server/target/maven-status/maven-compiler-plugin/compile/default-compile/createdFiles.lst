@@ -1,8 +1,11 @@
+com\microbusiness\service\AdminService$AdminOperationResult.class
+com\microbusiness\service\AdminService$PromotionType.class
 com\microbusiness\service\PromotionService.class
 com\microbusiness\model\ShoppingCart.class
 com\microbusiness\model\User.class
 com\microbusiness\util\HibernateUtil.class
 com\microbusiness\model\CartItem.class
+com\microbusiness\service\AdminService$DatabaseStats.class
 com\microbusiness\service\ProductService.class
 com\microbusiness\strategy\DiscountStrategy.class
 com\microbusiness\model\OrderItem.class
@@ -14,11 +17,14 @@ com\microbusiness\server\SessionManager$SessionInfo.class
 com\microbusiness\model\Order.class
 com\microbusiness\service\CartService.class
 com\microbusiness\exception\ProductNotFoundException.class
+com\microbusiness\service\AdminService.class
 com\microbusiness\MicroBusinessServer.class
 com\microbusiness\model\Product.class
 com\microbusiness\dao\OrderDAO.class
+com\microbusiness\service\AdminService$PromotionInfo.class
 com\microbusiness\service\OrderService.class
 com\microbusiness\dao\ProductDAO.class
+com\microbusiness\model\UserRole.class
 com\microbusiness\strategy\SecondItemDiscountStrategy.class
 com\microbusiness\exception\BusinessException.class
 com\microbusiness\strategy\PromotionContext.class

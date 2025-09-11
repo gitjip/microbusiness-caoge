@@ -19,6 +19,10 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
     
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private UserRole role;
+    
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "created_at")
     private Date createdAt;
@@ -34,6 +38,16 @@ public class User {
         this.username = username;
         this.password = password;
         this.email = email;
+        this.role = UserRole.USER; // 默认角色为普通用户
+        this.createdAt = new Date();
+        this.updatedAt = new Date();
+    }
+    
+    public User(String username, String password, String email, UserRole role) {
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.role = role;
         this.createdAt = new Date();
         this.updatedAt = new Date();
     }
@@ -96,5 +110,30 @@ public class User {
     
     public void setUpdatedAt(Date updatedAt) {
         this.updatedAt = updatedAt;
+    }
+    
+    public UserRole getRole() {
+        return role;
+    }
+    
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
+    
+    /**
+     * 检查用户是否具有管理员权限
+     * @return true if user is ADMIN or MANAGER
+     */
+    public boolean isAdmin() {
+        return role == UserRole.ADMIN || role == UserRole.MANAGER;
+    }
+    
+    /**
+     * 检查用户是否具有特定角色
+     * @param requiredRole 要求的角色
+     * @return true if user has the required role
+     */
+    public boolean hasRole(UserRole requiredRole) {
+        return role == requiredRole;
     }
 }

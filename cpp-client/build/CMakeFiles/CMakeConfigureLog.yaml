@@ -92,7 +92,7 @@ events:
       The output was:
       0
       适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-      生成启动时间为 2025/9/10 10:30:43。
+      生成启动时间为 2025/9/11 22:42:51。
       
       节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.vcxproj”(默认目标)。
       PrepareForBuild:
@@ -130,7 +130,7 @@ events:
           0 个警告
           0 个错误
       
-      已用时间 00:00:03.25
+      已用时间 00:00:03.71
       
       
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
@@ -1007,7 +1007,7 @@ events:
       The output was:
       0
       适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-      生成启动时间为 2025/9/10 10:30:47。
+      生成启动时间为 2025/9/11 22:42:55。
       
       节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj”(默认目标)。
       PrepareForBuild:
@@ -1045,7 +1045,7 @@ events:
           0 个警告
           0 个错误
       
-      已用时间 00:00:02.34
+      已用时间 00:00:03.14
       
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
@@ -1577,8 +1577,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-jd91dy"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-jd91dy"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-c1wnpb"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-c1wnpb"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1587,49 +1587,49 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-jd91dy'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-c1wnpb'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_f1130.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_11f43.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/9/10 10:30:50。
+        生成启动时间为 2025/9/11 22:42:59。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\cmTC_f1130.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\cmTC_11f43.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_f1130.dir\\Debug\\”。
+          正在创建目录“cmTC_11f43.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\Debug\\”。
-          正在创建目录“cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\Debug\\”。
+          正在创建目录“cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_f1130.dir\\Debug\\\\" /Fd"cmTC_f1130.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_11f43.dir\\Debug\\\\" /Fd"cmTC_11f43.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_f1130.dir\\Debug\\\\" /Fd"cmTC_f1130.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_11f43.dir\\Debug\\\\" /Fd"cmTC_11f43.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           CMakeCCompilerABI.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\Debug\\cmTC_f1130.exe" /INCREMENTAL /ILK:"cmTC_f1130.dir\\Debug\\cmTC_f1130.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-jd91dy/Debug/cmTC_f1130.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-jd91dy/Debug/cmTC_f1130.lib" /MACHINE:X64  /machine:x64 cmTC_f1130.dir\\Debug\\CMakeCCompilerABI.obj
-          cmTC_f1130.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\Debug\\cmTC_f1130.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\Debug\\cmTC_11f43.exe" /INCREMENTAL /ILK:"cmTC_11f43.dir\\Debug\\cmTC_11f43.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-c1wnpb/Debug/cmTC_11f43.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-c1wnpb/Debug/cmTC_11f43.lib" /MACHINE:X64  /machine:x64 cmTC_11f43.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_11f43.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\Debug\\cmTC_11f43.exe
         AppLocalFromInstalled:
-          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\Debug\\cmTC_f1130.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\cmTC_f1130.write.1u.tlog" "cmTC_f1130.dir\\Debug\\vcpkg.applocal.log"
+          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\Debug\\cmTC_11f43.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\cmTC_11f43.write.1u.tlog" "cmTC_11f43.dir\\Debug\\vcpkg.applocal.log"
           'pwsh.exe' is not recognized as an internal or external command,
           operable program or batch file.
-          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\Debug\\cmTC_f1130.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\cmTC_f1130.write.1u.tlog" "cmTC_f1130.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
-          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\Debug\\cmTC_f1130.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\cmTC_f1130.write.1u.tlog" "cmTC_f1130.dir\\Debug\\vcpkg.applocal.log"
+          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\Debug\\cmTC_11f43.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\cmTC_11f43.write.1u.tlog" "cmTC_11f43.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
+          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\Debug\\cmTC_11f43.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\cmTC_11f43.write.1u.tlog" "cmTC_11f43.dir\\Debug\\vcpkg.applocal.log"
         FinalizeBuildStatus:
-          正在删除文件“cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\unsuccessfulbuild”。
-          正在对“cmTC_f1130.dir\\Debug\\cmTC_f1130.tlog\\cmTC_f1130.lastbuildstate”执行 Touch 任务。
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-jd91dy\\cmTC_f1130.vcxproj”(默认目标)的操作。
+          正在删除文件“cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_11f43.dir\\Debug\\cmTC_11f43.tlog\\cmTC_11f43.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-c1wnpb\\cmTC_11f43.vcxproj”(默认目标)的操作。
         
         已成功生成。
             0 个警告
             0 个错误
         
-        已用时间 00:00:02.29
+        已用时间 00:00:03.26
         
       exitCode: 0
   -
@@ -1669,8 +1669,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-budcvx"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-budcvx"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-a7df5u"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-a7df5u"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1680,49 +1680,49 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-budcvx'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-a7df5u'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_50a4e.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_e4454.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/9/10 10:30:52。
+        生成启动时间为 2025/9/11 22:43:03。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\cmTC_50a4e.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\cmTC_e4454.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_50a4e.dir\\Debug\\”。
+          正在创建目录“cmTC_e4454.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\Debug\\”。
-          正在创建目录“cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\Debug\\”。
+          正在创建目录“cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_50a4e.dir\\Debug\\\\" /Fd"cmTC_50a4e.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_e4454.dir\\Debug\\\\" /Fd"cmTC_e4454.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_50a4e.dir\\Debug\\\\" /Fd"cmTC_50a4e.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_e4454.dir\\Debug\\\\" /Fd"cmTC_e4454.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "D:\\Tools\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           CMakeCXXCompilerABI.cpp
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\Debug\\cmTC_50a4e.exe" /INCREMENTAL /ILK:"cmTC_50a4e.dir\\Debug\\cmTC_50a4e.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-budcvx/Debug/cmTC_50a4e.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-budcvx/Debug/cmTC_50a4e.lib" /MACHINE:X64  /machine:x64 cmTC_50a4e.dir\\Debug\\CMakeCXXCompilerABI.obj
-          cmTC_50a4e.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\Debug\\cmTC_50a4e.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\Debug\\cmTC_e4454.exe" /INCREMENTAL /ILK:"cmTC_e4454.dir\\Debug\\cmTC_e4454.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-a7df5u/Debug/cmTC_e4454.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-a7df5u/Debug/cmTC_e4454.lib" /MACHINE:X64  /machine:x64 cmTC_e4454.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_e4454.vcxproj -> D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\Debug\\cmTC_e4454.exe
         AppLocalFromInstalled:
-          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\Debug\\cmTC_50a4e.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\cmTC_50a4e.write.1u.tlog" "cmTC_50a4e.dir\\Debug\\vcpkg.applocal.log"
+          pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\Debug\\cmTC_e4454.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\cmTC_e4454.write.1u.tlog" "cmTC_e4454.dir\\Debug\\vcpkg.applocal.log"
           'pwsh.exe' is not recognized as an internal or external command,
           operable program or batch file.
-          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\Debug\\cmTC_50a4e.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\cmTC_50a4e.write.1u.tlog" "cmTC_50a4e.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
-          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\Debug\\cmTC_50a4e.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\cmTC_50a4e.write.1u.tlog" "cmTC_50a4e.dir\\Debug\\vcpkg.applocal.log"
+          命令“pwsh.exe -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\Debug\\cmTC_e4454.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\cmTC_e4454.write.1u.tlog" "cmTC_e4454.dir\\Debug\\vcpkg.applocal.log"”已退出，代码为 9009。
+          "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -ExecutionPolicy Bypass -noprofile -File "D:\\Tools\\vcpkg\\scripts\\buildsystems\\msbuild\\applocal.ps1" "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\Debug\\cmTC_e4454.exe" "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\bin" "cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\cmTC_e4454.write.1u.tlog" "cmTC_e4454.dir\\Debug\\vcpkg.applocal.log"
         FinalizeBuildStatus:
-          正在删除文件“cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\unsuccessfulbuild”。
-          正在对“cmTC_50a4e.dir\\Debug\\cmTC_50a4e.tlog\\cmTC_50a4e.lastbuildstate”执行 Touch 任务。
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-budcvx\\cmTC_50a4e.vcxproj”(默认目标)的操作。
+          正在删除文件“cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\unsuccessfulbuild”。
+          正在对“cmTC_e4454.dir\\Debug\\cmTC_e4454.tlog\\cmTC_e4454.lastbuildstate”执行 Touch 任务。
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-a7df5u\\cmTC_e4454.vcxproj”(默认目标)的操作。
         
         已成功生成。
             0 个警告
             0 个错误
         
-        已用时间 00:00:02.18
+        已用时间 00:00:03.20
         
       exitCode: 0
   -
@@ -1871,8 +1871,8 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-oob557"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-oob557"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-e3z96m"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-e3z96m"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1881,43 +1881,43 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-oob557'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-e3z96m'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_b1c77.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_373de.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/9/10 10:30:55。
+        生成启动时间为 2025/9/11 22:43:07。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\cmTC_b1c77.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\cmTC_373de.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_b1c77.dir\\Debug\\”。
+          正在创建目录“cmTC_373de.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\Debug\\”。
-          正在创建目录“cmTC_b1c77.dir\\Debug\\cmTC_b1c77.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\Debug\\”。
+          正在创建目录“cmTC_373de.dir\\Debug\\cmTC_373de.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_b1c77.dir\\Debug\\cmTC_b1c77.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_b1c77.dir\\Debug\\cmTC_b1c77.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_373de.dir\\Debug\\cmTC_373de.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_373de.dir\\Debug\\cmTC_373de.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_b1c77.dir\\Debug\\\\" /Fd"cmTC_b1c77.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\src.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_373de.dir\\Debug\\\\" /Fd"cmTC_373de.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\src.c"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_b1c77.dir\\Debug\\\\" /Fd"cmTC_b1c77.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\src.c"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_373de.dir\\Debug\\\\" /Fd"cmTC_373de.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\src.c"
           src.c
-        D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\src.c(1,10): error C1083: 无法打开包括文件: “pthread.h”: No such file or directory [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\cmTC_b1c77.vcxproj]
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\cmTC_b1c77.vcxproj”(默认目标)的操作 - 失败。
+        D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\src.c(1,10): error C1083: 无法打开包括文件: “pthread.h”: No such file or directory [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\cmTC_373de.vcxproj]
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\cmTC_373de.vcxproj”(默认目标)的操作 - 失败。
         
         生成失败。
         
-        “D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\cmTC_b1c77.vcxproj”(默认目标) (1) ->
+        “D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\cmTC_373de.vcxproj”(默认目标) (1) ->
         (ClCompile 目标) -> 
-          D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\src.c(1,10): error C1083: 无法打开包括文件: “pthread.h”: No such file or directory [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-oob557\\cmTC_b1c77.vcxproj]
+          D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\src.c(1,10): error C1083: 无法打开包括文件: “pthread.h”: No such file or directory [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-e3z96m\\cmTC_373de.vcxproj]
         
             0 个警告
             1 个错误
         
-        已用时间 00:00:00.58
+        已用时间 00:00:01.53
         
       exitCode: 1
   -
@@ -1931,8 +1931,8 @@ events:
     checks:
       - "Looking for pthread_create in pthreads"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-0dm4dx"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-0dm4dx"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-xzu9ak"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-xzu9ak"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1941,45 +1941,45 @@ events:
       variable: "CMAKE_HAVE_PTHREADS_CREATE"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-0dm4dx'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-xzu9ak'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_64919.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_48b16.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/9/10 10:30:56。
+        生成启动时间为 2025/9/11 22:43:09。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\cmTC_64919.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\cmTC_48b16.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_64919.dir\\Debug\\”。
+          正在创建目录“cmTC_48b16.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\Debug\\”。
-          正在创建目录“cmTC_64919.dir\\Debug\\cmTC_64919.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\Debug\\”。
+          正在创建目录“cmTC_48b16.dir\\Debug\\cmTC_48b16.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_64919.dir\\Debug\\cmTC_64919.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_64919.dir\\Debug\\cmTC_64919.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_48b16.dir\\Debug\\cmTC_48b16.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_48b16.dir\\Debug\\cmTC_48b16.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_64919.dir\\Debug\\\\" /Fd"cmTC_64919.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\CheckFunctionExists.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_48b16.dir\\Debug\\\\" /Fd"cmTC_48b16.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\CheckFunctionExists.c"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_64919.dir\\Debug\\\\" /Fd"cmTC_64919.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\CheckFunctionExists.c"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_48b16.dir\\Debug\\\\" /Fd"cmTC_48b16.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\CheckFunctionExists.c"
           CheckFunctionExists.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\Debug\\cmTC_64919.exe" /INCREMENTAL /ILK:"cmTC_64919.dir\\Debug\\cmTC_64919.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-0dm4dx/Debug/cmTC_64919.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-0dm4dx/Debug/cmTC_64919.lib" /MACHINE:X64  /machine:x64 cmTC_64919.dir\\Debug\\CheckFunctionExists.obj
-        LINK : fatal error LNK1104: 无法打开文件“pthreads.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\cmTC_64919.vcxproj]
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\cmTC_64919.vcxproj”(默认目标)的操作 - 失败。
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\Debug\\cmTC_48b16.exe" /INCREMENTAL /ILK:"cmTC_48b16.dir\\Debug\\cmTC_48b16.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-xzu9ak/Debug/cmTC_48b16.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-xzu9ak/Debug/cmTC_48b16.lib" /MACHINE:X64  /machine:x64 cmTC_48b16.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: 无法打开文件“pthreads.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\cmTC_48b16.vcxproj]
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\cmTC_48b16.vcxproj”(默认目标)的操作 - 失败。
         
         生成失败。
         
-        “D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\cmTC_64919.vcxproj”(默认目标) (1) ->
+        “D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\cmTC_48b16.vcxproj”(默认目标) (1) ->
         (Link 目标) -> 
-          LINK : fatal error LNK1104: 无法打开文件“pthreads.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-0dm4dx\\cmTC_64919.vcxproj]
+          LINK : fatal error LNK1104: 无法打开文件“pthreads.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-xzu9ak\\cmTC_48b16.vcxproj]
         
             0 个警告
             1 个错误
         
-        已用时间 00:00:00.62
+        已用时间 00:00:01.56
         
       exitCode: 1
   -
@@ -1993,8 +1993,8 @@ events:
     checks:
       - "Looking for pthread_create in pthread"
     directories:
-      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-gvmtlb"
-      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-gvmtlb"
+      source: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-uhd50g"
+      binary: "D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-uhd50g"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -2003,45 +2003,45 @@ events:
       variable: "CMAKE_HAVE_PTHREAD_CREATE"
       cached: true
       stdout: |
-        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-gvmtlb'
+        Change Dir: 'D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-uhd50g'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_2d489.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_57837.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         适用于 .NET Framework MSBuild 版本 17.14.19+164abd434
-        生成启动时间为 2025/9/10 10:30:57。
+        生成启动时间为 2025/9/11 22:43:11。
         
-        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\cmTC_2d489.vcxproj”(默认目标)。
+        节点 1 上的项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\cmTC_57837.vcxproj”(默认目标)。
         PrepareForBuild:
-          正在创建目录“cmTC_2d489.dir\\Debug\\”。
+          正在创建目录“cmTC_57837.dir\\Debug\\”。
           已启用结构化输出。编译器诊断的格式设置将反映错误层次结构。有关详细信息，请参阅 https://aka.ms/cpp/structured-output。
-          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\Debug\\”。
-          正在创建目录“cmTC_2d489.dir\\Debug\\cmTC_2d489.tlog\\”。
+          正在创建目录“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\Debug\\”。
+          正在创建目录“cmTC_57837.dir\\Debug\\cmTC_57837.tlog\\”。
         InitializeBuildStatus:
-          正在创建“cmTC_2d489.dir\\Debug\\cmTC_2d489.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
-          正在对“cmTC_2d489.dir\\Debug\\cmTC_2d489.tlog\\unsuccessfulbuild”执行 Touch 任务。
+          正在创建“cmTC_57837.dir\\Debug\\cmTC_57837.tlog\\unsuccessfulbuild”，因为已指定“AlwaysCreate”。
+          正在对“cmTC_57837.dir\\Debug\\cmTC_57837.tlog\\unsuccessfulbuild”执行 Touch 任务。
         VcpkgTripletSelection:
           Using triplet "x64-windows" from "D:\\Tools\\vcpkg\\installed\\x64-windows\\"
           Using normalized configuration "Debug"
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_2d489.dir\\Debug\\\\" /Fd"cmTC_2d489.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\CheckFunctionExists.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_57837.dir\\Debug\\\\" /Fd"cmTC_57837.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\CheckFunctionExists.c"
           用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
           版权所有(C) Microsoft Corporation。保留所有权利。
-          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_2d489.dir\\Debug\\\\" /Fd"cmTC_2d489.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\CheckFunctionExists.c"
+          cl /c /I"D:\\Tools\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_57837.dir\\Debug\\\\" /Fd"cmTC_57837.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\CheckFunctionExists.c"
           CheckFunctionExists.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\Debug\\cmTC_2d489.exe" /INCREMENTAL /ILK:"cmTC_2d489.dir\\Debug\\cmTC_2d489.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-gvmtlb/Debug/cmTC_2d489.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-gvmtlb/Debug/cmTC_2d489.lib" /MACHINE:X64  /machine:x64 cmTC_2d489.dir\\Debug\\CheckFunctionExists.obj
-        LINK : fatal error LNK1104: 无法打开文件“pthread.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\cmTC_2d489.vcxproj]
-        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\cmTC_2d489.vcxproj”(默认目标)的操作 - 失败。
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\Debug\\cmTC_57837.exe" /INCREMENTAL /ILK:"cmTC_57837.dir\\Debug\\cmTC_57837.ilk" /NOLOGO /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "D:\\Tools\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-uhd50g/Debug/cmTC_57837.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"D:/business_system0/cpp-client/build/CMakeFiles/CMakeScratch/TryCompile-uhd50g/Debug/cmTC_57837.lib" /MACHINE:X64  /machine:x64 cmTC_57837.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: 无法打开文件“pthread.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\cmTC_57837.vcxproj]
+        已完成生成项目“D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\cmTC_57837.vcxproj”(默认目标)的操作 - 失败。
         
         生成失败。
         
-        “D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\cmTC_2d489.vcxproj”(默认目标) (1) ->
+        “D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\cmTC_57837.vcxproj”(默认目标) (1) ->
         (Link 目标) -> 
-          LINK : fatal error LNK1104: 无法打开文件“pthread.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-gvmtlb\\cmTC_2d489.vcxproj]
+          LINK : fatal error LNK1104: 无法打开文件“pthread.lib” [D:\\business_system0\\cpp-client\\build\\CMakeFiles\\CMakeScratch\\TryCompile-uhd50g\\cmTC_57837.vcxproj]
         
             0 个警告
             1 个错误
         
-        已用时间 00:00:00.59
+        已用时间 00:00:01.50
         
       exitCode: 1
   -

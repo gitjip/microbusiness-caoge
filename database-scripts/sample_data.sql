@@ -13,7 +13,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- 插入示例用户（使用BCrypt加密密码）
 INSERT INTO users (
-    username, password, email, full_name, phone, address, 
+    username, password, email, full_name, phoneNumber, address, 
     gender, birth_date, status, role, email_verified, phone_verified
 ) VALUES 
 -- 管理员账户
@@ -224,7 +224,7 @@ SELECT '系统日志数量', COUNT(*) FROM system_logs;
 -- 显示用户列表
 SELECT '=== 用户列表 ===' AS info;
 SELECT 
-    id, username, full_name, email, phone, 
+    id, username, full_name, email, phoneNumber, 
     role, status, login_count, created_at 
 FROM users 
 ORDER BY role, created_at;

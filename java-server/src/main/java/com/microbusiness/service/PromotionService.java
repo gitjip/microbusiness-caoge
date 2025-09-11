@@ -42,4 +42,11 @@ public class PromotionService {
     public String getCurrentPromotionDescription() {
         return promotionContext.getStrategyDescription();
     }
+    
+    /**
+     * 清除当前促销策略
+     */
+    public void clearPromotion() {
+        promotionContext.clearPromotion();
+    }
 }

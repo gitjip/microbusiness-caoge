@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
     password VARCHAR(255) NOT NULL COMMENT '密码，建议使用BCrypt加密',
     email VARCHAR(100) NOT NULL UNIQUE COMMENT '邮箱地址，唯一',
     full_name VARCHAR(100) COMMENT '真实姓名',
-    phone VARCHAR(20) COMMENT '手机号码',
+    phoneNumber VARCHAR(20) COMMENT '手机号码',
     address TEXT COMMENT '详细地址',
     gender ENUM('MALE', 'FEMALE', 'OTHER') COMMENT '性别',
     birth_date DATE COMMENT '出生日期',
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS users (
     -- 索引优化
     INDEX idx_username (username),
     INDEX idx_email (email),
-    INDEX idx_phone (phone),
+    INDEX idx_phoneNumber (phoneNumber),
     INDEX idx_status (status),
     INDEX idx_role (role),
     INDEX idx_created_at (created_at),

@@ -11,6 +11,8 @@ D:\business_system0\java-server\src\main\java\com\microbusiness\exception\Insuff
 D:\business_system0\java-server\src\main\java\com\microbusiness\model\Product.java
 D:\business_system0\java-server\src\main\java\com\microbusiness\dao\UserDAO.java
 D:\business_system0\java-server\src\main\java\com\microbusiness\strategy\PromotionStrategy.java
+D:\business_system0\java-server\src\main\java\com\microbusiness\service\AdminService.java
+D:\business_system0\java-server\src\main\java\com\microbusiness\model\UserRole.java
 D:\business_system0\java-server\src\main\java\com\microbusiness\exception\BusinessException.java
 D:\business_system0\java-server\src\main\java\com\microbusiness\service\PromotionService.java
 D:\business_system0\java-server\src\main\java\com\microbusiness\model\Order.java

@@ -15,6 +15,15 @@
 MicroBusinessClient::MicroBusinessClient(const std::string& address, int port) 
     : serverAddress(address), serverPort(port), sockfd(-1), isLoggedIn(false) {
     
+    // 初始化当前用户信息
+    currentUser.id = 0;
+    currentUser.username = "";
+    currentUser.email = "";
+    currentUser.phoneNumber = "";
+    currentUser.role = "";
+    currentUser.status = "";
+    currentUser.createdAt = "";
+    
     // 初始化客户端日志记录器
     try {
         // 确保logs目录存在 - 使用绝对路径
@@ -238,7 +247,12 @@ bool MicroBusinessClient::login(const std::string& username, const std::string& 
     if (colonPos != std::string::npos && response.substr(0, colonPos) == "2009") {
         sessionId = response.substr(colonPos + 1);
         isLoggedIn = true;
-        spdlog::info("用户登录成功: {}", username);
+        
+        // 登录成功后获取用户信息
+        getCurrentUserInfo();
+        
+        std::string userPrefix = getUserLogPrefix();
+        spdlog::info("{} 用户登录成功: {}", userPrefix, username);
         spdlog::debug("获得会话ID: {}", sessionId.substr(0, 8) + "...");
         return true;
     }
@@ -270,24 +284,36 @@ bool MicroBusinessClient::registerUser(const std::string& username, const std::s
 
 void MicroBusinessClient::logout() {
     if (isLoggedIn) {
-        spdlog::info("用户注销登录");
+        std::string userPrefix = getUserLogPrefix();
+        spdlog::info("{} 用户注销登录", userPrefix);
+        
         isLoggedIn = false;
         sessionId.clear();
+        
+        // 清空用户信息
+        currentUser.id = 0;
+        currentUser.username = "";
+        currentUser.email = "";
+        currentUser.phoneNumber = "";
+        currentUser.role = "";
+        currentUser.status = "";
+        currentUser.createdAt = "";
     }
 }
 
 std::vector<Product> MicroBusinessClient::getProductList() {
-    spdlog::debug("获取商品列表请求");
+    std::string userPrefix = getUserLogPrefix();
+    spdlog::debug("{} 获取商品列表请求", userPrefix);
     std::vector<Product> products;
     
     if (!sendRequest("1001:")) {
-        spdlog::error("获取商品列表请求发送失败");
+        spdlog::error("{} 获取商品列表请求发送失败", userPrefix);
         return products;
     }
     
     std::string response = receiveResponse();
     if (response.empty()) {
-        spdlog::warn("获取商品列表响应为空");
+        spdlog::warn("{} 获取商品列表响应为空", userPrefix);
         return products;
     }
     
@@ -319,9 +345,8 @@ std::vector<Product> MicroBusinessClient::getProductList() {
                 product.description = productJson["description"].asString();
                 product.category = productJson["category"].asString();
                 product.imageUrl = productJson["image_url"].asString();
-                
                 products.push_back(product);
-                spdlog::debug("成功解析商品: {} (ID: {})", product.name, product.id);
+                // spdlog::debug("成功解析商品: {} (ID: {})", product.name, product.id);
             } catch (const std::exception& e) {
                 spdlog::error("解析商品JSON时出错: {}", e.what());
                 continue;
@@ -412,11 +437,12 @@ std::vector<std::string> MicroBusinessClient::getCategories() {
 }
 
 bool MicroBusinessClient::addToCart(int productId) {
-    spdlog::info("添加商品到购物车: 商品ID {}", productId);
+    std::string userPrefix = getUserLogPrefix();
+    spdlog::info("{} 添加商品到购物车: 商品ID {}", userPrefix, productId);
     
     std::string request = "1002:" + std::to_string(productId);
     if (!sendRequest(request)) {
-        spdlog::error("添加购物车请求发送失败: 商品ID {}", productId);
+        spdlog::error("{} 添加购物车请求发送失败: 商品ID {}", userPrefix, productId);
         return false;
     }
     
@@ -426,10 +452,10 @@ bool MicroBusinessClient::addToCart(int productId) {
     if (colonPos != std::string::npos) {
         std::string responseCode = response.substr(0, colonPos);
         if (responseCode == "2002") {
-            spdlog::info("商品添加到购物车成功: 商品ID {}", productId);
+            spdlog::info("{} 商品添加到购物车成功: 商品ID {}", userPrefix, productId);
             return true;
         } else {
-            spdlog::warn("商品添加到购物车失败: 商品ID {}, 响应码: {}", productId, responseCode);
+            spdlog::warn("{} 商品添加到购物车失败: 商品ID {}, 响应码: {}", userPrefix, productId, responseCode);
         }
     }
     
@@ -437,11 +463,12 @@ bool MicroBusinessClient::addToCart(int productId) {
 }
 
 std::vector<CartItem> MicroBusinessClient::getCart() {
-    spdlog::debug("获取购物车内容请求");
+    std::string userPrefix = getUserLogPrefix();
+    spdlog::debug("{} 获取购物车内容请求", userPrefix);
     std::vector<CartItem> cartItems;
     
     if (!sendRequest("1003:")) {
-        spdlog::error("获取购物车请求发送失败");
+        spdlog::error("{} 获取购物车请求发送失败", userPrefix);
         return cartItems;
     }
     
@@ -540,11 +567,12 @@ bool MicroBusinessClient::removeFromCart(int productId) {
 }
 
 Order MicroBusinessClient::checkout() {
-    spdlog::info("开始结算购物车");
+    std::string userPrefix = getUserLogPrefix();
+    spdlog::info("{} 开始结算购物车", userPrefix);
     Order order;
     
     if (!sendRequest("1006:")) {
-        spdlog::error("结算请求发送失败");
+        spdlog::error("{} 结算请求发送失败", userPrefix);
         return order;
     }
     
@@ -670,10 +698,446 @@ Order MicroBusinessClient::checkoutSelected(const std::map<int, int>& selectedIt
     return order;
 }
 
+AdminOperationResult MicroBusinessClient::setDiscountStrategy(double discountRate) {
+    std::string userPrefix = getUserLogPrefix();
+    spdlog::info("{} 设置全场折扣策略: 折扣率 {}", userPrefix, discountRate);
+    AdminOperationResult result;
+    result.success = false;
+    
+    if (discountRate < 0 || discountRate > 1) {
+        result.message = "折扣率必须在0-1之间";
+        spdlog::warn("{} 设置折扣策略失败: {}", userPrefix, result.message);
+        return result;
+    }
+    
+    std::string request = "1012:" + std::to_string(discountRate);
+    if (!sendRequest(request)) {
+        result.message = "请求发送失败";
+        spdlog::error("{} 设置折扣策略请求发送失败", userPrefix);
+        return result;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        result.message = "服务器无响应";
+        spdlog::warn("设置折扣策略响应为空");
+        return result;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string message = response.substr(colonPos + 1);
+        
+        if (responseCode == "2012") {
+            result.success = true;
+            result.message = message;
+            spdlog::info("设置折扣策略成功: {}", message);
+        } else {
+            result.message = message;
+            spdlog::warn("设置折扣策略失败: {}", message);
+        }
+    }
+    
+    return result;
+}
+
+AdminOperationResult MicroBusinessClient::setFullReductionStrategy(double threshold, double reduction) {
+    spdlog::info("设置满减策略: 满 {} 减 {}", threshold, reduction);
+    AdminOperationResult result;
+    result.success = false;
+    
+    if (threshold <= 0 || reduction <= 0) {
+        result.message = "门槛金额和减免金额必须大于0";
+        spdlog::warn("设置满减策略失败: {}", result.message);
+        return result;
+    }
+    
+    if (reduction >= threshold) {
+        result.message = "减免金额必须小于满减门槛";
+        spdlog::warn("设置满减策略失败: {}", result.message);
+        return result;
+    }
+    
+    std::string request = "1013:" + std::to_string(threshold) + "," + std::to_string(reduction);
+    if (!sendRequest(request)) {
+        result.message = "请求发送失败";
+        spdlog::error("设置满减策略请求发送失败");
+        return result;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        result.message = "服务器无响应";
+        spdlog::warn("设置满减策略响应为空");
+        return result;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string message = response.substr(colonPos + 1);
+        
+        if (responseCode == "2013") {
+            result.success = true;
+            result.message = message;
+            spdlog::info("设置满减策略成功: {}", message);
+        } else {
+            result.message = message;
+            spdlog::warn("设置满减策略失败: {}", message);
+        }
+    }
+    
+    return result;
+}
+
+AdminOperationResult MicroBusinessClient::setSecondItemDiscountStrategy(double discountRate) {
+    spdlog::info("设置第二件折扣策略: 折扣率 {}", discountRate);
+    AdminOperationResult result;
+    result.success = false;
+    
+    if (discountRate < 0 || discountRate > 1) {
+        result.message = "折扣率必须在0-1之间";
+        spdlog::warn("设置第二件折扣策略失败: {}", result.message);
+        return result;
+    }
+    
+    std::string request = "1014:" + std::to_string(discountRate);
+    if (!sendRequest(request)) {
+        result.message = "请求发送失败";
+        spdlog::error("设置第二件折扣策略请求发送失败");
+        return result;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        result.message = "服务器无响应";
+        spdlog::warn("设置第二件折扣策略响应为空");
+        return result;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string message = response.substr(colonPos + 1);
+        
+        if (responseCode == "2014") {
+            result.success = true;
+            result.message = message;
+            spdlog::info("设置第二件折扣策略成功: {}", message);
+        } else {
+            result.message = message;
+            spdlog::warn("设置第二件折扣策略失败: {}", message);
+        }
+    }
+    
+    return result;
+}
+
+AdminOperationResult MicroBusinessClient::clearPromotion() {
+    spdlog::info("清除促销策略");
+    AdminOperationResult result;
+    result.success = false;
+    
+    if (!sendRequest("1015:")) {
+        result.message = "请求发送失败";
+        spdlog::error("清除促销策略请求发送失败");
+        return result;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        result.message = "服务器无响应";
+        spdlog::warn("清除促销策略响应为空");
+        return result;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string message = response.substr(colonPos + 1);
+        
+        if (responseCode == "2015") {
+            result.success = true;
+            result.message = message;
+            spdlog::info("清除促销策略成功: {}", message);
+        } else {
+            result.message = message;
+            spdlog::warn("清除促销策略失败: {}", message);
+        }
+    }
+    
+    return result;
+}
+
+PromotionInfo MicroBusinessClient::getCurrentPromotionInfo() {
+    spdlog::debug("获取当前促销信息");
+    PromotionInfo info;
+    info.canManage = false;
+    
+    if (!sendRequest("1016:")) {
+        spdlog::error("获取促销信息请求发送失败");
+        info.strategyName = "获取失败";
+        info.strategyDescription = "请求发送失败";
+        return info;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        spdlog::warn("获取促销信息响应为空");
+        info.strategyName = "获取失败";
+        info.strategyDescription = "服务器无响应";
+        return info;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string data = response.substr(colonPos + 1);
+        
+        if (responseCode == "2016" && !data.empty()) {
+            Json::Value root;
+            Json::Reader reader;
+            
+            if (reader.parse(data, root)) {
+                info.strategyName = root.get("strategyName", "未知").asString();
+                info.strategyDescription = root.get("strategyDescription", "无描述").asString();
+                info.canManage = root.get("canManage", false).asBool();
+                
+                spdlog::info("获取促销信息成功: {}", info.strategyName);
+            } else {
+                spdlog::error("解析促销信息JSON失败");
+                info.strategyName = "解析失败";
+                info.strategyDescription = "JSON格式错误";
+            }
+        } else {
+            spdlog::warn("获取促销信息失败: {}", data);
+            info.strategyName = "获取失败";
+            info.strategyDescription = data;
+        }
+    }
+    
+    return info;
+}
+
 bool MicroBusinessClient::isConnected() const {
     return sockfd != -1;
 }
 
 bool MicroBusinessClient::hasActiveSession() const {
     return isLoggedIn && !sessionId.empty();
+}
+
+DatabaseStats MicroBusinessClient::getDatabaseStats() {
+    spdlog::info("获取数据库统计信息");
+    DatabaseStats stats;
+    
+    if (!sendRequest("1017:")) {
+        spdlog::error("获取数据库统计信息请求发送失败");
+        return stats;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        spdlog::warn("获取数据库统计信息响应为空");
+        return stats;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string data = response.substr(colonPos + 1);
+        
+        if (responseCode == "2017" && !data.empty()) {
+            Json::Value root;
+            Json::Reader reader;
+            
+            if (reader.parse(data, root)) {
+                stats.totalUsers = root.get("totalUsers", 0).asInt();
+                stats.adminUsers = root.get("adminUsers", 0).asInt();
+                stats.totalProducts = root.get("totalProducts", 0).asInt();
+                stats.totalStock = root.get("totalStock", 0).asInt();
+                stats.totalOrders = root.get("totalOrders", 0).asInt();
+                stats.totalRevenue = root.get("totalRevenue", 0.0).asDouble();
+                
+                // 解析分类统计
+                if (root.isMember("categoryStats") && root["categoryStats"].isObject()) {
+                    const Json::Value& categoryStats = root["categoryStats"];
+                    for (const auto& key : categoryStats.getMemberNames()) {
+                        stats.categoryStats[key] = categoryStats[key].asInt();
+                    }
+                }
+                
+                // 解析订单状态统计
+                if (root.isMember("orderStatusStats") && root["orderStatusStats"].isObject()) {
+                    const Json::Value& orderStatusStats = root["orderStatusStats"];
+                    for (const auto& key : orderStatusStats.getMemberNames()) {
+                        stats.orderStatusStats[key] = orderStatusStats[key].asInt();
+                    }
+                }
+                
+                spdlog::info("获取数据库统计信息成功");
+            } else {
+                spdlog::error("解析数据库统计信息JSON失败");
+            }
+        } else {
+            spdlog::warn("获取数据库统计信息失败: {}", data);
+        }
+    }
+    
+    return stats;
+}
+
+std::vector<UserInfo> MicroBusinessClient::getRecentUsers(int limit) {
+    spdlog::info("获取最近用户列表，限制数量: {}", limit);
+    std::vector<UserInfo> users;
+    
+    std::string request = "1018:" + std::to_string(limit);
+    if (!sendRequest(request)) {
+        spdlog::error("获取用户列表请求发送失败");
+        return users;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        spdlog::warn("获取用户列表响应为空");
+        return users;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string data = response.substr(colonPos + 1);
+        
+        if (responseCode == "2018" && !data.empty()) {
+            Json::Value root;
+            Json::Reader reader;
+            
+            if (reader.parse(data, root) && root.isArray()) {
+                for (const auto& userJson : root) {
+                    UserInfo user;
+                    user.id = userJson.get("id", 0).asInt();
+                    user.username = userJson.get("username", "").asString();
+                    user.email = userJson.get("email", "").asString();
+                    user.role = userJson.get("role", "").asString();
+                    user.status = userJson.get("status", "").asString();
+                    user.createdAt = userJson.get("createdAt", "").asString();
+                    
+                    users.push_back(user);
+                }
+                spdlog::info("获取用户列表成功，用户数量: {}", users.size());
+            } else {
+                spdlog::error("解析用户列表JSON失败");
+            }
+        } else {
+            spdlog::warn("获取用户列表失败: {}", data);
+        }
+    }
+    
+    return users;
+}
+
+std::vector<ProductSalesInfo> MicroBusinessClient::getPopularProducts(int limit) {
+    spdlog::info("获取热门商品列表，限制数量: {}", limit);
+    std::vector<ProductSalesInfo> products;
+    
+    std::string request = "1019:" + std::to_string(limit);
+    if (!sendRequest(request)) {
+        spdlog::error("获取商品列表请求发送失败");
+        return products;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        spdlog::warn("获取商品列表响应为空");
+        return products;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string data = response.substr(colonPos + 1);
+        
+        if (responseCode == "2019" && !data.empty()) {
+            Json::Value root;
+            Json::Reader reader;
+            
+            if (reader.parse(data, root) && root.isArray()) {
+                for (const auto& productJson : root) {
+                    ProductSalesInfo product;
+                    product.id = productJson.get("id", 0).asInt();
+                    product.name = productJson.get("name", "").asString();
+                    product.price = productJson.get("price", 0.0).asDouble();
+                    product.stock = productJson.get("stock", 0).asInt();
+                    product.category = productJson.get("category", "").asString();
+                    product.totalSold = productJson.get("totalSold", 0).asInt();
+                    
+                    products.push_back(product);
+                }
+                spdlog::info("获取商品列表成功，商品数量: {}", products.size());
+            } else {
+                spdlog::error("解析商品列表JSON失败");
+            }
+        } else {
+            spdlog::warn("获取商品列表失败: {}", data);
+        }
+    }
+    
+    return products;
+}
+
+UserInfo MicroBusinessClient::getCurrentUserInfo() {
+    spdlog::debug("获取当前用户信息");
+    
+    if (!sendRequest("1020:")) {
+        spdlog::error("获取当前用户信息请求发送失败");
+        return currentUser;
+    }
+    
+    std::string response = receiveResponse();
+    if (response.empty()) {
+        spdlog::warn("获取当前用户信息响应为空");
+        return currentUser;
+    }
+    
+    size_t colonPos = response.find(':');
+    if (colonPos != std::string::npos) {
+        std::string responseCode = response.substr(0, colonPos);
+        std::string data = response.substr(colonPos + 1);
+        
+        if (responseCode == "2020" && !data.empty()) {
+            Json::Value root;
+            Json::Reader reader;
+            
+            if (reader.parse(data, root)) {
+                currentUser.id = root.get("id", 0).asInt();
+                currentUser.username = root.get("username", "").asString();
+                currentUser.email = root.get("email", "").asString();
+                currentUser.phoneNumber = root.get("phoneNumber", "").asString();
+                currentUser.role = root.get("role", "user").asString();
+                currentUser.status = root.get("status", "active").asString();
+                currentUser.createdAt = root.get("createdAt", "").asString();
+                
+                spdlog::info("获取当前用户信息成功: 用户名={}, 电话={}", 
+                           currentUser.username, currentUser.phoneNumber);
+            } else {
+                spdlog::error("解析当前用户信息JSON失败");
+            }
+        } else {
+            spdlog::warn("获取当前用户信息失败: {}", data);
+        }
+    }
+    
+    return currentUser;
+}
+
+std::string MicroBusinessClient::getUserLogPrefix() const {
+    if (isLoggedIn && !currentUser.username.empty()) {
+        if (!currentUser.phoneNumber.empty()) {
+            return "[用户" + currentUser.phoneNumber + "(" + currentUser.username + ")]";
+        } else {
+            return "[用户" + currentUser.username + "]";
+        }
+    }
+    return "[未登录用户]";
 }

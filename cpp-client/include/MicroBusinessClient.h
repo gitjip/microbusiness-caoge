@@ -4,6 +4,9 @@
 #include <string>
 #include <vector>
 #include <map>
+// 函数声明
+void clearInputBuffer();
+void pauseForUser();
 
 // 商品信息结构
 struct Product {
@@ -43,6 +46,52 @@ struct Order {
     std::vector<OrderItem> items;
 };
 
+// 促销信息结构
+struct PromotionInfo {
+    std::string strategyName;
+    std::string strategyDescription;
+    bool canManage;
+};
+
+// 管理员操作结果结构
+struct AdminOperationResult {
+    bool success;
+    std::string message;
+};
+
+// 数据库统计信息结构
+struct DatabaseStats {
+    int totalUsers;
+    int adminUsers;
+    int totalProducts;
+    int totalStock;
+    int totalOrders;
+    double totalRevenue;
+    std::map<std::string, int> categoryStats;
+    std::map<std::string, int> orderStatusStats;
+};
+
+// 用户信息结构
+struct UserInfo {
+    int id;
+    std::string username;
+    std::string email;
+    std::string phoneNumber;  // 新增电话号码字段
+    std::string role;
+    std::string status;
+    std::string createdAt;
+};
+
+// 商品销售信息结构
+struct ProductSalesInfo {
+    int id;
+    std::string name;
+    double price;
+    int stock;
+    std::string category;
+    int totalSold;
+};
+
 class MicroBusinessClient {
 private:
     std::string serverAddress;
@@ -50,6 +99,7 @@ private:
     int sockfd;
     std::string sessionId;
     bool isLoggedIn;
+    UserInfo currentUser;  // 新增当前用户信息
     
     // 连接相关方法
     bool connectToServer();
@@ -83,6 +133,22 @@ public:
     // 订单相关方法
     Order checkout();
     Order checkoutSelected(const std::map<int, int>& selectedItems);
+    
+    // 管理员相关方法
+    AdminOperationResult setDiscountStrategy(double discountRate);
+    AdminOperationResult setFullReductionStrategy(double threshold, double reduction);
+    AdminOperationResult setSecondItemDiscountStrategy(double discountRate);
+    AdminOperationResult clearPromotion();
+    PromotionInfo getCurrentPromotionInfo();
+    
+    // 数据库信息管理方法
+    DatabaseStats getDatabaseStats();
+    std::vector<UserInfo> getRecentUsers(int limit = 20);
+    std::vector<ProductSalesInfo> getPopularProducts(int limit = 10);
+    
+    // 用户信息相关方法
+    UserInfo getCurrentUserInfo();
+    std::string getUserLogPrefix() const;  // 获取用户日志前缀
     
     // 状态检查
     bool isConnected() const;
