@@ -206,6 +206,14 @@ public class ClientHandler implements Runnable {
                         if (user != null && user.getPassword().equals(password)) {
                             currentUser = user;
                             sessionId = SessionManager.getInstance().createSession(user);
+                            
+                            // 更新最后登录时间
+                            try {
+                                UserDAO.updateLastLoginTime(user.getId());
+                            } catch (Exception updateEx) {
+                                logger.warn("更新用户最后登录时间失败: " + updateEx.getMessage());
+                            }
+                            
                             logger.info("用户登录成功: " + user.getUsername());
                             return ProtocolParser.formatSuccessResponse("2009", sessionId);
                         } else {
@@ -636,6 +644,55 @@ public class ClientHandler implements Runnable {
                         return ProtocolParser.formatSuccessResponse("2020", userJson.toString());
                     } catch (Exception e) {
                         logger.error("获取当前用户信息时发生错误，用户: {}", currentUser.getUsername(), e);
+                        return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
+                    }
+                    
+                case "1021": // 管理员 - 获取用户管理信息（包含最后登录时间）
+                    logger.info("=== 收到获取用户管理信息请求 ===");
+                    logger.info("用户: {}", currentUser != null ? currentUser.getUsername() : "未知");
+                    
+                    if (!validateSession()) {
+                        logger.warn("获取用户管理信息失败：用户未登录");
+                        return ProtocolParser.formatErrorResponse("请先登录");
+                    }
+                    
+                    try {
+                        int limit = 20; // 默认显示20个用户
+                        if (data != null && !data.trim().isEmpty()) {
+                            try {
+                                limit = Integer.parseInt(data.trim());
+                            } catch (NumberFormatException e) {
+                                // 使用默认值
+                            }
+                        }
+                        
+                        List<Map<String, Object>> userManagementInfo = adminService.getUserManagementInfo(currentUser.getId(), limit);
+                        
+                        // 构建JSON响应
+                        StringBuilder usersJson = new StringBuilder();
+                        usersJson.append("[");
+                        for (int i = 0; i < userManagementInfo.size(); i++) {
+                            if (i > 0) usersJson.append(",");
+                            Map<String, Object> user = userManagementInfo.get(i);
+                            usersJson.append("{");
+                            usersJson.append("\"id\":").append(user.get("id")).append(",");
+                            usersJson.append("\"username\":\"").append(user.get("username")).append("\",");
+                            usersJson.append("\"email\":\"").append(user.get("email")).append("\",");
+                            usersJson.append("\"role\":\"").append(user.get("role")).append("\",");
+                            usersJson.append("\"status\":\"").append(user.get("status")).append("\",");
+                            usersJson.append("\"createdAt\":\"").append(user.get("createdAt")).append("\",");
+                            usersJson.append("\"lastLoginAt\":\"").append(user.get("lastLoginAt")).append("\",");
+                            usersJson.append("\"daysSinceLogin\":").append(user.get("daysSinceLogin")).append(",");
+                            usersJson.append("\"activityStatus\":\"").append(user.get("activityStatus")).append("\",");
+                            usersJson.append("\"loginCount\":").append(user.get("loginCount"));
+                            usersJson.append("}");
+                        }
+                        usersJson.append("]");
+                        
+                        logger.info("获取用户管理信息成功，用户: {}, 返回数量: {}", currentUser.getUsername(), userManagementInfo.size());
+                        return ProtocolParser.formatSuccessResponse("2021", usersJson.toString());
+                    } catch (Exception e) {
+                        logger.error("获取用户管理信息时发生错误，用户: {}", currentUser.getUsername(), e);
                         return ProtocolParser.formatErrorResponse("获取失败: " + e.getMessage());
                     }
                     

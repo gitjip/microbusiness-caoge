@@ -31,6 +31,13 @@ public class User {
     @Column(name = "updated_at")
     private Date updatedAt;
     
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "last_login_at")
+    private Date lastLoginAt;
+    
+    @Column(name = "login_count")
+    private Integer loginCount = 0;
+    
     public User() {
     }
     
@@ -135,5 +142,21 @@ public class User {
      */
     public boolean hasRole(UserRole requiredRole) {
         return role == requiredRole;
+    }
+    
+    public Date getLastLoginAt() {
+        return lastLoginAt;
+    }
+    
+    public void setLastLoginAt(Date lastLoginAt) {
+        this.lastLoginAt = lastLoginAt;
+    }
+    
+    public Integer getLoginCount() {
+        return loginCount;
+    }
+    
+    public void setLoginCount(Integer loginCount) {
+        this.loginCount = loginCount;
     }
 }

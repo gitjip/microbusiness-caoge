@@ -80,6 +80,10 @@ struct UserInfo {
     std::string role;
     std::string status;
     std::string createdAt;
+    std::string lastLoginAt;  // 最后登录时间
+    int daysSinceLogin;       // 距离上次登录天数
+    std::string activityStatus; // 活跃度状态
+    int loginCount;           // 登录次数
 };
 
 // 商品销售信息结构
@@ -144,6 +148,7 @@ public:
     // 数据库信息管理方法
     DatabaseStats getDatabaseStats();
     std::vector<UserInfo> getRecentUsers(int limit = 20);
+    std::vector<UserInfo> getUserManagementInfo(int limit = 20);  // 获取详细用户管理信息
     std::vector<ProductSalesInfo> getPopularProducts(int limit = 10);
     
     // 用户信息相关方法

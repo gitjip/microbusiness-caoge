@@ -11,7 +11,7 @@ TRUNCATE TABLE users;
 TRUNCATE TABLE products;
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 插入示例用户（使用BCrypt加密密码）
+-- 插入示例用户
 INSERT INTO users (
     username, password, email, full_name, phoneNumber, address, 
     gender, birth_date, status, role, email_verified, phone_verified

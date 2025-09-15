@@ -56,4 +56,29 @@ public class UserDAO {
         transaction.commit();
         session.close();
     }
+    
+    /**
+     * 更新用户最后登录时间并增加登录次数
+     * @param userId 用户ID
+     */
+    public static void updateLastLoginTime(int userId) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Transaction transaction = null;
+        try {
+            transaction = session.beginTransaction();
+            Query<?> query = session.createQuery(
+                "UPDATE User SET lastLoginAt = :currentTime, loginCount = COALESCE(loginCount, 0) + 1 WHERE id = :userId");
+            query.setParameter("currentTime", new java.util.Date());
+            query.setParameter("userId", userId);
+            query.executeUpdate();
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null) {
+                transaction.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+    }
 }
