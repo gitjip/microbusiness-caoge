@@ -1,0 +1,440 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{FEBA4AB4-251B-3D92-B206-9C7302539ADB}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <VcpkgEnabled>false</VcpkgEnabled>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>cpp-backend-server</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="do_not_import_user.props" Condition="exists('do_not_import_user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\business_system0\cpp-backend\build\bin\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">cpp-backend-server.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">cpp-backend-server</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\business_system0\cpp-backend\build\bin\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">cpp-backend-server.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">cpp-backend-server</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\business_system0\cpp-backend\build\bin\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">cpp-backend-server.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">cpp-backend-server</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\business_system0\cpp-backend\build\bin\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">cpp-backend-server.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">cpp-backend-server</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/business_system0/vcpkg/installed/x64-windows/include" /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4251;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noprofile -executionpolicy Bypass -file D:/business_system0/vcpkg/scripts/buildsystems/msbuild/applocal.ps1 -targetBinary D:/business_system0/cpp-backend/build/bin/Debug/cpp-backend-server.exe -installedDir D:/business_system0/vcpkg/installed/x64-windows/debug/bin -OutVariable out
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\business_system0\vcpkg\installed\x64-windows\debug\lib\spdlogd.lib;ws2_32.lib;ws2_32.lib;wsock32.lib;D:\business_system0\vcpkg\installed\x64-windows\debug\lib\jsoncpp.lib;D:\business_system0\vcpkg\installed\x64-windows\debug\lib\fmtd.lib;crypt32.lib;D:\business_system0\vcpkg\installed\x64-windows\debug\lib\brotlienc.lib;D:\business_system0\vcpkg\installed\x64-windows\debug\lib\brotlidec.lib;D:\business_system0\vcpkg\installed\x64-windows\debug\lib\brotlicommon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>D:/business_system0/cpp-backend/build/Debug/cpp-backend-server.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>D:/business_system0/cpp-backend/build/bin/Debug/cpp-backend-server.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/business_system0/vcpkg/installed/x64-windows/include" /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DisableSpecificWarnings>4251;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noprofile -executionpolicy Bypass -file D:/business_system0/vcpkg/scripts/buildsystems/msbuild/applocal.ps1 -targetBinary D:/business_system0/cpp-backend/build/bin/Release/cpp-backend-server.exe -installedDir D:/business_system0/vcpkg/installed/x64-windows/bin -OutVariable out
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\business_system0\vcpkg\installed\x64-windows\lib\spdlog.lib;ws2_32.lib;ws2_32.lib;wsock32.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\jsoncpp.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\fmt.lib;crypt32.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlienc.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlidec.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlicommon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>D:/business_system0/cpp-backend/build/Release/cpp-backend-server.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>D:/business_system0/cpp-backend/build/bin/Release/cpp-backend-server.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/business_system0/vcpkg/installed/x64-windows/include" /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DisableSpecificWarnings>4251;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noprofile -executionpolicy Bypass -file D:/business_system0/vcpkg/scripts/buildsystems/msbuild/applocal.ps1 -targetBinary D:/business_system0/cpp-backend/build/bin/MinSizeRel/cpp-backend-server.exe -installedDir D:/business_system0/vcpkg/installed/x64-windows/bin -OutVariable out
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\business_system0\vcpkg\installed\x64-windows\lib\spdlog.lib;ws2_32.lib;ws2_32.lib;wsock32.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\jsoncpp.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\fmt.lib;crypt32.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlienc.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlidec.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlicommon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>D:/business_system0/cpp-backend/build/MinSizeRel/cpp-backend-server.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>D:/business_system0/cpp-backend/build/bin/MinSizeRel/cpp-backend-server.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/business_system0/vcpkg/installed/x64-windows/include" /utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4251;4275</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;WIN32_LEAN_AND_MEAN;SPDLOG_SHARED_LIB;SPDLOG_COMPILED_LIB;SPDLOG_FMT_EXTERNAL;FMT_SHARED;CPPHTTPLIB_BROTLI_SUPPORT;CPPHTTPLIB_USE_NON_BLOCKING_GETADDRINFO;BROTLI_SHARED_COMPILATION;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\business_system0\cpp-backend\include;D:\business_system0\cpp-backend\..\cpp-client\include;D:\business_system0\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PostBuildEvent>
+      <Message></Message>
+      <Command>setlocal
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noprofile -executionpolicy Bypass -file D:/business_system0/vcpkg/scripts/buildsystems/msbuild/applocal.ps1 -targetBinary D:/business_system0/cpp-backend/build/bin/RelWithDebInfo/cpp-backend-server.exe -installedDir D:/business_system0/vcpkg/installed/x64-windows/bin -OutVariable out
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PostBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\business_system0\vcpkg\installed\x64-windows\lib\spdlog.lib;ws2_32.lib;ws2_32.lib;wsock32.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\jsoncpp.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\fmt.lib;crypt32.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlienc.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlidec.lib;D:\business_system0\vcpkg\installed\x64-windows\lib\brotlicommon.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <DataExecutionPrevention></DataExecutionPrevention>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers></ImageHasSafeExceptionHandlers>
+      <ImportLibrary>D:/business_system0/cpp-backend/build/RelWithDebInfo/cpp-backend-server.lib</ImportLibrary>
+      <LinkErrorReporting></LinkErrorReporting>
+      <ProgramDataBaseFile>D:/business_system0/cpp-backend/build/bin/RelWithDebInfo/cpp-backend-server.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress></RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\business_system0\cpp-backend\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/business_system0/cpp-backend/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+D:\Tools\CMake\bin\cmake.exe -SD:/business_system0/cpp-backend -BD:/business_system0/cpp-backend/build --check-stamp-file D:/business_system0/cpp-backend/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCXXInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeDependentOption.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeGenericSystem.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeRCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindThreads.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCXXCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeRCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeSystem.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config-version.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config.cmake;D:\business_system0\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\business_system0\cpp-backend\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/business_system0/cpp-backend/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+D:\Tools\CMake\bin\cmake.exe -SD:/business_system0/cpp-backend -BD:/business_system0/cpp-backend/build --check-stamp-file D:/business_system0/cpp-backend/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCXXInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeDependentOption.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeGenericSystem.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeRCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindThreads.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCXXCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeRCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeSystem.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config-version.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config.cmake;D:\business_system0\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\business_system0\cpp-backend\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/business_system0/cpp-backend/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+D:\Tools\CMake\bin\cmake.exe -SD:/business_system0/cpp-backend -BD:/business_system0/cpp-backend/build --check-stamp-file D:/business_system0/cpp-backend/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCXXInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeDependentOption.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeGenericSystem.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeRCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindThreads.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCXXCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeRCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeSystem.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config-version.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config.cmake;D:\business_system0\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\business_system0\cpp-backend\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/business_system0/cpp-backend/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+D:\Tools\CMake\bin\cmake.exe -SD:/business_system0/cpp-backend -BD:/business_system0/cpp-backend/build --check-stamp-file D:/business_system0/cpp-backend/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCXXInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeCommonLanguageInclude.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeDependentOption.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeFindDependencyMacro.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeGenericSystem.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeLanguageInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeRCInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckCSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckIncludeFile.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\CheckLibraryExists.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\CMakeCommonCompilerMacros.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Compiler\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageHandleStandardArgs.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPackageMessage.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindPkgConfig.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\FindThreads.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCXXLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CMakeCommonLinkerInformation.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Internal\CheckSourceCompiles.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Linker\MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Linker\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-C.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC-CXX.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows-MSVC.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\Windows.cmake;D:\Tools\CMake\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeCXXCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeRCCompiler.cmake;D:\business_system0\cpp-backend\build\CMakeFiles\4.1.1\CMakeSystem.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config-version.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-config.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\fmt\fmt-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\httplib\httplibTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-namespaced-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncpp-targets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\jsoncpp\jsoncppConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfig.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigTargets.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\spdlog\spdlogConfigVersion.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-debug.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config-release.cmake;D:\business_system0\vcpkg\installed\x64-windows\share\unofficial-brotli\unofficial-brotli-config.cmake;D:\business_system0\vcpkg\scripts\buildsystems\vcpkg.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\business_system0\cpp-backend\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="D:\business_system0\cpp-backend\src\main.cpp" />
+    <ClCompile Include="D:\business_system0\cpp-backend\src\HttpApiServer.cpp" />
+    <ClCompile Include="D:\business_system0\cpp-client\src\MicroBusinessClient.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="D:\business_system0\cpp-backend\build\ZERO_CHECK.vcxproj">
+      <Project>{579CCFB3-BAC3-3FE4-B55B-EE7DEE35E0BD}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

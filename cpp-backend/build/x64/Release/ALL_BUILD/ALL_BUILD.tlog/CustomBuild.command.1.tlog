@@ -1,0 +1,10 @@
+^D:\BUSINESS_SYSTEM0\CPP-BACKEND\CMAKELISTS.TXT
+setlocal
+D:\Tools\CMake\bin\cmake.exe -SD:/business_system0/cpp-backend -BD:/business_system0/cpp-backend/build --check-stamp-file D:/business_system0/cpp-backend/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

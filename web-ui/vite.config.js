@@ -14,7 +14,7 @@ export default defineConfig({
     host: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:8081',  // 修改为8081端口
+        target: 'http://localhost:8082',  // 修改为连接C++后端
         changeOrigin: true,
         secure: false
       }

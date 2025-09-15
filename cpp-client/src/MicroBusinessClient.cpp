@@ -1200,3 +1200,7 @@ string MicroBusinessClient::getUserLogPrefix() const {
     }
     return "[未登录用户]";
 }
+
+std::string MicroBusinessClient::getSessionId() const {
+    return sessionId;
+}

@@ -2,6 +2,11 @@
     "java.configuration.updateBuildConfiguration": "interactive",
     "files.associations": {
         "*.dbclient-js": "javascript",
-        "filesystem": "cpp"
+        "filesystem": "cpp",
+        "array": "cpp",
+        "span": "cpp",
+        "vector": "cpp",
+        "xstring": "cpp",
+        "xutility": "cpp"
     }
 }

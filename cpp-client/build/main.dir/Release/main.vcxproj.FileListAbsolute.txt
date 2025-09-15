@@ -1,4 +1,0 @@
-D:\business_system0\cpp-client\build\Release\spdlog.dll
-D:\business_system0\cpp-client\build\Release\fmt.dll
-D:\business_system0\cpp-client\build\Release\jsoncpp.dll
-D:\business_system0\cpp-client\build\main.dir\Release\main.vcxproj.Up2Date

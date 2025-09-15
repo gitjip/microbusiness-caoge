@@ -105,10 +105,6 @@ private:
     bool isLoggedIn;
     UserInfo currentUser;  // 新增当前用户信息
     
-    // 连接相关方法
-    bool connectToServer();
-    bool disconnectFromServer();
-    
     // 协议相关方法
     bool sendRequest(const std::string& request);
     std::string receiveResponse();
@@ -158,6 +154,11 @@ public:
     // 状态检查
     bool isConnected() const;
     bool hasActiveSession() const;
+    
+    // 连接管理（为HttpApiServer提供的公共接口）
+    bool connectToServer();
+    bool disconnectFromServer();
+    std::string getSessionId() const;
 };
 
 #endif // MICRO_BUSINESS_CLIENT_H

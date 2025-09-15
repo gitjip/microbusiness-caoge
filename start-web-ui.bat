@@ -52,7 +52,7 @@ timeout /t 3 /nobreak >nul
 echo 启动HTTP REST API服务器（为Vue前端提供服务）...
 start "Java HTTP API Server" cmd /k "echo 启动HTTP REST API服务器（端口8081）... && java -cp target\micro-business-server-1.0.0-jar-with-dependencies.jar com.microbusiness.adapter.SimpleWebApiServer"
 
-echo [4/4] 等待服务器启动并启动Vue前端...
+echo [4/5] 等待服务器启动并启动Vue前端...
 echo 等待HTTP API服务器启动（10秒）...
 timeout /t 10 /nobreak >nul
 
@@ -71,23 +71,45 @@ if not exist "node_modules" (
 echo 启动Vue开发服务器...
 start "Vue Web UI" cmd /k "echo 启动Vue开发服务器... && npm run dev"
 
+echo [5/5] 启动C++客户端（可选）...
+echo.
+set /p start_cpp="是否启动C++客户端？(y/n，默认n): "
+if /i "%start_cpp%"=="y" (
+    echo 启动C++客户端...
+    cd /d "d:\business_system0\cpp-client\build\Release"
+    if exist "main.exe" (
+        start "C++ Client" cmd /k "echo 启动C++客户端... && .\main.exe"
+        echo ✓ C++客户端已启动
+    ) else (
+        echo ✗ C++客户端可执行文件未找到
+        echo   请先运行 build.bat 编译项目
+    )
+) else (
+    echo ✓ 跳过C++客户端启动
+)
+
 echo.
 echo =====================================================
 echo 启动完成！
 echo.
 echo 🚀 服务状态:
-echo   TCP Socket服务器 (C++客户端): http://localhost:8080
+echo   TCP Socket服务器 (C++客户端): localhost:8080
 echo   HTTP REST API服务器 (Vue前端): http://localhost:8081/api/
 echo   Vue Web UI: http://localhost:3000
+if /i "%start_cpp%"=="y" (
+    echo   C++ Client: 已启动独立窗口
+)
 echo.
 echo 📝 使用说明:
 echo   1. 等待约30秒让所有服务完全启动
-echo   2. 访问 http://localhost:3000 使用系统
-echo   3. 如遇问题请检查各窗口的日志信息
+echo   2. 访问 http://localhost:3000 使用Web界面
+echo   3. C++客户端窗口提供桌面界面
+echo   4. 如遇问题请检查各窗口的日志信息
 echo.
 echo 🔧 故障排除:
 echo   - 端口被占用: 关闭占用8080/8081或3000端口的程序
 echo   - 启动失败: 检查Java和Node.js是否正确安装
+echo   - C++客户端问题: 运行 build.bat 重新编译
 echo   - API连接失败: 确认两个Java服务器都已正常启动
 echo   - 依赖问题: 删除node_modules文件夹后重新运行
 echo =====================================================

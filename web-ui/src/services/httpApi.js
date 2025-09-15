@@ -1,6 +1,6 @@
 class HttpApiService {
   constructor() {
-    this.baseURL = 'http://localhost:8081/api'  // 修改为8081端口
+    this.baseURL = 'http://localhost:8082/api'  // 修改为连接C++后端
     this.sessionToken = localStorage.getItem('sessionToken') || null
   }
 

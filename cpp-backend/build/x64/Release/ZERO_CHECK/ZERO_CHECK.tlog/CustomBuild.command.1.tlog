@@ -1,0 +1,10 @@
+^D:\BUSINESS_SYSTEM0\CPP-BACKEND\BUILD\CMAKEFILES\BC8D859D4D10F3DB86A1344384AD382B\GENERATE.STAMP.RULE
+setlocal
+D:\Tools\CMake\bin\cmake.exe -SD:/business_system0/cpp-backend -BD:/business_system0/cpp-backend/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/business_system0/cpp-backend/build/CppBackendServer.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
