@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import apiService from '../services/api'
+import httpApiService from '../services/httpApi'
 
 export const useCartStore = defineStore('cart', () => {
   const cartItems = ref([])
@@ -9,7 +9,7 @@ export const useCartStore = defineStore('cart', () => {
   const fetchCart = async () => {
     try {
       loading.value = true
-      const cart = await apiService.getCart()
+      const cart = await httpApiService.getCart()
       cartItems.value = cart.items || []
       return cart
     } catch (error) {
@@ -22,7 +22,7 @@ export const useCartStore = defineStore('cart', () => {
 
   const addToCart = async (productId) => {
     try {
-      await apiService.addToCart(productId)
+      await httpApiService.addToCart(productId)
       await fetchCart() // 重新获取购物车
       return { success: true, message: '商品已添加到购物车' }
     } catch (error) {
@@ -30,9 +30,9 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-  const updateQuantity = async (productId, quantity) => {
+  const updateQuantity = async (cartItemId, quantity) => {
     try {
-      await apiService.updateCartItem(productId, quantity)
+      await httpApiService.updateCartItem(cartItemId, quantity)
       await fetchCart()
       return { success: true, message: '购物车已更新' }
     } catch (error) {
@@ -40,9 +40,9 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-  const removeFromCart = async (productId) => {
+  const removeFromCart = async (cartItemId) => {
     try {
-      await apiService.removeFromCart(productId)
+      await httpApiService.removeFromCart(cartItemId)
       await fetchCart()
       return { success: true, message: '商品已从购物车移除' }
     } catch (error) {
@@ -55,10 +55,10 @@ export const useCartStore = defineStore('cart', () => {
       let order
       if (selectedItems) {
         // 选择性结算
-        order = await apiService.selectiveCheckout(selectedItems)
+        order = await httpApiService.selectiveCheckout(selectedItems)
       } else {
         // 全部结算
-        order = await apiService.checkout()
+        order = await httpApiService.checkout()
       }
       await fetchCart() // 结算后重新获取购物车
       return { success: true, order }

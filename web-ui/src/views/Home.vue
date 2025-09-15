@@ -166,7 +166,7 @@ import {
 import { useUserStore } from '../stores/user'
 import { useProductStore } from '../stores/product'
 import { useCartStore } from '../stores/cart'
-import apiService from '../services/api'
+import httpApiService from '../services/httpApi'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -185,7 +185,7 @@ const loadData = async () => {
 
     if (userStore.isAdmin) {
       // 管理员数据
-      stats.value = await apiService.getDatabaseStats()
+      stats.value = await httpApiService.getAdminStats()
     } else {
       // 普通用户数据
       await productStore.fetchProducts()
@@ -197,7 +197,7 @@ const loadData = async () => {
 
     // 获取促销信息
     try {
-      promotionInfo.value = await apiService.getCurrentPromotionInfo()
+      promotionInfo.value = await httpApiService.getCurrentPromotionInfo()
     } catch (error) {
       console.log('获取促销信息失败:', error)
     }

@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import apiService from '../services/api'
+import httpApiService from '../services/httpApi'
 
 export const useProductStore = defineStore('product', () => {
   const products = ref([])
@@ -13,10 +13,12 @@ export const useProductStore = defineStore('product', () => {
       loading.value = true
       let productList
       if (category) {
-        productList = await apiService.getProductsByCategory(category)
+        // 按分类获取商品 - 需要根据新API调整
+        productList = await httpApiService.getProducts()
+        productList = productList.filter(product => product.category === category)
         currentCategory.value = category
       } else {
-        productList = await apiService.getProducts()
+        productList = await httpApiService.getProducts()
         currentCategory.value = ''
       }
       products.value = productList
@@ -30,7 +32,7 @@ export const useProductStore = defineStore('product', () => {
 
   const fetchCategories = async () => {
     try {
-      const categoryList = await apiService.getCategories()
+      const categoryList = await httpApiService.getCategories()
       categories.value = categoryList
     } catch (error) {
       console.error('获取分类列表失败:', error)

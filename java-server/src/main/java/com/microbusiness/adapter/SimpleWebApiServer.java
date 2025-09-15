@@ -25,7 +25,7 @@ import java.util.concurrent.Executors;
  * 为Vue Web UI提供RESTful API接口
  */
 public class SimpleWebApiServer {
-    private static final int HTTP_PORT = 8080;
+    private static final int HTTP_PORT = 8081;  // 修改为8081端口，避免与TCP服务器冲突
     private HttpServer server;
     private ProductService productService;
     private CartService cartService;

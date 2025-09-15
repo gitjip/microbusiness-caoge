@@ -107,7 +107,7 @@ import {
 } from '@element-plus/icons-vue'
 import { useUserStore } from './stores/user'
 import { useCartStore } from './stores/cart'
-import apiService from './services/api'
+import apiService from './services/httpApi'
 
 const router = useRouter()
 const userStore = useUserStore()

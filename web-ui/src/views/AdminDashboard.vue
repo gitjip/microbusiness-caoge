@@ -297,7 +297,7 @@ import {
   ArrowDown
 } from '@element-plus/icons-vue'
 import { useUserStore } from '../stores/user'
-import apiService from '../services/api'
+import httpApiService from '../services/httpApi'
 
 const userStore = useUserStore()
 const currentUser = computed(() => userStore.user)
@@ -371,9 +371,9 @@ const formatDateTime = (timestamp) => {
 // 加载统计数据
 const loadStats = async () => {
   try {
-    const response = await apiService.getDatabaseStats()
-    if (response.success) {
-      stats.value = response.data
+    const response = await httpApiService.getAdminStats()
+    if (response) {
+      stats.value = response
     }
   } catch (error) {
     console.error('加载统计数据失败:', error)
@@ -384,9 +384,9 @@ const loadStats = async () => {
 const loadUserData = async () => {
   try {
     userLoading.value = true
-    const response = await apiService.getUserManagementInfo()
-    if (response.success) {
-      users.value = response.data.users || []
+    const response = await httpApiService.getAdminUsers()
+    if (response) {
+      users.value = response || []
     }
   } catch (error) {
     console.error('加载用户数据失败:', error)
@@ -400,9 +400,9 @@ const loadUserData = async () => {
 const loadProductData = async () => {
   try {
     productLoading.value = true
-    const response = await apiService.getAllProducts()
-    if (response.success) {
-      products.value = response.data || []
+    const response = await httpApiService.getAllProducts()
+    if (response) {
+      products.value = response || []
     }
   } catch (error) {
     console.error('加载商品数据失败:', error)
@@ -416,9 +416,9 @@ const loadProductData = async () => {
 const loadActivityLog = async () => {
   try {
     activityLoading.value = true
-    const response = await apiService.getActivityLog()
-    if (response.success) {
-      activityLog.value = response.data || []
+    const response = await httpApiService.getAdminLogs()
+    if (response) {
+      activityLog.value = response || []
     }
   } catch (error) {
     console.error('加载活动日志失败:', error)
@@ -457,12 +457,10 @@ const toggleUserRole = async (user) => {
   try {
     await ElMessageBox.confirm(`确定要将用户 ${user.username} 设为${roleText}吗？`, '确认操作')
     
-    const response = await apiService.updateUserRole(user.id, newRole)
-    if (response.success) {
+    const response = await httpApiService.updateUserRole(user.id, newRole)
+    if (response) {
       ElMessage.success('角色更新成功')
       await loadUserData()
-    } else {
-      ElMessage.error(response.message || '角色更新失败')
     }
   } catch (error) {
     // 用户取消操作
@@ -473,11 +471,9 @@ const resetUserPassword = async (user) => {
   try {
     await ElMessageBox.confirm(`确定要重置用户 ${user.username} 的密码吗？新密码将通过系统消息发送给用户。`, '确认重置密码')
     
-    const response = await apiService.resetUserPassword(user.id)
-    if (response.success) {
+    const response = await httpApiService.resetUserPassword(user.id)
+    if (response) {
       ElMessageBox.alert(`用户 ${user.username} 的新密码是: ${response.newPassword}`, '密码重置成功')
-    } else {
-      ElMessage.error(response.message || '密码重置失败')
     }
   } catch (error) {
     // 用户取消操作
@@ -488,12 +484,10 @@ const deleteUser = async (user) => {
   try {
     await ElMessageBox.confirm(`确定要删除用户 ${user.username} 吗？此操作不可恢复。`, '确认删除用户')
     
-    const response = await apiService.deleteUser(user.id)
-    if (response.success) {
+    const response = await httpApiService.deleteUser(user.id)
+    if (response) {
       ElMessage.success('用户删除成功')
       await loadUserData()
-    } else {
-      ElMessage.error(response.message || '用户删除失败')
     }
   } catch (error) {
     // 用户取消操作
@@ -527,18 +521,16 @@ const saveProduct = async () => {
     
     let response
     if (editingProduct.value) {
-      response = await apiService.updateProduct(editingProduct.value.id, productForm.value)
+      response = await httpApiService.updateProduct(editingProduct.value.id, productForm.value)
     } else {
-      response = await apiService.addProduct(productForm.value)
+      response = await httpApiService.addProduct(productForm.value)
     }
     
-    if (response.success) {
+    if (response) {
       ElMessage.success(editingProduct.value ? '商品更新成功' : '商品添加成功')
       productDialogVisible.value = false
       await loadProductData()
       await loadStats()
-    } else {
-      ElMessage.error(response.message || '操作失败')
     }
   } catch (error) {
     if (error !== false) { // 不是表单验证错误
@@ -554,13 +546,11 @@ const deleteProduct = async (product) => {
   try {
     await ElMessageBox.confirm(`确定要删除商品 ${product.name} 吗？此操作不可恢复。`, '确认删除商品')
     
-    const response = await apiService.deleteProduct(product.id)
-    if (response.success) {
+    const response = await httpApiService.deleteProduct(product.id)
+    if (response) {
       ElMessage.success('商品删除成功')
       await loadProductData()
       await loadStats()
-    } else {
-      ElMessage.error(response.message || '商品删除失败')
     }
   } catch (error) {
     // 用户取消操作

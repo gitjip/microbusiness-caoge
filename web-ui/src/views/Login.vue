@@ -63,7 +63,7 @@
           经理: manager1 / manager123
         </el-tag>
         <el-tag type="info" size="small" @click="fillUser" style="cursor: pointer; margin: 2px;">
-          用户: user1 / password123
+          用户: zhangsan / password123
         </el-tag>
       </div>
     </el-card>
@@ -128,7 +128,7 @@ const fillManager = () => {
 }
 
 const fillUser = () => {
-  loginForm.username = 'user1'
+  loginForm.username = 'zhangsan'
   loginForm.password = 'password123'
 }
 </script>

@@ -182,7 +182,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Delete, Discount } from '@element-plus/icons-vue'
 import { useCartStore } from '../stores/cart'
 import { useUserStore } from '../stores/user'
-import apiService from '../services/api'
+import httpApiService from '../services/httpApi'
 
 const router = useRouter()
 const cartStore = useCartStore()
@@ -253,15 +253,18 @@ const calculateDiscount = async () => {
     }
 
     const selectedData = selectedItems.value.map(item => ({
-      productId: item.id,
+      productId: item.productId || item.id,
       quantity: item.quantity,
       price: item.price
     }))
 
-    const response = await apiService.calculateDiscount(selectedData)
+    const response = await httpApiService.calculateDiscount(selectedData)
     if (response.success) {
       discountAmount.value = response.discountAmount || 0
       promotionInfo.value = response.promotionInfo
+    } else {
+      discountAmount.value = 0
+      promotionInfo.value = null
     }
   } catch (error) {
     console.log('计算优惠失败:', error)
@@ -367,7 +370,7 @@ const confirmCheckout = async () => {
     
     const checkoutData = {
       items: selectedItems.value.map(item => ({
-        productId: item.id,
+        productId: item.productId || item.id,
         quantity: item.quantity,
         price: item.price
       })),
@@ -377,7 +380,7 @@ const confirmCheckout = async () => {
       promotionInfo: promotionInfo.value
     }
 
-    const result = await apiService.checkout(checkoutData)
+    const result = await httpApiService.checkout(checkoutData)
     
     if (result.success) {
       ElMessage.success('结算成功！')

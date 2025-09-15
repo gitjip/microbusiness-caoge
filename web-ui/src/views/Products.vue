@@ -100,7 +100,7 @@ import { ElMessage } from 'element-plus'
 import { Search, Discount } from '@element-plus/icons-vue'
 import { useProductStore } from '../stores/product'
 import { useCartStore } from '../stores/cart'
-import apiService from '../services/api'
+import apiService from '../services/httpApi'
 
 const route = useRoute()
 const productStore = useProductStore()
@@ -156,7 +156,7 @@ const loadData = async () => {
 
     // 获取促销信息
     try {
-      promotionInfo.value = await apiService.getCurrentPromotionInfo()
+      promotionInfo.value = await httpApiService.getCurrentPromotionInfo()
     } catch (error) {
       console.log('获取促销信息失败:', error)
     }

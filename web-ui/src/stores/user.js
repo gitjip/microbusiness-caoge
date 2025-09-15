@@ -1,18 +1,17 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import apiService from '../services/api'
+import httpApiService from '../services/httpApi'
 
 export const useUserStore = defineStore('user', () => {
   const user = ref(null)
-  const sessionId = ref(localStorage.getItem('sessionId'))
-  const isLoggedIn = computed(() => !!sessionId.value)
+  const sessionToken = ref(localStorage.getItem('sessionToken'))
+  const isLoggedIn = computed(() => !!sessionToken.value)
   const isAdmin = computed(() => user.value?.role === 'ADMIN' || user.value?.role === 'MANAGER')
 
   const login = async (username, password) => {
     try {
-      const response = await apiService.login(username, password)
-      sessionId.value = response.sessionId
-      localStorage.setItem('sessionId', response.sessionId)
+      const response = await httpApiService.login(username, password)
+      sessionToken.value = response.sessionToken
       
       // 获取用户信息
       await fetchUserInfo()
@@ -25,7 +24,7 @@ export const useUserStore = defineStore('user', () => {
 
   const register = async (username, password, email) => {
     try {
-      await apiService.register(username, password, email)
+      await httpApiService.register(username, password, email)
       return { success: true, message: '注册成功，请登录' }
     } catch (error) {
       return { success: false, message: error.message || '注册失败' }
@@ -34,14 +33,14 @@ export const useUserStore = defineStore('user', () => {
 
   const logout = () => {
     user.value = null
-    sessionId.value = null
-    localStorage.removeItem('sessionId')
+    sessionToken.value = null
+    httpApiService.disconnect()
   }
 
   const fetchUserInfo = async () => {
     try {
-      if (sessionId.value) {
-        const userInfo = await apiService.getCurrentUserInfo()
+      if (sessionToken.value) {
+        const userInfo = await httpApiService.getUserInfo()
         user.value = userInfo
       }
     } catch (error) {
@@ -52,13 +51,13 @@ export const useUserStore = defineStore('user', () => {
   }
 
   // 初始化时获取用户信息
-  if (sessionId.value) {
+  if (sessionToken.value) {
     fetchUserInfo()
   }
 
   return {
     user,
-    sessionId,
+    sessionToken,
     isLoggedIn,
     isAdmin,
     login,
