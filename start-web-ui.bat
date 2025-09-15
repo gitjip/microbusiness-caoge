@@ -4,6 +4,7 @@ echo.
 
 echo [1/3] 启动 Java Web API 服务器...
 cd /d "d:\business_system0\java-server"
+start "Java Web API" cmd /k "java -jar target\micro-business-server-1.0.0-jar-with-dependencies.jar"
 start "Java Web API" cmd /k "mvn exec:java -Dexec.mainClass=com.microbusiness.adapter.SimpleWebApiServer"
 
 echo [2/3] 等待服务器启动...
