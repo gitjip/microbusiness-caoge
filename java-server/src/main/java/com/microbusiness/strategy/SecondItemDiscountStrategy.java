@@ -48,7 +48,7 @@ public class SecondItemDiscountStrategy implements PromotionStrategy {
     
     @Override
     public String getStrategyDescription() {
-        return String.format("每件商品的第二件及以后享受%.0f%%折扣", discountRate * 100);
+        return "每件商品的第二件及以后享受%.0f%%折扣".formatted(discountRate * 100);
     }
     
     public double getDiscountRate() {

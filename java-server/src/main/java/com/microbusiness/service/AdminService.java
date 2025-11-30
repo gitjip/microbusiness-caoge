@@ -86,7 +86,7 @@ public class AdminService {
             }
             
             promotionService.setDiscountStrategy(discountRate);
-            String description = String.format("全场%.0f%%折扣", discountRate * 100);
+            String description = "全场%.0f%%折扣".formatted(discountRate * 100);
             
             logger.info("管理员 {} 设置全场折扣策略: 折扣率 {}", userId, discountRate);
             return AdminOperationResult.success("促销策略设置成功: " + description);
@@ -120,7 +120,7 @@ public class AdminService {
             }
             
             promotionService.setFullReductionStrategy(threshold, reduction);
-            String description = String.format("满%.2f减%.2f", threshold, reduction);
+            String description = "满%.2f减%.2f".formatted(threshold, reduction);
             
             logger.info("管理员 {} 设置满减策略: 满 {} 减 {}", userId, threshold, reduction);
             return AdminOperationResult.success("促销策略设置成功: " + description);
@@ -147,7 +147,7 @@ public class AdminService {
             }
             
             promotionService.setSecondItemDiscountStrategy(discountRate);
-            String description = String.format("第二件%.0f%%折扣", discountRate * 100);
+            String description = "第二件%.0f%%折扣".formatted(discountRate * 100);
             
             logger.info("管理员 {} 设置第二件折扣策略: 折扣率 {}", userId, discountRate);
             return AdminOperationResult.success("促销策略设置成功: " + description);

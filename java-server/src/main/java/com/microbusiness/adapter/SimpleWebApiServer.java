@@ -185,8 +185,7 @@ public class SimpleWebApiServer {
                 String sessionToken = createSession(user);
                 exchange.getResponseHeaders().set("Session-Token", sessionToken);
                 
-                return String.format(
-                    "{\"success\":true,\"message\":\"登录成功\",\"sessionToken\":\"%s\",\"user\":{\"id\":%d,\"username\":\"%s\",\"role\":\"%s\"}}",
+                return "{\"success\":true,\"message\":\"登录成功\",\"sessionToken\":\"%s\",\"user\":{\"id\":%d,\"username\":\"%s\",\"role\":\"%s\"}}".formatted(
                     sessionToken, user.getId(), user.getUsername(), user.getRole()
                 );
             } else {
@@ -218,8 +217,7 @@ public class SimpleWebApiServer {
                 User newUser = new User(username, password, username + "@example.com");
                 UserDAO.save(newUser);
                 
-                return String.format(
-                    "{\"success\":true,\"message\":\"注册成功\",\"user\":{\"id\":%d,\"username\":\"%s\"}}",
+                return "{\"success\":true,\"message\":\"注册成功\",\"user\":{\"id\":%d,\"username\":\"%s\"}}".formatted(
                     newUser.getId(), newUser.getUsername()
                 );
             } catch (Exception e) {
@@ -249,8 +247,7 @@ public class SimpleWebApiServer {
                 return "{\"success\":false,\"message\":\"用户未登录\"}";
             }
 
-            return String.format(
-                "{\"success\":true,\"data\":{\"id\":%d,\"username\":\"%s\",\"role\":\"%s\"}}",
+            return "{\"success\":true,\"data\":{\"id\":%d,\"username\":\"%s\",\"role\":\"%s\"}}".formatted(
                 session.userId, session.username, session.role
             );
         }
@@ -268,13 +265,12 @@ public class SimpleWebApiServer {
                 for (int i = 0; i < products.size(); i++) {
                     Product p = products.get(i);
                     if (i > 0) sb.append(",");
-                    sb.append(String.format(
-                        "{\"id\":%d,\"name\":\"%s\",\"description\":\"%s\",\"category\":\"%s\",\"price\":%.2f,\"stock\":%d}",
-                        p.getId(), 
-                        escapeJson(p.getName()), 
-                        escapeJson(p.getDescription()), 
-                        escapeJson(p.getCategory()), 
-                        p.getPrice(), 
+                    sb.append("{\"id\":%d,\"name\":\"%s\",\"description\":\"%s\",\"category\":\"%s\",\"price\":%.2f,\"stock\":%d}".formatted(
+                        p.getId(),
+                        escapeJson(p.getName()),
+                        escapeJson(p.getDescription()),
+                        escapeJson(p.getCategory()),
+                        p.getPrice(),
                         p.getStock()
                     ));
                 }
@@ -336,8 +332,7 @@ public class SimpleWebApiServer {
 
             AdminService.DatabaseStats stats = adminService.getDatabaseStats(session.userId);
             
-            return String.format(
-                "{\"success\":true,\"data\":{\"totalUsers\":%d,\"totalProducts\":%d,\"totalOrders\":%d,\"totalRevenue\":%.2f}}",
+            return "{\"success\":true,\"data\":{\"totalUsers\":%d,\"totalProducts\":%d,\"totalOrders\":%d,\"totalRevenue\":%.2f}}".formatted(
                 stats.getTotalUsers(),
                 stats.getTotalProducts(),
                 stats.getTotalOrders(),
@@ -364,8 +359,7 @@ public class SimpleWebApiServer {
                 for (int i = 0; i < userManagementInfo.size(); i++) {
                     Map<String, Object> user = userManagementInfo.get(i);
                     if (i > 0) sb.append(",");
-                    sb.append(String.format(
-                        "{\"id\":%d,\"username\":\"%s\",\"role\":\"%s\",\"loginCount\":%d,\"lastLoginAt\":\"%s\"}",
+                    sb.append("{\"id\":%d,\"username\":\"%s\",\"role\":\"%s\",\"loginCount\":%d,\"lastLoginAt\":\"%s\"}".formatted(
                         user.get("id"),
                         user.get("username"),
                         user.get("role"),
@@ -414,8 +408,7 @@ public class SimpleWebApiServer {
             for (int i = 0; i < cart.getItems().size(); i++) {
                 com.microbusiness.model.CartItem item = cart.getItems().get(i);
                 if (i > 0) sb.append(",");
-                sb.append(String.format(
-                    "{\"id\":%d,\"productId\":%d,\"name\":\"%s\",\"price\":%.2f,\"quantity\":%d,\"subtotal\":%.2f}",
+                sb.append("{\"id\":%d,\"productId\":%d,\"name\":\"%s\",\"price\":%.2f,\"quantity\":%d,\"subtotal\":%.2f}".formatted(
                     item.getId(),
                     item.getProduct().getId(),
                     escapeJson(item.getProduct().getName()),
@@ -426,8 +419,7 @@ public class SimpleWebApiServer {
             }
         }
         
-        sb.append(String.format(
-            "],\"totalAmount\":%.2f,\"discountAmount\":%.2f,\"finalAmount\":%.2f}}",
+        sb.append("],\"totalAmount\":%.2f,\"discountAmount\":%.2f,\"finalAmount\":%.2f}}".formatted(
             cart.getTotalAmount(),
             cart.getDiscountAmount(),
             cart.getFinalAmount()

@@ -46,7 +46,7 @@ public class FullReductionStrategy implements PromotionStrategy {
     
     @Override
     public String getStrategyDescription() {
-        return String.format("满%.2f减%.2f", threshold, reduction);
+        return "满%.2f减%.2f".formatted(threshold, reduction);
     }
     
     public double getThreshold() {

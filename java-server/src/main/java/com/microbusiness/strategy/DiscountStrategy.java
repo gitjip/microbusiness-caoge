@@ -31,7 +31,7 @@ public class DiscountStrategy implements PromotionStrategy {
     
     @Override
     public String getStrategyDescription() {
-        return String.format("全场商品%.0f%%折扣", discountRate * 100);
+        return "全场商品%.0f%%折扣".formatted(discountRate * 100);
     }
     
     public double getDiscountRate() {

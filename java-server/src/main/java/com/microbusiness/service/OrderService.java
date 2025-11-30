@@ -309,8 +309,8 @@ public class OrderService {
                     logger.error("数量验证失败：选择数量超过购物车数量，商品ID: {}, 购物车数量: {}, 选择数量: {}", 
                                productId, cartItem.getQuantity(), selectedQuantity);
                     throw new IllegalArgumentException(
-                        String.format("选择的数量超过购物车中的数量。商品ID: %d, 购物车数量: %d, 选择数量: %d", 
-                                    productId, cartItem.getQuantity(), selectedQuantity)
+                        "选择的数量超过购物车中的数量。商品ID: %d, 购物车数量: %d, 选择数量: %d".formatted(
+                            productId, cartItem.getQuantity(), selectedQuantity)
                     );
                 }
                 
